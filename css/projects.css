@@ -65,11 +65,15 @@
 
 /* ---------- 1. T1 核心主打：原版 .portfoliocard 大横卡 + Material 层次高度 ---------- */
 .portfolio .portfoliocard.pj-card {
+    --mx: 50%;
+    --my: 50%;
+    --px: 0px;
+    --py: 0px;
     display: flex;
     align-items: stretch;
     gap: 36px;
     height: auto;
-    min-height: 272px;
+    min-height: 280px;
     padding: 16px;
     margin-bottom: 20px;
     background-color: rgba(255, 255, 255, 0.72);
@@ -98,15 +102,149 @@
 
 .pj-card-cover {
     position: relative;
-    flex: 0 0 350px;
-    width: 350px;
-    height: 240px;
-    border-radius: 10px;
+    flex: 0 0 368px;
+    width: 368px;
+    height: 252px;
+    border-radius: 12px;
     overflow: hidden;
     cursor: pointer;
     background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(20, 18, 38, 0.07);
-    box-shadow: 0 2px 8px rgba(20, 18, 38, 0.05);
+    border: 1px solid rgba(20, 18, 38, 0.08);
+    box-shadow: 0 4px 14px rgba(20, 18, 38, 0.07);
+}
+
+/* T1 多层视差实景拼贴（推广自 HealAura 实习视差拼贴风格） */
+.pj-collage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(145deg, #F3F2FF 0%, #EEF6F5 100%);
+}
+
+.pj-collage-main {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.pj-collage-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.04) translate3d(calc(var(--px) * -0.45), calc(var(--py) * -0.45), 0);
+    transition: transform 0.35s ease-out;
+}
+
+.portfolio .portfoliocard.pj-card:hover .pj-collage-main img {
+    transform: scale(1.08) translate3d(calc(var(--px) * -0.58), calc(var(--py) * -0.58), 0);
+}
+
+.pj-collage-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 18, 34, 0.14) 0%, rgba(16, 18, 34, 0.02) 44%, rgba(16, 18, 34, 0.52) 100%);
+    pointer-events: none;
+}
+
+.pj-collage-sub {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 112px;
+    height: 70px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 20px rgba(14, 16, 36, 0.3);
+    background: #fff;
+    transform: rotate(3deg) translate3d(calc(var(--px) * 0.72), calc(var(--py) * 0.72), 0);
+    transition: transform 0.3s ease-out;
+    z-index: 2;
+}
+
+.portfolio .portfoliocard.pj-card:hover .pj-collage-sub {
+    transform: rotate(1deg) scale(1.05) translate3d(calc(var(--px) * 0.9), calc(var(--py) * 0.9), 0);
+}
+
+.pj-collage-sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pj-collage-top {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+.pj-collage-index {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #121122;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(14, 16, 36, 0.14);
+}
+
+.pj-collage-video {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(60, 44, 255, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(60, 44, 255, 0.28);
+}
+
+.pj-collage-chip {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(255, 253, 251, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 18px rgba(16, 18, 34, 0.2);
+    transform: translate3d(calc(var(--px) * 0.52), calc(var(--py) * 0.52), 0);
+    transition: transform 0.28s ease-out;
+    z-index: 2;
+}
+
+.pj-chip-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #3C2CFF;
+    line-height: 1.3;
+}
+
+.pj-collage-chip strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #121122;
+    line-height: 1.4;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .pj-card-cover img,
@@ -119,7 +257,7 @@
     transition: transform 0.4s ease;
 }
 
-.portfolio .portfoliocard.pj-card:hover .pj-card-cover img,
+.portfolio .portfoliocard.pj-card:hover .pj-card-cover > img,
 .pj-selected-card:hover .pj-grid-cover img,
 .pj-gallery-card:hover .pj-gallery-cover img {
     transform: scale(1.03);
@@ -335,52 +473,452 @@
     word-break: break-word;
 }
 
-/* ---------- 1.5 实习经历：独立双列原版毛玻璃卡片 + Material 层次高度 ---------- */
+/* ---------- 1.5 实习经历：互锁咬合卡片（Interlocking Stepped-Seam Cards） ---------- */
 .intern-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.intern-card-shell {
+    position: relative;
+    filter:
+        drop-shadow(0 1px 2px rgba(20, 18, 38, 0.06))
+        drop-shadow(0 10px 26px rgba(20, 18, 38, 0.08));
+    transition: transform 0.34s cubic-bezier(0.2, 0, 0, 1), filter 0.32s ease;
+    will-change: transform;
+}
+
+/* 下卡向上嵌入 42px，与 58px 咬合阶梯形成 16px 恒定平行斜缝 */
+.intern-shell--bottom {
+    margin-top: -42px;
+}
+
+.intern-card-shell:hover {
+    z-index: 3;
+    filter:
+        drop-shadow(0 4px 10px rgba(60, 44, 255, 0.08))
+        drop-shadow(0 18px 38px rgba(60, 44, 255, 0.16));
+}
+
+/* 双卡互锁呼吸联动：悬停上卡时下卡轻退，悬停下卡时上卡轻抬，突出共享斜缝互动 */
+.intern-grid.is-hover-top .intern-shell--top {
+    transform: translateY(-4px);
+}
+
+.intern-grid.is-hover-top .intern-shell--bottom {
+    transform: translateY(3px);
+}
+
+.intern-grid.is-hover-bottom .intern-shell--top {
+    transform: translateY(-3px);
+}
+
+.intern-grid.is-hover-bottom .intern-shell--bottom {
+    transform: translateY(-4px);
 }
 
 .intern-card {
+    --mx: 50%;
+    --my: 50%;
+    --px: 0px;
+    --py: 0px;
     position: relative;
     display: flex;
-    flex-direction: column;
-    padding: 24px 26px 22px;
-    background-color: rgba(255, 255, 255, 0.74);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 14px;
-    box-shadow:
-        0 1px 2px rgba(20, 18, 38, 0.06),
-        0 6px 20px rgba(20, 18, 38, 0.07),
-        0 0 0 1px rgba(20, 18, 38, 0.045),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease, border-color 0.28s ease;
+    align-items: stretch;
+    gap: 36px;
+    padding: 24px 28px 24px 24px;
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 22px;
+    transition: background-color 0.28s ease;
     overflow: hidden;
 }
 
-.intern-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #3C2CFF 0%, rgba(116, 104, 254, 0.45) 62%, rgba(60, 44, 255, 0) 100%);
-    opacity: 0.78;
+.intern-card--left .intern-content-col {
+    /* 避让右下 58px 咬合凹槽 */
+    padding-bottom: 62px;
 }
 
-.intern-card:hover {
-    transform: translateY(-3px);
-    background-color: rgba(255, 255, 255, 0.88);
-    border-color: rgba(60, 44, 255, 0.22);
-    box-shadow:
-        0 4px 10px rgba(60, 44, 255, 0.08),
-        0 16px 36px rgba(60, 44, 255, 0.14),
-        0 0 0 1px rgba(60, 44, 255, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+.intern-card--right {
+    flex-direction: row-reverse;
+    padding: 24px 24px 24px 28px;
+}
+
+.intern-card--right .intern-content-col {
+    /* 避让左上 58px 咬合台阶 */
+    padding-top: 62px;
+}
+
+/* 跟随精确咬合路径的 SVG 描边 */
+.intern-seam-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    overflow: visible;
+}
+
+.intern-seam-path {
+    stroke: rgba(255, 255, 255, 0.96);
+    stroke-width: 1.6;
+    transition: stroke 0.28s ease;
+}
+
+.intern-card-shell:hover .intern-seam-path {
+    stroke: rgba(60, 44, 255, 0.36);
+}
+
+.intern-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(400px circle at var(--mx) var(--my), rgba(60, 44, 255, 0.09), rgba(243, 192, 61, 0.05) 45%, transparent 72%);
+    transition: opacity 0.3s ease;
+}
+
+.intern-card-shell:hover .intern-card {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.intern-card-shell:hover .intern-spotlight {
+    opacity: 1;
+}
+
+/* 左侧 / 右侧视觉头容器 */
+.intern-visual-col {
+    position: relative;
+    flex: 0 0 390px;
+    width: 390px;
+    display: flex;
+    align-items: stretch;
+    z-index: 1;
+}
+
+.intern-visual {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(20, 18, 38, 0.08);
+    box-shadow: 0 8px 24px rgba(24, 22, 48, 0.08);
+    transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.35s ease;
+}
+
+/* --- 视觉头 A：iGroup 互动式本地 ComfyUI 工作流节点台 --- */
+.intern-visual--workflow {
+    padding: 18px 18px 16px;
+    background:
+        radial-gradient(circle at 86% 18%, rgba(60, 44, 255, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 12% 92%, rgba(243, 192, 61, 0.18) 0%, transparent 52%),
+        linear-gradient(rgba(60, 44, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(60, 44, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(145deg, #FBFBFF 0%, #F2F0FF 100%);
+    background-size: auto, auto, 20px 20px, 20px 20px, auto;
+}
+
+.intern-wf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.intern-wf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #3C2CFF;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(60, 44, 255, 0.18);
+    box-shadow: 0 2px 8px rgba(60, 44, 255, 0.08);
+}
+
+.intern-pulse {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3C2CFF;
+    box-shadow: 0 0 0 3px rgba(60, 44, 255, 0.2);
+}
+
+.intern-wf-index,
+.intern-visual-index {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(20, 18, 38, 0.42);
+}
+
+.intern-wf-canvas {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    transform: translate3d(calc(var(--px) * 0.4), calc(var(--py) * 0.4), 0);
+    transition: transform 0.25s ease-out;
+}
+
+.intern-wf-wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.intern-wf-nodes {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    z-index: 1;
+}
+
+.intern-wf-node {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 82%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-align: left;
+    font-family: 'Noto Serif SC', serif;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(20, 18, 38, 0.08);
+    box-shadow: 0 3px 10px rgba(24, 22, 48, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.intern-wf-node:nth-child(2) {
+    align-self: flex-end;
+}
+
+.intern-wf-node:hover,
+.intern-wf-node.is-active {
+    background: #FFFFFF;
+    border-color: rgba(60, 44, 255, 0.46);
+    box-shadow: 0 8px 20px rgba(60, 44, 255, 0.14);
+    transform: translateX(4px);
+}
+
+.intern-wf-node:nth-child(2):hover,
+.intern-wf-node:nth-child(2).is-active {
+    transform: translateX(-4px);
+}
+
+.intern-wf-step {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #3C2CFF;
+    background: rgba(60, 44, 255, 0.1);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.intern-wf-node.is-active .intern-wf-step {
+    background: #3C2CFF;
+    color: #FFFFFF;
+}
+
+.intern-wf-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.intern-wf-copy strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #121122;
+    line-height: 1.35;
+}
+
+.intern-wf-copy em {
+    display: block;
+    font-size: 11px;
+    color: rgba(20, 18, 38, 0.5);
+    line-height: 1.4;
+}
+
+.intern-wf-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid rgba(60, 44, 255, 0.35);
+    background: #fff;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.intern-wf-node.is-active .intern-wf-dot {
+    background: #3C2CFF;
+    border-color: #3C2CFF;
+}
+
+.intern-wf-status {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(20, 18, 38, 0.88);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.intern-wf-status--clickable {
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.22s ease;
+}
+
+.intern-wf-status--clickable:hover {
+    background: #3C2CFF;
+    transform: translateY(-1px);
+}
+
+.intern-wf-open {
+    flex: 0 0 auto;
+    font-style: normal;
+    font-weight: 700;
+    color: #FCE28B;
+    white-space: nowrap;
+}
+
+/* --- 视觉头 B：HealAura 多层视差实景拼贴 --- */
+.intern-visual--collage {
+    padding: 0;
+    background: linear-gradient(145deg, #EEF2FF 0%, #E7F5F2 100%);
+    cursor: pointer;
+}
+
+.intern-collage-main {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.intern-collage-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.04) translate3d(calc(var(--px) * -0.45), calc(var(--py) * -0.45), 0);
+    transition: transform 0.35s ease-out;
+}
+
+.intern-card:hover .intern-collage-main img {
+    transform: scale(1.08) translate3d(calc(var(--px) * -0.55), calc(var(--py) * -0.55), 0);
+}
+
+.intern-collage-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 18, 34, 0.14) 0%, rgba(16, 18, 34, 0.04) 48%, rgba(16, 18, 34, 0.56) 100%);
+}
+
+.intern-collage-sub {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 122px;
+    height: 78px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 24px rgba(14, 16, 36, 0.34);
+    transform: rotate(3deg) translate3d(calc(var(--px) * 0.75), calc(var(--py) * 0.75), 0);
+    transition: transform 0.3s ease-out;
+    z-index: 2;
+}
+
+.intern-card:hover .intern-collage-sub {
+    transform: rotate(1deg) scale(1.04) translate3d(calc(var(--px) * 0.9), calc(var(--py) * 0.9), 0);
+}
+
+.intern-collage-sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.intern-collage-chip {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 253, 251, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 20px rgba(16, 18, 34, 0.22);
+    transform: translate3d(calc(var(--px) * 0.55), calc(var(--py) * 0.55), 0);
+    transition: transform 0.28s ease-out;
+    z-index: 2;
+}
+
+.intern-chip-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #3C2CFF;
+}
+
+.intern-collage-chip strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #121122;
+    margin-top: 2px;
+}
+
+.intern-visual-index {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    color: #121122;
+    z-index: 2;
+}
+
+/* 文字内容列 */
+.intern-content-col {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0;
+    z-index: 1;
 }
 
 .intern-head {
@@ -389,7 +927,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .intern-meta-row {
@@ -412,21 +950,25 @@
 }
 
 .intern-title-group {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
     margin-bottom: 10px;
 }
 
 .intern-title-group h2 {
-    font-size: 23px;
+    font-size: 25px;
     font-weight: 700;
     line-height: 1.35;
     color: #000;
-    margin: 0 0 4px;
+    margin: 0;
 }
 
 .intern-role {
     font-size: 14px;
     font-weight: 600;
-    color: rgba(20, 18, 38, 0.74);
+    color: rgba(20, 18, 38, 0.68);
 }
 
 .portfolio .intern-summary {
@@ -434,37 +976,56 @@
     line-height: 1.75;
     color: rgba(0, 0, 0, 0.58);
     margin: 0 0 14px;
-    padding-bottom: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(20, 18, 38, 0.07);
 }
 
 .intern-highlights {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     flex: 1;
 }
 
 .intern-highlights li {
     position: relative;
-    padding-left: 14px;
+    padding: 5px 10px 5px 18px;
+    border-radius: 8px;
     font-size: 13px;
-    line-height: 1.75;
+    line-height: 1.72;
     color: rgba(0, 0, 0, 0.68);
+    transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 .intern-highlights li::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: 9px;
+    left: 6px;
+    top: 13px;
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: #3C2CFF;
-    opacity: 0.75;
+    opacity: 0.72;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.intern-highlights--interactive li {
+    cursor: pointer;
+}
+
+.intern-highlights--interactive li.is-active,
+.intern-highlights--interactive li:hover {
+    background: rgba(60, 44, 255, 0.06);
+    color: #121122;
+}
+
+.intern-highlights--interactive li.is-active::before,
+.intern-highlights--interactive li:hover::before {
+    transform: scale(1.35);
+    opacity: 1;
 }
 
 .intern-highlights li strong {
@@ -478,7 +1039,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    padding-top: 14px;
+    padding-top: 12px;
     margin-top: auto;
     border-top: 1px solid rgba(20, 18, 38, 0.06);
 }
@@ -502,7 +1063,7 @@
 
 .intern-foot-note {
     font-size: 12px;
-    color: rgba(0, 0, 0, 0.42);
+    color: rgba(60, 44, 255, 0.72);
     white-space: nowrap;
 }
 
@@ -1016,6 +1577,33 @@
     color: rgba(0, 0, 0, 0.55);
 }
 
+.pm-media--wide img {
+    aspect-ratio: 5 / 3;
+    max-height: none;
+}
+
+.pm-gallery--wide {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.pm-gallery--wide figure:last-child:nth-child(odd) img,
+.pm-gallery--wide img {
+    aspect-ratio: 5 / 3;
+    max-height: none;
+}
+
+.pm-compliance-note {
+    padding: 10px 14px;
+    margin: 16px 0 4px;
+    border-radius: 8px;
+    border-left: 3px solid rgba(60, 44, 255, 0.52);
+    background: rgba(60, 44, 255, 0.045);
+    font-size: 12px;
+    line-height: 1.65;
+    color: rgba(20, 18, 38, 0.64);
+}
+
 .pm-tags {
     font-size: 12px;
     color: rgba(0, 0, 0, 0.48);
@@ -1090,8 +1678,13 @@
 
 /* ---------- 响应式适配 ---------- */
 @media screen and (max-width: 1024px) {
-    .intern-grid {
-        grid-template-columns: 1fr;
+    .intern-visual-col {
+        flex: 0 0 320px;
+        width: 320px;
+    }
+
+    .intern-card {
+        gap: 24px;
     }
 
     .pj-gallery-grid {
@@ -1100,6 +1693,52 @@
 
     .tl-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .intern-grid {
+        gap: 20px;
+    }
+
+    .intern-shell--bottom {
+        margin-top: 0;
+    }
+
+    .intern-grid.is-hover-top .intern-shell--top,
+    .intern-grid.is-hover-top .intern-shell--bottom,
+    .intern-grid.is-hover-bottom .intern-shell--top,
+    .intern-grid.is-hover-bottom .intern-shell--bottom {
+        transform: none;
+    }
+
+    .intern-card,
+    .intern-card--right {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.94);
+    }
+
+    .intern-card--left .intern-content-col {
+        padding-bottom: 0;
+    }
+
+    .intern-card--right .intern-content-col {
+        padding-top: 0;
+    }
+
+    .intern-seam-svg {
+        display: none;
+    }
+
+    .intern-visual-col {
+        flex: none;
+        width: 100%;
+    }
+
+    .intern-visual {
+        min-height: 240px;
     }
 }
 
@@ -1145,8 +1784,18 @@
         grid-template-columns: 1fr;
     }
 
-    .intern-card {
-        padding: 18px 18px 16px;
+    .pj-collage-sub {
+        width: 92px;
+        height: 58px;
+    }
+
+    .intern-wf-node {
+        width: 90%;
+    }
+
+    .intern-collage-sub {
+        width: 96px;
+        height: 62px;
     }
 
     .intern-title-group h2 {

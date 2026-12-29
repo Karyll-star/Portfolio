@@ -52,6 +52,32 @@
     }
 
     function renderCardCover(item) {
+        if (item.tier === "T1" && item.collage && item.collage.main) {
+            var c = item.collage;
+            var videoPill = item.video && item.video.trim()
+                ? '<span class="pj-collage-video">▶ 演示视频</span>'
+                : "";
+            return (
+                '<div class="pj-collage">' +
+                    '<div class="pj-collage-main">' +
+                        '<img src="' + escapeHtml(c.main) + '" loading="lazy" alt="' + escapeHtml(item.title) + '">' +
+                    "</div>" +
+                    (c.sub
+                        ? '<div class="pj-collage-sub">' +
+                            '<img src="' + escapeHtml(c.sub) + '" loading="lazy" alt="' + escapeHtml(item.title) + ' 细节">' +
+                          "</div>"
+                        : "") +
+                    '<div class="pj-collage-top">' +
+                        '<span class="pj-collage-index">NO.' + escapeHtml(item.id) + "</span>" +
+                        videoPill +
+                    "</div>" +
+                    '<div class="pj-collage-chip">' +
+                        '<span class="pj-chip-label">' + escapeHtml(c.label || item.category) + "</span>" +
+                        "<strong>" + escapeHtml(c.value || item.subtitle) + "</strong>" +
+                    "</div>" +
+                "</div>"
+            );
+        }
         if (item.cover && item.cover.trim()) {
             return '<img src="' + escapeHtml(item.cover) + '" loading="lazy" alt="' + escapeHtml(item.title) + '">';
         }
@@ -123,17 +149,116 @@
                 "</div>"
             );
         }).join("");
+
+        bindParallaxHover(container.querySelectorAll(".pj-card"));
     }
 
-    /* ---------- 1.5 实习经历（独立双列毛玻璃板块，位于 T1 下方、T2 上方） ---------- */
+    function bindParallaxHover(cards) {
+        var supportsHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!supportsHover || reducedMotion) return;
+
+        cards.forEach(function (card) {
+            card.addEventListener("mousemove", function (e) {
+                var rect = card.getBoundingClientRect();
+                var px = (e.clientX - rect.left) / rect.width;
+                var py = (e.clientY - rect.top) / rect.height;
+                var dx = (px - 0.5) * 14;
+                var dy = (py - 0.5) * 10;
+                card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+                card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+                card.style.setProperty("--px", dx.toFixed(1) + "px");
+                card.style.setProperty("--py", dy.toFixed(1) + "px");
+            }, { passive: true });
+
+            card.addEventListener("mouseleave", function () {
+                card.style.setProperty("--px", "0px");
+                card.style.setProperty("--py", "0px");
+            });
+        });
+    }
+
+    /* ---------- 1.5 实习经历（独占一行、左右交错异形毛玻璃卡 + 视差/节点联动交互） ---------- */
+    function renderInternshipVisual(item) {
+        var v = item.visual || {};
+        if (v.type === "workflow") {
+            var nodesHtml = (v.nodes || []).map(function (nd, idx) {
+                return (
+                    '<button type="button" class="intern-wf-node' + (idx === 0 ? " is-active" : "") + '" data-intern-step="' + idx + '">' +
+                        '<span class="intern-wf-step">' + escapeHtml(nd.step) + "</span>" +
+                        '<span class="intern-wf-copy">' +
+                            "<strong>" + escapeHtml(nd.title) + "</strong>" +
+                            "<em>" + escapeHtml(nd.sub) + "</em>" +
+                        "</span>" +
+                        '<span class="intern-wf-dot" aria-hidden="true"></span>' +
+                    "</button>"
+                );
+            }).join("");
+
+            var statusOpenAttr = item.detail
+                ? ' data-open-internship="' + escapeHtml(item.id) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 实习详录"'
+                : "";
+            var statusCls = item.detail ? "intern-wf-status intern-wf-status--clickable" : "intern-wf-status";
+            return (
+                '<div class="intern-visual intern-visual--workflow">' +
+                    '<div class="intern-wf-header">' +
+                        '<span class="intern-wf-pill"><i class="intern-pulse" aria-hidden="true"></i>' + escapeHtml(v.kicker || "") + "</span>" +
+                        '<span class="intern-wf-index">NO.' + escapeHtml(item.indexLabel || "01") + "</span>" +
+                    "</div>" +
+                    '<div class="intern-wf-canvas">' +
+                        '<svg class="intern-wf-wires" viewBox="0 0 280 180" fill="none" aria-hidden="true">' +
+                            '<path d="M52 34 C 138 34, 118 90, 212 90" stroke="rgba(60,44,255,0.28)" stroke-width="2" stroke-dasharray="4 4"/>' +
+                            '<path d="M212 90 C 122 90, 140 146, 56 146" stroke="rgba(60,44,255,0.28)" stroke-width="2" stroke-dasharray="4 4"/>' +
+                        "</svg>" +
+                        '<div class="intern-wf-nodes">' + nodesHtml + "</div>" +
+                    "</div>" +
+                    '<div class="' + statusCls + '"' + statusOpenAttr + ">" +
+                        "<span>" + escapeHtml(v.statusText || "") + "</span>" +
+                        (item.detail ? '<em class="intern-wf-open">详录 ↗</em>' : "") +
+                    "</div>" +
+                "</div>"
+            );
+        }
+
+        if (v.type === "collage") {
+            var openAttr = item.relatedProjectId
+                ? ' data-open-project="' + escapeHtml(item.relatedProjectId) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 关联项目详情"'
+                : "";
+            return (
+                '<div class="intern-visual intern-visual--collage"' + openAttr + ">" +
+                    '<div class="intern-collage-main">' +
+                        '<img src="' + escapeHtml(v.mainImage) + '" loading="lazy" alt="' + escapeHtml(v.mainAlt || item.company) + '">' +
+                    "</div>" +
+                    (v.subImage
+                        ? '<div class="intern-collage-sub">' +
+                            '<img src="' + escapeHtml(v.subImage) + '" loading="lazy" alt="' + escapeHtml(v.subAlt || item.company) + '">' +
+                          "</div>"
+                        : "") +
+                    '<div class="intern-collage-chip">' +
+                        '<span class="intern-chip-label">' + escapeHtml(v.chipLabel || "") + "</span>" +
+                        "<strong>" + escapeHtml(v.chipValue || "") + "</strong>" +
+                    "</div>" +
+                    '<span class="intern-visual-index">NO.' + escapeHtml(item.indexLabel || "02") + "</span>" +
+                "</div>"
+            );
+        }
+
+        return "";
+    }
+
     function renderInternships() {
         var container = document.getElementById("internships-list");
         if (!container || !data.internships || !data.internships.length) return;
 
-        container.innerHTML = data.internships.map(function (item) {
-            var highlightsHtml = (item.highlights || []).map(function (h) {
+        container.innerHTML = data.internships.map(function (item, idx) {
+            var isReverse = item.layout === "media-right" || idx % 2 === 1;
+            var isWorkflow = item.visual && item.visual.type === "workflow";
+
+            var highlightsHtml = (item.highlights || []).map(function (h, hIdx) {
+                var stepAttr = isWorkflow ? ' data-intern-step="' + hIdx + '"' : "";
+                var activeCls = isWorkflow && hIdx === 0 ? ' class="is-active"' : "";
                 return (
-                    "<li>" +
+                    "<li" + activeCls + stepAttr + ">" +
                         "<strong>" + escapeHtml(h.lead) + "：</strong>" +
                         "<span>" + escapeHtml(h.text) + "</span>" +
                     "</li>"
@@ -146,30 +271,212 @@
 
             var actionHtml = item.relatedProjectId
                 ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-project="' + escapeHtml(item.relatedProjectId) + '">查看关联项目 →</button>'
-                : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : "");
+                : (item.detail
+                    ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-internship="' + escapeHtml(item.id) + '">查看实习详录 →</button>'
+                    : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : ""));
 
             return (
-                '<article class="intern-card" data-intern-id="' + escapeHtml(item.id) + '">' +
-                    '<div class="intern-head">' +
-                        '<div class="intern-meta-row">' +
-                            '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
-                            renderBadge(item, "pj-kicker-badge") +
+                '<div class="intern-card-shell ' + (isReverse ? "intern-shell--bottom" : "intern-shell--top") + '">' +
+                    '<article class="intern-card ' + (isReverse ? "intern-card--right" : "intern-card--left") + '" data-intern-id="' + escapeHtml(item.id) + '">' +
+                        '<svg class="intern-seam-svg" aria-hidden="true"><path class="intern-seam-path" fill="none"/></svg>' +
+                        '<div class="intern-spotlight" aria-hidden="true"></div>' +
+                        '<div class="intern-visual-col">' +
+                            renderInternshipVisual(item) +
                         "</div>" +
-                        (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
-                    "</div>" +
-                    '<div class="intern-title-group">' +
-                        "<h2>" + escapeHtml(item.company) + "</h2>" +
-                        '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
-                    "</div>" +
-                    '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
-                    '<ul class="intern-highlights">' + highlightsHtml + "</ul>" +
-                    '<div class="intern-footer">' +
-                        '<div class="intern-tags">' + tagsHtml + "</div>" +
-                        actionHtml +
-                    "</div>" +
-                "</article>"
+                        '<div class="intern-content-col">' +
+                            '<div class="intern-head">' +
+                                '<div class="intern-meta-row">' +
+                                    '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
+                                    renderBadge(item, "pj-kicker-badge") +
+                                "</div>" +
+                                (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
+                            "</div>" +
+                            '<div class="intern-title-group">' +
+                                "<h2>" + escapeHtml(item.company) + "</h2>" +
+                                '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
+                            "</div>" +
+                            '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
+                            '<ul class="intern-highlights' + (isWorkflow ? " intern-highlights--interactive" : "") + '">' + highlightsHtml + "</ul>" +
+                            '<div class="intern-footer">' +
+                                '<div class="intern-tags">' + tagsHtml + "</div>" +
+                                actionHtml +
+                            "</div>" +
+                        "</div>" +
+                    "</article>" +
+                "</div>"
             );
         }).join("");
+
+        bindInternshipInteractions(container);
+        setupInterlockingCards(container);
+    }
+
+    /**
+     * 互锁咬合卡片（Interlocking Stepped-Seam Cards）精确圆角 SVG 路径计算
+     * - 上卡右下角向上内凹 S=58px（x: 38% → 56% 斜坡过渡），下卡右上角向上凸起 S=58px 与之平行咬合
+     * - 使用精确像素尺寸与圆角过渡生成原生 CSS clip-path: path(...) 及描边，保证任意高度下接缝等宽平行
+     */
+    function buildRoundedPolyPath(pts, radii) {
+        var n = pts.length;
+        var segs = [];
+        for (var i = 0; i < n; i++) {
+            var prev = pts[(i - 1 + n) % n];
+            var curr = pts[i];
+            var next = pts[(i + 1) % n];
+            var v1x = prev[0] - curr[0], v1y = prev[1] - curr[1];
+            var v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+            var len1 = Math.hypot(v1x, v1y) || 1;
+            var len2 = Math.hypot(v2x, v2y) || 1;
+            var r = Math.min(radii[i] || 18, len1 * 0.45, len2 * 0.45);
+            var p1x = curr[0] + (v1x / len1) * r;
+            var p1y = curr[1] + (v1y / len1) * r;
+            var p2x = curr[0] + (v2x / len2) * r;
+            var p2y = curr[1] + (v2y / len2) * r;
+            if (i === 0) segs.push("M " + p1x.toFixed(1) + " " + p1y.toFixed(1));
+            else segs.push("L " + p1x.toFixed(1) + " " + p1y.toFixed(1));
+            segs.push("Q " + curr[0].toFixed(1) + " " + curr[1].toFixed(1) + " " + p2x.toFixed(1) + " " + p2y.toFixed(1));
+        }
+        segs.push("Z");
+        return segs.join(" ");
+    }
+
+    function setupInterlockingCards(container) {
+        var topCard = container.querySelector(".intern-card--left");
+        var botCard = container.querySelector(".intern-card--right");
+        if (!topCard || !botCard) return;
+
+        var mqDesktop = window.matchMedia("(min-width: 901px)");
+
+        function applyShapes() {
+            if (!mqDesktop.matches) {
+                [topCard, botCard].forEach(function (card) {
+                    card.style.clipPath = "";
+                    card.style.webkitClipPath = "";
+                    var p = card.querySelector(".intern-seam-path");
+                    if (p) p.setAttribute("d", "");
+                });
+                return;
+            }
+
+            var S = 58; // 咬合阶梯高度（与 CSS margin-top: -42px 配合，形成恒定 16px 平行斜缝）
+            var pad = 0.75;
+
+            // 上卡：底部左侧深、中部斜坡向上、右侧内凹 S
+            var tw = topCard.offsetWidth;
+            var th = topCard.offsetHeight;
+            if (tw > 100 && th > 100) {
+                var tx1 = tw * 0.37;
+                var tx2 = tw * 0.56;
+                var topClip = buildRoundedPolyPath([
+                    [0, 0], [tw, 0], [tw, th - S], [tx2, th - S], [tx1, th], [0, th]
+                ], [22, 22, 22, 34, 34, 22]);
+                var topStroke = buildRoundedPolyPath([
+                    [pad, pad], [tw - pad, pad], [tw - pad, th - S - pad], [tx2, th - S - pad], [tx1, th - pad], [pad, th - pad]
+                ], [21, 21, 21, 33, 33, 21]);
+                topCard.style.clipPath = 'path("' + topClip + '")';
+                topCard.style.webkitClipPath = 'path("' + topClip + '")';
+                var tSvg = topCard.querySelector(".intern-seam-svg");
+                var tPath = topCard.querySelector(".intern-seam-path");
+                if (tSvg && tPath) {
+                    tSvg.setAttribute("viewBox", "0 0 " + tw + " " + th);
+                    tPath.setAttribute("d", topStroke);
+                }
+            }
+
+            // 下卡：顶部左侧下沉 S、中部平行斜坡向上、右侧凸起咬合进上卡凹槽
+            var bw = botCard.offsetWidth;
+            var bh = botCard.offsetHeight;
+            if (bw > 100 && bh > 100) {
+                var bx1 = bw * 0.37;
+                var bx2 = bw * 0.56;
+                var botClip = buildRoundedPolyPath([
+                    [0, S], [bx1, S], [bx2, 0], [bw, 0], [bw, bh], [0, bh]
+                ], [22, 34, 34, 22, 22, 22]);
+                var botStroke = buildRoundedPolyPath([
+                    [pad, S + pad], [bx1, S + pad], [bx2, pad], [bw - pad, pad], [bw - pad, bh - pad], [pad, bh - pad]
+                ], [21, 33, 33, 21, 21, 21]);
+                botCard.style.clipPath = 'path("' + botClip + '")';
+                botCard.style.webkitClipPath = 'path("' + botClip + '")';
+                var bSvg = botCard.querySelector(".intern-seam-svg");
+                var bPath = botCard.querySelector(".intern-seam-path");
+                if (bSvg && bPath) {
+                    bSvg.setAttribute("viewBox", "0 0 " + bw + " " + bh);
+                    bPath.setAttribute("d", botStroke);
+                }
+            }
+        }
+
+        // 双卡互锁呼吸联动：悬停其一时，另一张卡片轻微反向退让，突出共享斜缝互动感
+        var shells = container.querySelectorAll(".intern-card-shell");
+        shells.forEach(function (shell, i) {
+            shell.addEventListener("mouseenter", function () {
+                container.classList.remove("is-hover-top", "is-hover-bottom");
+                container.classList.add(i === 0 ? "is-hover-top" : "is-hover-bottom");
+            });
+            shell.addEventListener("mouseleave", function () {
+                container.classList.remove("is-hover-top", "is-hover-bottom");
+            });
+        });
+
+        applyShapes();
+        if ("ResizeObserver" in window) {
+            var ro = new ResizeObserver(applyShapes);
+            ro.observe(topCard);
+            ro.observe(botCard);
+        } else {
+            window.addEventListener("resize", applyShapes);
+        }
+        if (mqDesktop.addEventListener) {
+            mqDesktop.addEventListener("change", applyShapes);
+        }
+    }
+
+    function bindInternshipInteractions(container) {
+        var cards = container.querySelectorAll(".intern-card");
+        var supportsHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        cards.forEach(function (card) {
+            // 1. 节点 <-> 右侧条目双向联动高亮（iGroup 工作流卡片）
+            var stepEls = card.querySelectorAll("[data-intern-step]");
+            if (stepEls.length) {
+                var setActiveStep = function (stepVal) {
+                    stepEls.forEach(function (el) {
+                        if (el.getAttribute("data-intern-step") === stepVal) {
+                            el.classList.add("is-active");
+                        } else {
+                            el.classList.remove("is-active");
+                        }
+                    });
+                };
+                stepEls.forEach(function (el) {
+                    var stepVal = el.getAttribute("data-intern-step");
+                    el.addEventListener("mouseenter", function () { setActiveStep(stepVal); });
+                    el.addEventListener("focus", function () { setActiveStep(stepVal); });
+                    el.addEventListener("click", function () { setActiveStep(stepVal); });
+                });
+            }
+
+            // 2. 桌面端多层视差与光斑跟随
+            if (supportsHover && !reducedMotion) {
+                card.addEventListener("mousemove", function (e) {
+                    var rect = card.getBoundingClientRect();
+                    var px = (e.clientX - rect.left) / rect.width;
+                    var py = (e.clientY - rect.top) / rect.height;
+                    var dx = (px - 0.5) * 14;
+                    var dy = (py - 0.5) * 10;
+                    card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+                    card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+                    card.style.setProperty("--px", dx.toFixed(1) + "px");
+                    card.style.setProperty("--py", dy.toFixed(1) + "px");
+                }, { passive: true });
+
+                card.addEventListener("mouseleave", function () {
+                    card.style.setProperty("--px", "0px");
+                    card.style.setProperty("--py", "0px");
+                });
+            }
+        });
     }
 
     /* ---------- 2. T2 分类作品库（双列原版毛玻璃卡片） ---------- */
@@ -386,11 +693,35 @@
         document.body.style.overflow = "hidden";
     }
 
+    function openInternshipModal(internId) {
+        ensureModal();
+        if (!modalEl || !modalBodyEl) return;
+
+        var list = (data.internships || []).filter(function (i) { return !!i.detail; });
+        var target = list.find(function (i) { return i.id === internId; });
+        if (!target) return;
+
+        state.modalType = "internship";
+        state.modalList = list;
+        state.modalIndex = list.indexOf(target);
+
+        lastFocus = document.activeElement;
+        renderInternshipModal(target);
+        modalEl.classList.add("is-open");
+        modalEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        var dialog = modalEl.querySelector(".pm-dialog");
+        if (dialog) dialog.scrollTop = 0;
+    }
+
     function stepModal(delta) {
+        if (state.modalType === "internship" && state.modalList.length <= 1) return;
         if (!state.modalList.length || state.modalIndex < 0) return;
         state.modalIndex = (state.modalIndex + delta + state.modalList.length) % state.modalList.length;
         if (state.modalType === "gallery") {
             renderGalleryModal(state.modalList[state.modalIndex]);
+        } else if (state.modalType === "internship") {
+            renderInternshipModal(state.modalList[state.modalIndex]);
         } else {
             renderProjectModal(state.modalList[state.modalIndex]);
         }
@@ -504,6 +835,70 @@
             "</div>";
     }
 
+    function renderInternshipModal(item) {
+        var d = item.detail || {};
+        var mediaHtml = d.heroImage
+            ? '<div class="pm-media pm-media--wide"><img src="' + escapeHtml(d.heroImage) + '" alt="' + escapeHtml(d.heroAlt || d.title || item.company) + '"></div>'
+            : "";
+
+        var metricsHtml = (d.metrics || []).map(function (m) {
+            return (
+                "<div>" +
+                    '<span class="pm-metric-label">' + escapeHtml(m.label) + "</span>" +
+                    '<span class="pm-metric-val">' + escapeHtml(m.value) + "</span>" +
+                "</div>"
+            );
+        }).join("");
+
+        var sectionsHtml = (d.sections || []).map(function (sec) {
+            return '<div class="pm-section"><h4>' + escapeHtml(sec.heading) + "</h4><p>" + escapeHtml(sec.body) + "</p></div>";
+        }).join("");
+
+        var galleryHtml = "";
+        if (d.gallery && d.gallery.length) {
+            galleryHtml =
+                '<div class="pm-section"><h4>' + escapeHtml(d.galleryTitle || "架构与过程图解") + '</h4><div class="pm-gallery pm-gallery--wide">' +
+                d.gallery.map(function (img) {
+                    return (
+                        "<figure>" +
+                            '<img src="' + escapeHtml(img.url) + '" alt="' + escapeHtml(img.caption || item.company) + '">' +
+                            (img.caption ? "<figcaption>" + escapeHtml(img.caption) + "</figcaption>" : "") +
+                        "</figure>"
+                    );
+                }).join("") +
+                "</div></div>";
+        }
+
+        var noteHtml = d.complianceNote
+            ? '<div class="pm-compliance-note">' + escapeHtml(d.complianceNote) + "</div>"
+            : "";
+
+        var navRightHtml = d.nextProjectId
+            ? '<button type="button" data-open-project="' + escapeHtml(d.nextProjectId) + '">' + escapeHtml(d.nextProjectLabel || "查看另一段实习 →") + "</button>"
+            : '<button type="button" data-close-modal>关闭弹窗</button>';
+
+        modalBodyEl.innerHTML =
+            '<div class="pm-kicker">' +
+                "<span>实习详录</span>" +
+                "<span>·</span>" +
+                "<span>" + escapeHtml(item.period) + "</span>" +
+                renderBadge(item, "pm-badge") +
+            "</div>" +
+            '<h2 class="pm-title">' + escapeHtml(d.title || item.company) + "</h2>" +
+            '<p class="pm-role">' + escapeHtml(item.role) + " ｜ " + escapeHtml(d.subtitle || item.mode || "") + "</p>" +
+            mediaHtml +
+            (metricsHtml ? '<div class="pm-metrics">' + metricsHtml + "</div>" : "") +
+            sectionsHtml +
+            galleryHtml +
+            noteHtml +
+            '<div class="pm-tags">技术栈与关键词：' + escapeHtml((item.tags || []).join(" / ")) + "</div>" +
+            '<div class="pm-nav">' +
+                '<button type="button" data-close-modal>← 返回实习经历</button>' +
+                "<span>" + escapeHtml(item.company) + " · 实习复盘</span>" +
+                navRightHtml +
+            "</div>";
+    }
+
     function bindEvents() {
         document.addEventListener("click", function (e) {
             var catBtn = e.target.closest("[data-selected-cat]");
@@ -519,6 +914,12 @@
                 state.galleryTier = tierBtn.getAttribute("data-gallery-tier");
                 renderGalleryTabs();
                 renderGallery();
+                return;
+            }
+
+            var internBtn = e.target.closest("[data-open-internship]");
+            if (internBtn) {
+                openInternshipModal(internBtn.getAttribute("data-open-internship"));
                 return;
             }
 
@@ -543,9 +944,20 @@
 
         document.addEventListener("keydown", function (e) {
             if (e.key !== "Enter" && e.key !== " ") return;
-            var cover = e.target.closest(".pj-card-cover, .pj-grid-cover");
+            var internTrigger = e.target.closest("[data-open-internship]");
+            if (internTrigger) {
+                e.preventDefault();
+                openInternshipModal(internTrigger.getAttribute("data-open-internship"));
+                return;
+            }
+            var cover = e.target.closest(".pj-card-cover, .pj-grid-cover, .intern-visual--collage[data-open-project]");
             if (cover) {
                 e.preventDefault();
+                var pid = cover.getAttribute("data-open-project");
+                if (pid) {
+                    openProjectModal(pid);
+                    return;
+                }
                 var card = cover.closest("[data-project-id]");
                 if (card) openProjectModal(card.getAttribute("data-project-id"));
                 return;

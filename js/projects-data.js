@@ -48,6 +48,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "完成多轮 Unity AR 工程迭代、中期检查与商业计划书，产出分级路演材料与实景导航测试视频。"
             },
             cover: "https://img.karyll.fun/file/1798521106553_arlib-cover-v2.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798519362573_arlib-cover.webp",
+                sub: "https://img.karyll.fun/file/1798519370062_arlib-02-ar-mobile.webp",
+                label: "Unity AR · EasyAR Mega",
+                value: "图书馆实景三维建图与导航"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798519362573_arlib-cover.webp",
@@ -96,6 +102,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "完成可体验的 VR 交互原型与多版场景资产，2025 年 5 月联合耶鲁多学院完成用户测试反馈迭代。"
             },
             cover: "https://img.karyll.fun/file/1798522129206_healaura-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
+                sub: "https://img.karyll.fun/file/1798522130697_healaura-03-bridge.webp",
+                label: "Unity VR · Blender 3D",
+                value: "竹韵禅林疗愈与多学院测试"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
@@ -144,6 +156,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "形成从实证研究到 FastAPI + Nuxt 3 实时翻译原型的完整闭环，留有增量训练、自定义数据集与实时演示录屏。"
             },
             cover: "https://img.karyll.fun/file/1798522124971_handtalk-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522127965_handtalk-01-realtime.webp",
+                sub: "https://img.karyll.fun/file/1798524627520_handtalk-05-regression.webp",
+                label: "PyTorch · FastAPI · Nuxt 3",
+                value: "N=133 回归验证 × 实时手语识别"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522127965_handtalk-01-realtime.webp",
@@ -196,6 +214,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "已在日常稳定运行，实现从外部前沿资讯到个人本地知识库的低摩擦闭环沉淀。"
             },
             cover: "https://img.karyll.fun/file/1798525574910_kn-cover-v2.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798524619019_kn-02-puzzle.webp",
+                sub: "https://img.karyll.fun/file/1798524623640_kn-03-timeline.webp",
+                label: "AI Agent · 知识图谱",
+                value: "98 词条拼图 × Obsidian 双向同步"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798524614399_kn-cover.webp",
@@ -246,6 +270,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "验证了 0.5B 级别端侧小模型在垂直饮食问答场景的可用性，沉淀一套可复用的本地推理性能观测报告工具。"
             },
             cover: "https://img.karyll.fun/file/1798522136274_xiaoshi-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522130295_xiaoshi-01-lora-loss.webp",
+                sub: "https://img.karyll.fun/file/1798522132342_xiaoshi-02-gpu-monitor.webp",
+                label: "Qwen 0.5B LoRA · llama.cpp",
+                value: "Eval Loss 0.104 × GPU 推理监控"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522130295_xiaoshi-01-lora-loss.webp",
@@ -290,6 +320,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "完成完整商业可行性论证、决赛答辩方案与外观渲染图（futuotuo.png），斩获 2025 福特优行创新挑战赛全国二等奖。"
             },
             cover: "https://img.karyll.fun/file/1798522125984_futuotuo-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522126807_futuotuo-02-studio.webp",
+                sub: "https://img.karyll.fun/file/1798522125667_futuotuo-01-exploded.webp",
+                label: "智能硬件 · 车载安全",
+                value: "外挂式监测终端与结构爆炸图"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522125667_futuotuo-01-exploded.webp",
@@ -338,6 +374,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "交付完整商业系统交互控制台与两套可运行游戏原型，担任团队技术研发负责人（CTO），负责前后端开发、系统架构、数据系统与多端原型落地。"
             },
             cover: "https://img.karyll.fun/file/1798525582998_tidewater-cover-v2.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798524621883_tidewater-cover.webp",
+                sub: "https://img.karyll.fun/file/1798524620215_tidewater-02-h5game.webp",
+                label: "WebGPU · 微信小程序",
+                value: "CTO 技术研发 × 双版本可玩原型"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798524621883_tidewater-cover.webp",
@@ -954,37 +996,95 @@ window.PORTFOLIO_DATA = {
         }
     ],
 
-    /* ==================== 实习经历（独立板块，位于 T1 下方、T2 上方） ==================== */
+    /* ==================== 实习经历（独占一行交错异形卡，位于 T1 下方、T2 上方） ==================== */
     internships: [
         {
             id: "intern-igroup",
+            indexLabel: "01",
+            layout: "media-left",
             period: "2025.06 – 2025.09",
             company: "iGroup（长煦）",
             role: "AI 视觉内容实习生",
             badge: "AIGC 工程落地",
-            badgeTone: "accent",
-            mode: "本地服务器 · 工作流部署",
-            summary: "面向团队真实视觉生产目标，打通从设计需求拆解、本地服务器 AIGC 工具链部署、ComfyUI 工作流编排到视觉内容生成精修的完整工程闭环。",
+            badgeTone: "gold",
+            mode: "本地 GPU 服务器 · ComfyUI 视觉产线",
+            summary: "面向国际教育与出版内容团队的英文儿童绘本原创绘制与经典旧绘本高清重制业务，独立负责本地 GPU 服务器 Docker 化部署、66 套 ComfyUI 工作流研发与低功耗调优、双业务产线交付及团队操作手册沉淀。",
             highlights: [
                 {
-                    lead: "全流程 AI 视觉管线搭建与交付",
-                    text: "负责 AI 视觉内容生成的工具搭建、工作流优化与视觉生成精修全流程，将生成式 AI 稳定接入团队日常内容制作与交付。"
+                    lead: "本地 GPU 底座部署与低功耗运维",
+                    text: "基于 Docker（cu124-cn）搭建本地 ComfyUI 服务并建立「镜像 + 全目录」双重容灾与三步回退 SOP；将基座由 FLUX.1-dev-fp8 迭代至 FLUX.1-Krea-dev，引入 GGUF / Nunchaku INT4 量化与 batch_size ≤ 6 显存红线，保障低功耗稳定产出。"
                 },
                 {
-                    lead: "面向设计目标的本地服务器落地",
-                    text: "依据具体设计目标制定 AI 工具选型与工作流架构方案，并在本地服务器环境推动实施部署，沉淀可控、可复用的视觉生产管线。"
+                    lead: "66 套 ComfyUI 工作流与 5 大核心管线",
+                    text: "沉淀 66 份有效工作流 JSON 与 5 大书签级生产管线（FLUX 重绘、Kontext 语句改图、超清放大、局部重绘、Flux Fill 扩图），内嵌中文自动翻译节点并设计 Florence-2 反推人工纠偏回路，解决角色一致性与语义漂移痛点。"
                 },
                 {
-                    lead: "排障运维与低功耗高产出调优",
-                    text: "日常排查工具搭建与推理过程中的各类环境及节点报错，持续精简工作流配置，在有限本地算力下兼顾低功耗与高产出。"
+                    lead: "绘本双产线落地与团队操作手册交付",
+                    text: "跑通原创英文儿童绘本全链路（5 篇故事、6 角色设定、27 场景、12 页定稿及 12 张风格 LoRA 训练集）与经典旧绘本 37 页整书高清重制；离职前独立交付图文版《ComfyUI 工作流操作手册》，实现团队长期零断层复用。"
                 }
             ],
-            tags: ["ComfyUI", "本地服务器部署", "AIGC 工作流", "视觉内容生成", "算力效能优化"],
+            tags: ["ComfyUI", "Docker GPU 运维", "FLUX.1-Krea-dev", "GGUF / INT4 量化", "Florence-2 / LoRA", "英文绘本双产线"],
+            visual: {
+                type: "workflow",
+                kicker: "LOCAL GPU · DOCKER COMFYUI",
+                nodes: [
+                    { step: "01", title: "本地底座与量化运维", sub: "Docker · Krea-dev · INT4 / GGUF" },
+                    { step: "02", title: "66 套工作流与纠偏", sub: "5 核心管线 · Kontext · Florence-2" },
+                    { step: "03", title: "双产线交付与手册", sub: "37 页重制 · 原创成书 · 运维 SOP" }
+                ],
+                statusText: "66 工作流 · 5 核心管线 · 37 页重制 · 1 份手册"
+            },
+            detail: {
+                title: "iGroup（长煦）— 本地 AIGC 视觉生产基础设施与绘本工作流建设",
+                subtitle: "本地 GPU 服务器运维 · 66 套 ComfyUI 管线研发 · 英文绘本双产线交付",
+                heroImage: "https://img.karyll.fun/file/1798542938656_igroup-01-arch.webp",
+                heroAlt: "iGroup 本地 GPU 服务器 AIGC 视觉生产全链路脱敏架构全景",
+                metrics: [
+                    { label: "工作流沉淀", value: "66 套 JSON / 5 核心" },
+                    { label: "业务产线交付", value: "37 页重制 + 5 篇原创" },
+                    { label: "低功耗与显存", value: "INT4 / GGUF · Batch ≤ 6" },
+                    { label: "知识资产交接", value: "图文操作手册 + 双重容灾" }
+                ],
+                sections: [
+                    {
+                        heading: "业务背景与个人定位",
+                        body: "面向国际教育与出版内容团队，承接「原创英文儿童绘本绘制」与「经典旧绘本 AI 高清重制」两大真实视觉生产业务。实习期间从零推动本地化可控 AIGC 生产基础设施落地，解决非技术插画团队上手门槛高、跨页角色与画风漂移，以及有限本地算力下稳定性与功耗平衡三大核心瓶颈。"
+                    },
+                    {
+                        heading: "一、本地 GPU 服务器基础设施与低功耗调优",
+                        body: "基于 yanwk/comfyui-boot:cu124-cn 镜像完成 Docker 容器化部署（挂载 --gpus all 与持久化数据卷），配置清华 PyPI 镜像与 hf-mirror 加速拉取，日常通过 tmux 会话守护、docker logs、iotop 磁盘监控及独立 Python 虚拟环境隔离保障服务高可用。模型侧主导生产基座由 FLUX.1-dev-fp8 升级至画质自然度更优的 FLUX.1-Krea-dev，深入实践 GGUF（Q4/Q8）、Nunchaku SVDQuant INT4 量化、FLUX.1-Turbo 8 步加速及 Wan2.1 TeaCache / BlockSwap 显存置换，并在手册中标定 CR Latent Batch Size ≤ 6 的显存安全红线；同时建立「Docker 镜像 + 全目录数据卷」双重容灾备份与三步崩溃回退 SOP。"
+                    },
+                    {
+                        heading: "二、66 套 ComfyUI 工作流体系与工程调参机制",
+                        body: "系统梳理并沉淀 66 份有效 ComfyUI 工作流 JSON，覆盖核心生产 5 件套、角色与场景一致性（FLUX Kontext 多图融合与旋转多视角、ACE++、Redux+Fill、PuLID）、反推与中文直出（Florence-2、Joy Caption 及全节点内嵌中文翻译）、自用五合一精细修图（FlowEdit + SAM + Inpaint）、超清放大与视频补帧（TTP Tile、SUPIR-v0F、RIFE）、LoRA 炼丹与多视角数据集、姿势与构图控制（ControlNet Union Pro 2.0）七大能力矩阵。针对旧绘本自动反推易混淆语义（如猫/狗误判）的痛点，设计「断开 Florence2Run → 复制 ShowText 至 String Constant Multiline 人工修正」的半自动纠偏回路，并形成 LoRA 强度叠配、降噪平衡点与 heunpp2 / euler / dpmpp_2m 采样器画风匹配规范。"
+                    },
+                    {
+                        heading: "三、双绘本产线交付与《ComfyUI 工作流操作手册》沉淀",
+                        body: "产线 A（原创英文儿童绘本）涵盖 5 篇儿童故事脚本，跑通「中文文生图 → Kontext 锁角色一致 → FLUX 重绘与蜡笔/水彩笔触统一 → PS 精修 → 超清放大」全流程，沉淀 6 位核心角色设定表（896×1152）、27 张场景背景（1920×1080）、10 张分镜、15 张笔触统一稿、12 页定稿及 12 张风格 LoRA 训练集（留存 169 份 PSD/PNG 迭代文件）；产线 B（经典旧绘本重制）通过人机协同收口（小瑕 PS 快修、大瑕局部重绘与 Kontext 改图、Flux Fill 无痕扩图适配多端画幅）完成 37 页整书高清重制。离职前（2025.09.01）独立撰写并交付图文版《igroup 的 ComfyUI 工作流操作手册》，系统涵盖双产线操作路径、参数与显存速查、书签工作流与已知 Bug 区分及服务器双备份读档指南，实现团队长期零断层复用。"
+                    }
+                ],
+                galleryTitle: "工作流矩阵与业务交付图解",
+                gallery: [
+                    {
+                        url: "https://img.karyll.fun/file/1798542950092_igroup-02-workflows.webp",
+                        caption: "66 套 ComfyUI 工作流七大能力矩阵、Florence-2 人工纠偏回路与参数调优准则"
+                    },
+                    {
+                        url: "https://img.karyll.fun/file/1798542949519_igroup-03-delivery.webp",
+                        caption: "原创英文绘本与 37 页旧绘本重制双产线交付链路及《操作手册》四章结构"
+                    }
+                ],
+                complianceNote: "注：为保护公司数据安全与出版物版权，本页仅展示脱敏后的系统架构、工作流方法论与量化产出，未公开内网环境凭据及未发行绘本成图。",
+                nextProjectId: "02",
+                nextProjectLabel: "查看另一段实习：HealAura →"
+            },
             relatedProjectId: "",
-            footerNote: "全链路 AI 视觉工具链落地"
+            footerNote: ""
         },
         {
             id: "intern-healaura",
+            indexLabel: "02",
+            layout: "media-right",
             period: "2025.03 – 2025.05",
             company: "HealAura（耶鲁线上实习）",
             role: "3D 产品设计师实习生",
@@ -1007,6 +1107,15 @@ window.PORTFOLIO_DATA = {
                 }
             ],
             tags: ["Unity VR", "Blender 3D", "交互原型", "AIGC 辅助视觉", "跨学科协作"],
+            visual: {
+                type: "collage",
+                mainImage: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
+                mainAlt: "HealAura「竹韵禅林」VR 情绪宣泄场景",
+                subImage: "https://img.karyll.fun/file/1798522130697_healaura-03-bridge.webp",
+                subAlt: "HealAura 疗愈终章月夜竹桥场景",
+                chipLabel: "Unity VR · Blender 3D",
+                chipValue: "耶鲁多学院联合测试"
+            },
             relatedProjectId: "02",
             footerNote: ""
         }
