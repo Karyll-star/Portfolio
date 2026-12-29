@@ -127,12 +127,11 @@
                     <script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
                     <spline-viewer loading-anim-type="spinner-small-light" url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></spline-viewer>
                 </div>
-                <!-- 移动端首屏轻量头像徽章与下滑引导（仅 <=768px 显示） -->
+                <!-- 移动端首屏 Zdog 3D 交互雕塑与下滑引导（仅 <=768px 显示） -->
                 <div class="mobile-hero-visual">
-                    <div class="mobile-avatar-stage">
-                        <div class="mobile-avatar-ring">
-                            <img src="image/logo.png" alt="karyll 头像徽章">
-                        </div>
+                    <div class="mobile-zdog-stage">
+                        <canvas id="mobile-zdog-canvas" class="mobile-zdog-canvas" width="284" height="254" aria-label="可拖动旋转的 karyll 3D 皇冠徽章"></canvas>
+                        <span class="mobile-zdog-hint">拖动旋转 3D 徽章</span>
                     </div>
                     <a href="#featured-section" class="mobile-scroll-cue" aria-label="向下浏览作品">
                         <span>向下浏览 30 项作品</span>
@@ -272,6 +271,8 @@
 
     <script src="js/projects-data.js"></script>
     <script src="js/projects-render.js"></script>
+    <script src="js/zdog.dist.min.js" defer></script>
+    <script src="js/mobile-zdog.js" defer></script>
 </body>
 
 </html>
