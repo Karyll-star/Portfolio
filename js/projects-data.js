@@ -248,6 +248,7 @@ window.PORTFOLIO_DATA = {
             period: "2025.08 – 2025.09",
             role: "团队核心成员（产品与外观设计）",
             badge: "福特优行国赛二等奖",
+            badgeTone: "gold",
             tags: ["智能硬件", "车载安全", "产品设计", "AIGC 外观探索", "商业可行性"],
             summary: "聚焦家庭自驾过程中家长频繁回头照看儿童导致的驾驶分心痛点，设计兼顾低成本、车内安装兼容性与温和交互预警的外挂式智能监测终端方案，获 2025 福特优行创新挑战赛国赛二等奖。",
             metrics: [
@@ -327,6 +328,7 @@ window.PORTFOLIO_DATA = {
             period: "2025.01 – 2025.03",
             role: "硬件 / 控制与竞赛调试",
             badge: "上海市工训赛二等奖",
+            badgeTone: "gold",
             tags: ["STM32F103", "OpenMV 视觉", "闭环步进", "PCB 设计", "学术论文"],
             summary: "面向智能物流搬运赛道设计自主识别与精准搬运小车，以 STM32F103RCT6 为主控、TB6612 与 ZDT 闭环步进驱动，结合 OpenMV 视觉识别、串口屏交互、自绘 PCB 与定稿论文。",
             metrics: [
@@ -509,6 +511,7 @@ window.PORTFOLIO_DATA = {
             period: "2024.11",
             role: "AIGC 视觉工作流与成片制作",
             badge: "铂金奖（第一名）",
+            badgeTone: "gold",
             tags: ["AIGC", "ComfyUI / SD", "Midjourney", "Runway / Sora", "视频成片"],
             summary: "全流程协同运用 Stable Diffusion、ComfyUI、Midjourney、Runway、Sora 与即梦等工具完成元宇宙主题视觉与影像短片创作，获张江数链元宇宙创新大赛铂金奖（第一名）。",
             metrics: [

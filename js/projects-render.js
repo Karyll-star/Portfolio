@@ -25,6 +25,22 @@
         modalIndex: -1
     };
 
+    var MEDAL_ICON_SVG =
+        '<svg class="pj-medal-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<path d="M8.5 14.5L6.5 21.5L12 18.8L17.5 21.5L15.5 14.5" fill="#D97706" fill-opacity="0.28" stroke="#9A5B00" stroke-width="1.8" stroke-linejoin="round"/>' +
+            '<circle cx="12" cy="9.5" r="6" fill="url(#pjGoldGrad)" stroke="#9A5B00" stroke-width="1.8"/>' +
+            '<path d="M12 6.6L12.95 8.52L15.07 8.83L13.53 10.33L13.9 12.44L12 11.44L10.1 12.44L10.47 10.33L8.93 8.83L11.05 8.52L12 6.6Z" fill="#784200"/>' +
+            '<defs><linearGradient id="pjGoldGrad" x1="6" y1="3.5" x2="18" y2="15.5" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF5C0"/><stop offset="0.55" stop-color="#F7C948"/><stop offset="1" stop-color="#D4941A"/></linearGradient></defs>' +
+        "</svg>";
+
+    function renderBadge(item, baseClass) {
+        if (!item.badge) return "";
+        if (item.badgeTone === "gold") {
+            return '<span class="' + baseClass + " " + baseClass + '--gold">' + MEDAL_ICON_SVG + escapeHtml(item.badge) + "</span>";
+        }
+        return '<span class="' + baseClass + '">' + escapeHtml(item.badge) + "</span>";
+    }
+
     function escapeHtml(str) {
         if (str === null || str === undefined) return "";
         return String(str)
@@ -94,7 +110,7 @@
                         '<div>' +
                             '<div class="pj-kicker">' +
                                 '<span class="pj-kicker-tags">' + escapeHtml(tagLine) + "</span>" +
-                                (item.badge ? '<span class="pj-kicker-badge">' + escapeHtml(item.badge) + "</span>" : "") +
+                                renderBadge(item, "pj-kicker-badge") +
                             "</div>" +
                             "<h2>" + escapeHtml(item.title) + "</h2>" +
                             "<p>" + escapeHtml(item.summary) + "</p>" +
@@ -149,7 +165,7 @@
                     '<div class="pj-selected-body">' +
                         '<div class="pj-kicker">' +
                             '<span class="pj-kicker-tags">' + escapeHtml(tagLine) + "</span>" +
-                            (item.badge ? '<span class="pj-kicker-badge">' + escapeHtml(item.badge) + "</span>" : "") +
+                            renderBadge(item, "pj-kicker-badge") +
                         "</div>" +
                         "<h2>" + escapeHtml(item.title) + "</h2>" +
                         "<p>" + escapeHtml(item.summary) + "</p>" +
@@ -397,7 +413,7 @@
                 "<span>" + escapeHtml(item.category) + "</span>" +
                 "<span>·</span>" +
                 "<span>" + escapeHtml(item.period) + "</span>" +
-                (item.badge ? '<span class="pm-badge">' + escapeHtml(item.badge) + "</span>" : "") +
+                renderBadge(item, "pm-badge") +
             "</div>" +
             '<h2 class="pm-title">' + escapeHtml(item.title) + "</h2>" +
             '<p class="pm-role">' + escapeHtml(item.role) + " ｜ " + escapeHtml(item.subtitle) + "</p>" +
