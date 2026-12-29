@@ -844,7 +844,7 @@ window.PORTFOLIO_DATA = {
             title: "餐饮创业模拟器（神经网络版）& 合同陷阱游戏",
             desc: "以神经网络替代线性公式预测日营收与影响因子，配套商业合同陷阱识别互动游戏与 Docker 部署。",
             period: "2025 – 2026",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552513702_smartfood-sim-cover.webp",
             sourceHost: "karyll-z",
             details: "基于 Python Flask 与神经网络非线性预测模型捕捉装修、服务、口碑、员工士气与天气对餐饮经营的联合影响，输出置信区间与可解释因子，并配套商业合同陷阱识别小游戏。"
         },
@@ -856,7 +856,7 @@ window.PORTFOLIO_DATA = {
             title: "「灵犀」— 腾讯生态下一代 AI 陪伴产品方案",
             desc: "依托混元大模型与微信/QQ 入口设计的「人生智能体 Co-pilot」方案，含用户调研、商业模式与防沉迷机制。",
             period: "2025",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552509838_lingxi-ai-companion-cover.webp",
             sourceHost: "karyll-x",
             details: "腾讯青科产品经理参赛方案，系统拆解多模态情感陪伴场景、分级订阅变现模型与防沉迷护栏机制，沉淀完整调研分析与产品方案文档。"
         },
@@ -868,7 +868,7 @@ window.PORTFOLIO_DATA = {
             title: "交通工具概念设计与 Blender 3D 建模",
             desc: "从情绪板、手绘草图与 AI 概念抽卡出发，完成两版整车 3D 建模（含 car3.glb）与两张正式展板。",
             period: "2026.04 – 2026.06",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552513303_vehicle-3d-cover.webp",
             sourceHost: "karyll-x + karyll-z",
             details: "融合用户画像、手绘表达、AI 形态发散与 Blender 整车建模，产出 car3.glb 三维模型与正式展板成图，后续计划接入网页交互式 3D 预览。"
         },
@@ -880,7 +880,7 @@ window.PORTFOLIO_DATA = {
             title: "木韵星瞳 — 木星主题环保边几",
             desc: "利用带天然木节的弃置木材呼应木星大红斑意象，结合传统榫卯、双层储物桌面与 T 字异形桌脚。",
             period: "2024.10 – 2025.04",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552531969_wood-jupiter-table-cover.webp",
             sourceHost: "karyll-x + karyll-z",
             details: "由课程提案迭代至米兰设计周与工业设计大赛参赛作品，完整保留渲染视图、细节图、展板 PSD 与参赛文案。"
         },
@@ -892,7 +892,7 @@ window.PORTFOLIO_DATA = {
             title: "家用极简套系智能垃圾桶",
             desc: "面向都市白领客/厨/卫/卧四类家居场景做人机工学调研、套系化 Blender 建模与概念演示视频。",
             period: "2025.06",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552507023_smart-trash-bin-cover.webp",
             sourceHost: "karyll-x + karyll-z",
             details: "结合细分场景垃圾投放动线与人机高度调研，产出多版 Blender 渲染源工程、展板 PDF 与《都市白领的垃圾桶创新设计》概念视频。"
         },
@@ -904,7 +904,7 @@ window.PORTFOLIO_DATA = {
             title: "立式桌面拓展坞 PRO",
             desc: "面向轻薄本多接口扩展与桌面空间集约化痛点，完成模块化立式拓展坞建模渲染与可行性分析。",
             period: "2025.03",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552507848_vertical-dock-pro-cover.webp",
             sourceHost: "karyll-z",
             details: "通过立式模块化分区释放横向桌面面积，配套客厅/桌面场景 Blender 渲染图与《立式拓展坞可行性创新性分析》文档。"
         },
@@ -916,7 +916,7 @@ window.PORTFOLIO_DATA = {
             title: "AIGC 创意视觉 & 硬核科幻 CG 动画",
             desc: "收录 Mrdonothing 动态短片、敦煌飞天火箭概念图，以及 Rhino + Blender 未来太空工业货运飞船 CG。",
             period: "2024.11 – 2025.06",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552505171_aigc-cg-gallery-cover.webp",
             sourceHost: "karyll-z",
             details: "跨界视觉表达实验集，涵盖 AnimateDiff / ComfyUI / 即梦动态工作流短片、东方美学航天概念图与 Rhino 工业曲面科幻载具动画。"
         },
@@ -928,7 +928,7 @@ window.PORTFOLIO_DATA = {
             title: "开源硬件互动装置 & 秦代灵渠信息可视化",
             desc: "Arduino + PCA9685 16 路舵机 3D 打印装置与无限隧道光影原型；白金创意大赛秦代灵渠大型信息图。",
             period: "2023.11 – 2024.07",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552508120_hardware-lingqu-cover.webp",
             sourceHost: "karyll-z",
             details: "早期硬软探索与平面信息设计代表作：硬件侧融合机械视觉、多路舵机驱动与 3D 打印外壳；平面侧基于历史文献绘制秦代灵渠工程测量与太平坝大型信息可视化海报。"
         },
@@ -942,7 +942,7 @@ window.PORTFOLIO_DATA = {
             title: "基于索尼 mocopi 的动捕应用方案（2 套）",
             desc: "包含「青少年体态健康监测与干预系统」与「人因工程便携姿态/行为分析方案」两套完整应用提案。",
             period: "2025",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552503696_mocopi-proposals-cover.webp",
             sourceHost: "karyll-x",
             details: "围绕轻量穿戴式惯性动捕设备探索校园脊柱侧弯筛查闭环与便携人因行为分析工具，完整文档留存于个人知识库。"
         },
@@ -954,7 +954,7 @@ window.PORTFOLIO_DATA = {
             title: "火星梦境采集师 Nana（迪士尼体验概念赛）",
             desc: "火星基地主题世界观设定、主角 Nana 与机甲兔、载具「云帆号」及分镜玩法概念设计。",
             period: "2025",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552507444_mars-nana-disney-cover.webp",
             sourceHost: "karyll-x",
             details: "面向主题乐园与沉浸体验的原创 IP 提案，覆盖世界观叙事、角色与载具视觉设定及交互分镜流程。"
         },
@@ -966,7 +966,7 @@ window.PORTFOLIO_DATA = {
             title: "Unity 独立游戏、VR 博物馆与 SUGO 飞行汽车",
             desc: "收录 Escape from the Ghost、CarOne、SteamVR/PICO 虚拟博物馆客户端及 SUGO 飞行汽车城市动画。",
             period: "2024.03 – 2025.05",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552507866_unity-vr-sugo-cover.webp",
             sourceHost: "karyll-z",
             details: "早期三维与引擎实战合集，覆盖 Blender 角色建模、C# 赛车与交互原型、双平台 VR 博物馆打包与概念载具动画渲染。"
         },
@@ -978,7 +978,7 @@ window.PORTFOLIO_DATA = {
             title: "华理校园论坛骨架 & VR 俱乐部官网",
             desc: "ECUST_Forum（Django 6 + Vite + Tailwind + PostgreSQL）起步工程，及华东理工大学 VR 俱乐部官方门户。",
             period: "2025 – 2026.02",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552504513_ecust-web-works-cover.webp",
             sourceHost: "karyll-x + karyll-z",
             details: "包含前后端分离校园论坛接口规划与 Nginx/Gunicorn 部署实践，以及社团简介、成果展示与导航门户站点（ecustvr）。"
         },
@@ -990,7 +990,7 @@ window.PORTFOLIO_DATA = {
             title: "设计研究报告与材料工艺专题集",
             desc: "涵盖《文明 6》设计心理学、CNN 用户体验综述、云铸三维 3D 打印调研及沙漠/PLA/非遗面人材料展板。",
             period: "2024 – 2025",
-            cover: "",
+            cover: "https://img.karyll.fun/file/1798552503245_research-essays-cover.webp",
             sourceHost: "karyll-x + karyll-z",
             details: "系统沉淀多篇课程学术研究与材料展板成果（含桑基图可视化与产业调研），精选篇目将持续整理发布至个人博客。"
         }

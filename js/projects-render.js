@@ -606,7 +606,7 @@
                         "<h3>" + escapeHtml(item.title) + "</h3>" +
                         "<p>" + escapeHtml(item.desc) + "</p>" +
                         '<div class="pj-gallery-foot">' +
-                            (isAuditMode
+                            (isAuditMode && (!item.cover || !item.cover.trim())
                                 ? '<span class="pj-audit-tag">待传图床 · ' + escapeHtml(item.sourceHost) + "</span>"
                                 : "<span>" + escapeHtml(item.tag) + "</span>") +
                             '<span class="pj-gallery-more">详情 →</span>' +
@@ -845,7 +845,7 @@
             mediaHtml +
             '<div class="pm-section"><h4>作品简介</h4><p>' + escapeHtml(item.desc) + "</p></div>" +
             '<div class="pm-section"><h4>补充说明</h4><p>' + escapeHtml(item.details) + "</p></div>" +
-            (isAuditMode ? '<div class="pm-audit-note">素材位于：' + escapeHtml(item.sourceHost) + "（上传至 https://img.karyll.fun/ 后填入 js/projects-data.js）</div>" : "") +
+            (isAuditMode && (!item.cover || !item.cover.trim()) ? '<div class="pm-audit-note">素材位于：' + escapeHtml(item.sourceHost) + "（上传至 https://img.karyll.fun/ 后填入 js/projects-data.js）</div>" : "") +
             '<div class="pm-nav">' +
                 '<button type="button" data-modal-prev>← 上一项</button>' +
                 "<span>" + (state.modalIndex + 1) + " / " + state.modalList.length + "</span>" +
