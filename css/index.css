@@ -48,11 +48,104 @@ body {
     left: 0;
     width: 100%;
     height: 720px;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-image: url(../image/bglight.png);
-    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #14142E;
+    background-image:
+        radial-gradient(ellipse 62% 78% at 90% 84%, rgba(255, 253, 251, 0.50) 0%, rgba(252, 226, 139, 0.24) 28%, rgba(60, 44, 255, 0.14) 58%, rgba(23, 21, 48, 0) 80%),
+        radial-gradient(ellipse 56% 64% at 20% 84%, rgba(50, 65, 158, 0.44) 0%, rgba(29, 27, 68, 0.12) 60%, rgba(17, 17, 40, 0) 82%),
+        linear-gradient(128deg, #111128 0%, #1B1D47 50%, #273274 84%, #38468E 100%);
+    z-index: -1;
+}
+
+.bglight-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 56% 68% at 72% 54%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.40) 60%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(ellipse 56% 68% at 72% 54%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.40) 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+.bglight-stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.bglight-astrolabe {
+    position: absolute;
+    width: 780px;
+    height: 780px;
+    left: calc(50% + 284px);
+    top: 410px;
+    transform: translate(-50%, -50%);
+    display: block;
+    overflow: visible;
+}
+
+.astro-ring-outer {
+    transform-origin: 400px 400px;
+    animation: astroSpinCW 120s linear infinite;
+    will-change: transform;
+}
+
+.astro-ring-inner {
+    transform-origin: 400px 400px;
+    animation: astroSpinCCW 180s linear infinite;
+    will-change: transform;
+}
+
+.bg-star-pulse {
+    animation: bgStarPulse 5.8s ease-in-out infinite;
+}
+
+.bg-star-d1 { animation-delay: 0s; }
+.bg-star-d2 { animation-delay: -2.1s; animation-duration: 7.2s; }
+.bg-star-d3 { animation-delay: -4.3s; animation-duration: 6.4s; }
+
+/* 静态可平铺纸感微颗粒，一次光栅化缓存，避免每帧实时滤镜开销 */
+.bglight-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.065;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 160px 160px;
+}
+
+.bglight.is-offscreen .astro-ring-outer,
+.bglight.is-offscreen .astro-ring-inner,
+.bglight.is-offscreen .bg-star-pulse {
+    animation-play-state: paused;
+}
+
+@keyframes astroSpinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes astroSpinCCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes bgStarPulse {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 0.28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .astro-ring-outer,
+    .astro-ring-inner,
+    .bg-star-pulse {
+        animation: none !important;
+    }
 }
 
 /* 首屏 */
@@ -60,6 +153,8 @@ body {
 .firstScreen {
     position: relative;
     height: 720px;
+    z-index: 1;
+    isolation: isolate;
 }
 
 
@@ -887,6 +982,13 @@ body {
         bottom: 48px;
     }
 
+    .bglight-astrolabe {
+        width: 620px;
+        height: 620px;
+        left: calc(100% - 244px);
+        top: 448px;
+    }
+
     .brain {
         overflow: hidden;
     }
@@ -934,6 +1036,13 @@ body {
         width: 340px;
         height: 340px;
         bottom: 84px;
+    }
+
+    .bglight-astrolabe {
+        width: 520px;
+        height: 520px;
+        left: calc(100% - 194px);
+        top: 466px;
     }
 }
 
@@ -1019,12 +1128,24 @@ body {
     .bglight {
         height: 100%;
         min-height: 0;
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center top;
         position: absolute;
         top: 0;
-        left: 0; 
+        left: 0;
+        background-image:
+            radial-gradient(ellipse 84% 48% at 50% 68%, rgba(255, 253, 251, 0.28) 0%, rgba(252, 226, 139, 0.16) 36%, rgba(60, 44, 255, 0.12) 64%, rgba(17, 17, 40, 0) 88%),
+            linear-gradient(170deg, #111128 0%, #191B44 48%, #252F6E 86%, #344186 100%);
+    }
+
+    .bglight-grid {
+        -webkit-mask-image: radial-gradient(ellipse 84% 52% at 50% 68%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.30) 58%, rgba(0, 0, 0, 0) 100%);
+        mask-image: radial-gradient(ellipse 84% 52% at 50% 68%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.30) 58%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .bglight-astrolabe {
+        width: 430px;
+        height: 430px;
+        left: 50%;
+        top: 67.5%;
     }
     
     .lightwhere {

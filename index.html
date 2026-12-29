@@ -19,7 +19,7 @@
     <link rel="shortcut icon" href="favicon.ico" />
 
     <link rel="stylesheet" href="css/base.css?v=20261229j">
-    <link rel="stylesheet" href="css/index.css?v=20261229j">
+    <link rel="stylesheet" href="css/index.css?v=20261229q">
     <link rel="stylesheet" href="css/projects.css?v=20261229p">
     <style>
         /* 全程隐藏滚动条 */
@@ -32,7 +32,7 @@
             overflow: hidden;
         }
     </style>
-    <script src="js/effect.js?v=20261229b"></script>
+    <script src="js/effect.js?v=20261229q"></script>
 </head>
 
 <body data-light-enabled="true">
@@ -140,8 +140,141 @@
                     </a>
                 </div>
             </div>
-            <!-- 背景光效 -->
-            <div class="bglight"></div>
+            <!-- 首屏背景：古典星象仪 × 工业设计蓝图（纯矢量 SVG + CSS 极缓微动，零大图加载） -->
+            <div class="bglight" aria-hidden="true">
+                <div class="bglight-grid"></div>
+                <svg class="bglight-stars" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="591" cy="494" r="1.25" fill="#FCE28B" opacity="0.63"/>
+                    <circle cx="412" cy="33" r="0.75" fill="#B9C8FF" opacity="0.61"/>
+                    <circle cx="777" cy="162" r="0.75" fill="#B9C8FF" opacity="0.46"/>
+                    <circle cx="984" cy="489" r="0.75" fill="#B9C8FF" opacity="0.60"/>
+                    <circle cx="200" cy="152" r="0.75" fill="#B9C8FF" opacity="0.65"/>
+                    <circle cx="187" cy="40" r="0.75" fill="#FCE28B" opacity="0.32"/>
+                    <circle class="bg-star-pulse bg-star-d1" cx="806" cy="21" r="1.8" fill="#B9C8FF" opacity="0.85"/>
+                    <path class="bg-star-pulse bg-star-d2" d="M799 21H813M806 14V28" stroke="#B9C8FF" stroke-opacity="0.58" stroke-width="0.7"/>
+                    <circle cx="224" cy="633" r="0.75" fill="#FFFFFF" opacity="0.46"/>
+                    <circle cx="413" cy="90" r="0.75" fill="#FCE28B" opacity="0.57"/>
+                    <circle cx="970" cy="675" r="0.75" fill="#FFFFFF" opacity="0.64"/>
+                    <circle cx="1279" cy="358" r="0.75" fill="#FCE28B" opacity="0.65"/>
+                    <circle cx="951" cy="493" r="0.75" fill="#FFFFFF" opacity="0.29"/>
+                    <circle cx="1338" cy="290" r="0.75" fill="#B9C8FF" opacity="0.44"/>
+                    <circle cx="1228" cy="200" r="0.75" fill="#FFFFFF" opacity="0.58"/>
+                    <circle cx="950" cy="448" r="0.75" fill="#FCE28B" opacity="0.59"/>
+                    <circle cx="727" cy="25" r="0.75" fill="#FFFFFF" opacity="0.52"/>
+                    <circle cx="825" cy="513" r="0.75" fill="#FCE28B" opacity="0.47"/>
+                    <circle cx="1052" cy="241" r="0.75" fill="#FFFFFF" opacity="0.44"/>
+                    <circle cx="412" cy="661" r="0.75" fill="#FFFFFF" opacity="0.44"/>
+                    <circle cx="377" cy="493" r="1.25" fill="#FFFFFF" opacity="0.60"/>
+                    <circle cx="556" cy="657" r="0.75" fill="#FCE28B" opacity="0.31"/>
+                    <circle cx="453" cy="160" r="0.75" fill="#FCE28B" opacity="0.63"/>
+                    <circle cx="706" cy="656" r="0.75" fill="#FCE28B" opacity="0.58"/>
+                    <circle cx="714" cy="526" r="0.75" fill="#FCE28B" opacity="0.37"/>
+                    <circle cx="843" cy="30" r="1.25" fill="#FFFFFF" opacity="0.45"/>
+                    <circle cx="626" cy="56" r="0.75" fill="#FFFFFF" opacity="0.33"/>
+                    <circle cx="1061" cy="368" r="0.75" fill="#FFFFFF" opacity="0.60"/>
+                    <circle cx="1161" cy="204" r="0.75" fill="#FFFFFF" opacity="0.36"/>
+                    <circle cx="1108" cy="170" r="0.75" fill="#B9C8FF" opacity="0.46"/>
+                    <circle cx="186" cy="58" r="0.75" fill="#FCE28B" opacity="0.44"/>
+                    <circle cx="435" cy="404" r="0.75" fill="#FCE28B" opacity="0.63"/>
+                    <circle cx="781" cy="86" r="1.25" fill="#B9C8FF" opacity="0.41"/>
+                    <circle cx="993" cy="168" r="0.75" fill="#B9C8FF" opacity="0.41"/>
+                    <circle class="bg-star-pulse bg-star-d2" cx="915" cy="404" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+                    <path class="bg-star-pulse bg-star-d3" d="M908 404H922M915 397V411" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="0.7"/>
+                    <circle cx="494" cy="45" r="0.75" fill="#FCE28B" opacity="0.37"/>
+                    <circle cx="1105" cy="534" r="1.25" fill="#FCE28B" opacity="0.37"/>
+                    <circle cx="764" cy="432" r="1.25" fill="#FFFFFF" opacity="0.68"/>
+                    <circle cx="1223" cy="158" r="0.75" fill="#FFFFFF" opacity="0.37"/>
+                    <circle cx="282" cy="177" r="1.25" fill="#FFFFFF" opacity="0.59"/>
+                    <circle cx="973" cy="441" r="0.75" fill="#FFFFFF" opacity="0.62"/>
+                    <circle cx="806" cy="99" r="0.75" fill="#B9C8FF" opacity="0.50"/>
+                    <circle cx="919" cy="484" r="0.75" fill="#FFFFFF" opacity="0.33"/>
+                    <circle cx="1077" cy="623" r="0.75" fill="#FCE28B" opacity="0.67"/>
+                    <circle cx="1228" cy="279" r="0.75" fill="#FCE28B" opacity="0.55"/>
+                    <circle cx="1176" cy="34" r="0.75" fill="#FFFFFF" opacity="0.53"/>
+                    <circle cx="1260" cy="306" r="0.75" fill="#FCE28B" opacity="0.30"/>
+                    <circle class="bg-star-pulse bg-star-d1" cx="1117" cy="497" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+                    <path class="bg-star-pulse bg-star-d2" d="M1110 497H1124M1117 490V504" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="0.7"/>
+                    <circle cx="394" cy="52" r="0.75" fill="#FFFFFF" opacity="0.35"/>
+                    <circle cx="929" cy="521" r="0.75" fill="#FFFFFF" opacity="0.34"/>
+                    <circle cx="1244" cy="437" r="0.75" fill="#B9C8FF" opacity="0.59"/>
+                    <circle class="bg-star-pulse bg-star-d3" cx="771" cy="478" r="1.8" fill="#B9C8FF" opacity="0.85"/>
+                    <path class="bg-star-pulse bg-star-d1" d="M764 478H778M771 471V485" stroke="#B9C8FF" stroke-opacity="0.58" stroke-width="0.7"/>
+                    <circle cx="1332" cy="62" r="0.75" fill="#FFFFFF" opacity="0.25"/>
+                    <circle cx="1152" cy="46" r="0.75" fill="#FFFFFF" opacity="0.49"/>
+                    <circle class="bg-star-pulse bg-star-d1" cx="802" cy="155" r="1.25" fill="#FFFFFF" opacity="0.60"/>
+                    <circle cx="843" cy="398" r="0.75" fill="#FFFFFF" opacity="0.26"/>
+                    <circle cx="690" cy="183" r="1.25" fill="#FFFFFF" opacity="0.48"/>
+                    <circle cx="1095" cy="343" r="0.75" fill="#FFFFFF" opacity="0.37"/>
+                    <circle cx="121" cy="304" r="1.5" fill="#FFFFFF" opacity="0.55"/>
+                    <circle cx="407" cy="259" r="0.75" fill="#FFFFFF" opacity="0.56"/>
+                    <circle cx="167" cy="329" r="0.75" fill="#FFFFFF" opacity="0.42"/>
+                    <circle cx="149" cy="80" r="0.75" fill="#FCE28B" opacity="0.65"/>
+                    <circle cx="39" cy="104" r="0.75" fill="#FCE28B" opacity="0.59"/>
+                    <circle cx="202" cy="512" r="0.75" fill="#FCE28B" opacity="0.32"/>
+                    <circle cx="900" cy="679" r="0.75" fill="#FFFFFF" opacity="0.35"/>
+                    <circle cx="1079" cy="539" r="0.75" fill="#FFFFFF" opacity="0.37"/>
+                    <circle cx="1219" cy="268" r="0.75" fill="#FCE28B" opacity="0.28"/>
+                    <circle cx="1089" cy="562" r="0.75" fill="#FFFFFF" opacity="0.59"/>
+                    <circle cx="566" cy="210" r="1.25" fill="#B9C8FF" opacity="0.63"/>
+                    <circle cx="793" cy="203" r="0.75" fill="#FFFFFF" opacity="0.61"/>
+                    <circle cx="263" cy="157" r="0.75" fill="#FCE28B" opacity="0.63"/>
+                    <circle cx="1115" cy="287" r="0.75" fill="#FCE28B" opacity="0.67"/>
+                    <circle cx="1047" cy="386" r="0.75" fill="#FCE28B" opacity="0.36"/>
+                    <circle class="bg-star-pulse bg-star-d2" cx="1161" cy="30" r="1.25" fill="#FCE28B" opacity="0.68"/>
+                    <circle cx="928" cy="694" r="0.75" fill="#FFFFFF" opacity="0.49"/>
+                    <circle cx="306" cy="604" r="0.75" fill="#FFFFFF" opacity="0.39"/>
+                    <circle cx="200" cy="202" r="1.25" fill="#FFFFFF" opacity="0.31"/>
+                    <circle cx="594" cy="282" r="0.75" fill="#FFFFFF" opacity="0.45"/>
+                    <circle cx="326" cy="127" r="0.75" fill="#FFFFFF" opacity="0.49"/>
+                    <circle cx="700" cy="30" r="0.75" fill="#FFFFFF" opacity="0.25"/>
+                    <circle cx="786" cy="532" r="1.25" fill="#B9C8FF" opacity="0.42"/>
+                    <circle cx="1369" cy="410" r="0.75" fill="#B9C8FF" opacity="0.45"/>
+                    <circle cx="436" cy="645" r="0.75" fill="#FFFFFF" opacity="0.61"/>
+                    <circle cx="403" cy="691" r="1.25" fill="#FFFFFF" opacity="0.57"/>
+                    <circle cx="100" cy="25" r="0.75" fill="#FFFFFF" opacity="0.40"/>
+                </svg>
+                <svg class="bglight-astrolabe" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="astroFade" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                            <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        </radialGradient>
+                        <mask id="astroMask">
+                            <rect width="800" height="800" fill="url(#astroFade)"/>
+                        </mask>
+                    </defs>
+                    <g mask="url(#astroMask)">
+                        <!-- 静态蓝图轴线与基准环 -->
+                        <line x1="20" y1="400" x2="780" y2="400" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.75"/>
+                        <line x1="400" y1="20" x2="400" y2="780" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.75"/>
+                        <line x1="125" y1="550" x2="675" y2="250" stroke="#FCE28B" stroke-opacity="0.12" stroke-width="0.75"/>
+                        <circle cx="400" cy="400" r="186" fill="none" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="0.75"/>
+                        <circle cx="400" cy="400" r="356" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.75"/>
+                        <!-- 制图十字定位标 -->
+                        <path d="M180 194v12M174 200h12M620 594v12M614 600h12M206 604v10M201 609h10" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="0.85"/>
+                        <!-- 外层星象仪刻度盘（极缓顺时针 120s/圈） -->
+                        <g class="astro-ring-outer">
+                            <circle cx="400" cy="400" r="248" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.85"/>
+                            <circle cx="400" cy="400" r="270" fill="none" stroke="#FCE28B" stroke-opacity="0.24" stroke-width="0.85" stroke-dasharray="2 7"/>
+                            <path d="M648.0 400.0L661.0 400.0 M614.8 524.0L626.0 530.5 M524.0 614.8L530.5 626.0 M400.0 648.0L400.0 661.0 M276.0 614.8L269.5 626.0 M185.2 524.0L174.0 530.5 M152.0 400.0L139.0 400.0 M185.2 276.0L174.0 269.5 M276.0 185.2L269.5 174.0 M400.0 152.0L400.0 139.0 M524.0 185.2L530.5 174.0 M614.8 276.0L626.0 269.5" stroke="#FCE28B" stroke-opacity="0.44" stroke-width="1.05"/>
+                            <path d="M639.5 464.2L646.8 466.1 M575.4 575.4L580.7 580.7 M464.2 639.5L466.1 646.8 M335.8 639.5L333.9 646.8 M224.6 575.4L219.3 580.7 M160.5 464.2L153.2 466.1 M160.5 335.8L153.2 333.9 M224.6 224.6L219.3 219.3 M335.8 160.5L333.9 153.2 M464.2 160.5L466.1 153.2 M575.4 224.6L580.7 219.3 M639.5 335.8L646.8 333.9" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="0.85"/>
+                            <path d="M647.1 421.6L650.5 421.9 M644.2 443.1L647.7 443.7 M633.0 484.8L636.3 486.0 M624.8 504.8L627.9 506.3 M603.1 542.2L606.0 544.3 M590.0 559.4L592.7 561.7 M559.4 590.0L561.7 592.7 M542.2 603.1L544.3 606.0 M504.8 624.8L506.3 627.9 M484.8 633.0L486.0 636.3 M443.1 644.2L443.7 647.7 M421.6 647.1L421.9 650.5 M378.4 647.1L378.1 650.5 M356.9 644.2L356.3 647.7 M315.2 633.0L314.0 636.3 M295.2 624.8L293.7 627.9 M257.8 603.1L255.7 606.0 M240.6 590.0L238.3 592.7 M210.0 559.4L207.3 561.7 M196.9 542.2L194.0 544.3 M175.2 504.8L172.1 506.3 M167.0 484.8L163.7 486.0 M155.8 443.1L152.3 443.7 M152.9 421.6L149.5 421.9 M152.9 378.4L149.5 378.1 M155.8 356.9L152.3 356.3 M167.0 315.2L163.7 314.0 M175.2 295.2L172.1 293.7 M196.9 257.8L194.0 255.7 M210.0 240.6L207.3 238.3 M240.6 210.0L238.3 207.3 M257.8 196.9L255.7 194.0 M295.2 175.2L293.7 172.1 M315.2 167.0L314.0 163.7 M356.9 155.8L356.3 152.3 M378.4 152.9L378.1 149.5 M421.6 152.9L421.9 149.5 M443.1 155.8L443.7 152.3 M484.8 167.0L486.0 163.7 M504.8 175.2L506.3 172.1 M542.2 196.9L544.3 194.0 M559.4 210.0L561.7 207.3 M590.0 240.6L592.7 238.3 M603.1 257.8L606.0 255.7 M624.8 295.2L627.9 293.7 M633.0 315.2L636.3 314.0 M644.2 356.9L647.7 356.3 M647.1 378.4L650.5 378.1" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="0.65"/>
+                            <!-- 金色天球节点 -->
+                            <circle cx="152" cy="400" r="3.2" fill="#FCE28B" opacity="0.88"/>
+                            <circle cx="152" cy="400" r="9.5" fill="none" stroke="#FCE28B" stroke-opacity="0.36" stroke-width="0.75"/>
+                            <circle cx="575.4" cy="224.6" r="2.2" fill="#FFFFFF" opacity="0.76"/>
+                        </g>
+                        <!-- 内层黄道倾角轨道（极缓逆时针 180s/圈） -->
+                        <g class="astro-ring-inner">
+                            <ellipse cx="400" cy="400" rx="310" ry="102" fill="none" stroke="#FCE28B" stroke-opacity="0.28" stroke-width="0.9" transform="rotate(-21 400 400)"/>
+                            <ellipse cx="400" cy="400" rx="224" ry="74" fill="none" stroke="#B9AFFF" stroke-opacity="0.22" stroke-width="0.75" stroke-dasharray="5 5" transform="rotate(14 400 400)"/>
+                            <circle cx="689" cy="289" r="2.6" fill="#FCE28B" opacity="0.82"/>
+                        </g>
+                    </g>
+                </svg>
+                <div class="bglight-grain"></div>
+            </div>
         </div>
         <!-- 首屏 end -->
 
