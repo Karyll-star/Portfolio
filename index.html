@@ -8,79 +8,84 @@
     <!-- 网站TDK三大标签SEO优化 -->
     <title>karyll｜周兴</title>
     <!-- 描述 -->
-    <meta name="description" content="个人作品集 - karyll。基于 me2021 模板定制的作品集展示页。" />
+    <meta name="description" content="个人作品集 - karyll（周兴）。AI、XR、软硬结合与工业设计作品集展示。" />
     <!-- 关键字 -->
-    <meta name="Keywords" content="karyll, 作品集, 设计师, UI, 视觉设计" />
+    <meta name="Keywords" content="karyll, 周兴, 作品集, 产品设计, 工业设计, AI, XR" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
 
-
     <link rel="shortcut icon" href="favicon.ico" />
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/projects.css">
     <style>
         /* 全程隐藏滚动条 */
         ::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Opera */
+            display: none;
         }
         body {
-            -ms-overflow-style: none;  /* IE, Edge */
-            scrollbar-width: none;  /* Firefox */
-            overflow: hidden; /* 初始禁止滚动 */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            overflow: hidden;
         }
     </style>
     <script src="js/effect.js"></script>
-   
-
 </head>
 
 <body data-light-enabled="true">
-    <div id="lottie-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; z-index: 9999; display: flex; justify-content: center; align-items: center;"></div>
+    <div id="lottie-container" title="点击跳过" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; z-index: 9999; display: flex; justify-content: center; align-items: center; cursor: pointer;"></div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
     <script>
-        var animation = lottie.loadAnimation({
-            container: document.getElementById('lottie-container'),
-            renderer: 'svg',
-            loop: true,
-            autoplay: true,
-            path: 'assets/walking_dog.json' 
-        });
-
-        // 固定的展示3s，不等待网站加载
-        setTimeout(function() {
+        (function () {
             var container = document.getElementById('lottie-container');
-            container.style.transition = 'opacity 0.5s ease';
-            container.style.opacity = '0';
-            setTimeout(function() {
-                container.style.display = 'none';
-                document.body.style.overflow = 'auto'; // 恢复滚动
-            }, 500); // 等待淡出动画结束
-        }, 2000);
+            var hidden = false;
+            function hideSplash() {
+                if (hidden || !container) return;
+                hidden = true;
+                container.style.transition = 'opacity 0.5s ease';
+                container.style.opacity = '0';
+                setTimeout(function () {
+                    container.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 500);
+            }
+            if (window.lottie && container) {
+                window.lottie.loadAnimation({
+                    container: container,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'assets/walking_dog.json'
+                });
+            }
+            if (container) container.addEventListener('click', hideSplash);
+            setTimeout(hideSplash, 2000);
+        })();
     </script>
 
-     <!-- Start of Howxm client code snippet -->
-<script>
-function _howxm(){_howxmQueue.push(arguments)}
-window._howxmQueue=window._howxmQueue||[];
-_howxm('setAppID','2c258d67-2561-40bd-a76e-65452e0bd8b0');
-(function(){var scriptId='howxm_script';
-if(!document.getElementById(scriptId)){
-var e=document.createElement('script'),
-t=document.getElementsByTagName('script')[0];
-e.setAttribute('id',scriptId);
-e.type='text/javascript';e.async=!0;
-e.src='https://static.howxm.com/sdk.js';
-t.parentNode.insertBefore(e,t)}})();
-</script>
-<!-- End of Howxm client code snippet -->
+    <!-- Start of Howxm client code snippet -->
+    <script>
+        function _howxm(){_howxmQueue.push(arguments)}
+        window._howxmQueue=window._howxmQueue||[];
+        _howxm('setAppID','2c258d67-2561-40bd-a76e-65452e0bd8b0');
+        (function(){var scriptId='howxm_script';
+        if(!document.getElementById(scriptId)){
+        var e=document.createElement('script'),
+        t=document.getElementsByTagName('script')[0];
+        e.setAttribute('id',scriptId);
+        e.type='text/javascript';e.async=!0;
+        e.src='https://static.howxm.com/sdk.js';
+        t.parentNode.insertBefore(e,t)}})();
+    </script>
+    <!-- End of Howxm client code snippet -->
+
     <!-- 光效 -->
     <div id="light"></div>
     <div class="lightwhere">
         <div class="bglight"></div>
-
 
         <!-- 首屏 start -->
         <div class="firstScreen">
@@ -88,7 +93,6 @@ t.parentNode.insertBefore(e,t)}})();
                 <!-- 导航栏 -->
                 <nav>
                     <div class="logo"></div>
-                    <!-- 请将 href 替换为你的简历外链或仓库中的相对路径，如 assets/karyll_resume.pdf -->
                     <a href="assets/周兴-通用简历25918.pdf" target="_blank" download="周兴-通用简历25918.pdf">
                         <div class="download">下载简历</div>
                     </a>
@@ -103,128 +107,79 @@ t.parentNode.insertBefore(e,t)}})();
                     <p>一个产品设计界的攀登者<br>
                         拥有一颗毫无边界的好奇心和一股心无旁骛的探索力</p>
                     <div class="link">
-                        <!-- 替换以下链接为你的社交地址 -->
-                        <a href="https://x.com/KaryllXXD" target="_blank" title='Twitter'></a>
-
-                        <a href="https://blog.karyll.art/" target="_blank" title="Blog"></a>
-                        <a href="https://www.zcool.com.cn/u/26219973" target="_blank" title="站酷"></a>
-                        <a href="https://github.com/Karyll-star"  title="微博"></a>
-                        <!-- 公众号二维码：若使用图床，替换 .subcode 背景图片为外链 -->
-
-                        <a href="https://500px.com.cn/karyll" target="_blank" title="视觉中国"></a>
-                        <!-- 微信二维码：替换 .mecode 背景图片为图床链接 -->
-                        <a href="https://img.karyll.xn--6qq986b3xl/file/1762874899926_微信二维码.jpg
-                        " target="_blank"title="微信">
+                        <a href="https://x.com/KaryllXXD" target="_blank" rel="noopener noreferrer" title="Twitter"></a>
+                        <a href="https://blog.karyll.art/" target="_blank" rel="noopener noreferrer" title="Blog"></a>
+                        <a href="https://www.zcool.com.cn/u/26219973" target="_blank" rel="noopener noreferrer" title="站酷"></a>
+                        <a href="https://github.com/Karyll-star" target="_blank" rel="noopener noreferrer" title="GitHub"></a>
+                        <a href="https://500px.com.cn/karyll" target="_blank" rel="noopener noreferrer" title="视觉中国"></a>
+                        <a href="https://img.karyll.fun/file/1762874899926_微信二维码.jpg" target="_blank" rel="noopener noreferrer" title="微信">
                             <div class="mecode"></div>
                         </a>
                         <a href="mailto:karyllddx@gmail.com" title="邮箱">
                             <div class="email">karyllddx@gmail.com</div>
                         </a>
                     </div>
-
                 </div>
-                <!-- 首屏右边 -->
-                 <!-- 3D模型 -->
+                <!-- 首屏右边 3D模型 -->
                 <div class="fsright">
-<script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
-<spline-viewer loading-anim-type="spinner-small-light" url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></spline-viewer>
+                    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
+                    <spline-viewer loading-anim-type="spinner-small-light" url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></spline-viewer>
                 </div>
             </div>
             <!-- 背景光效 -->
             <div class="bglight"></div>
-            <!-- <div class="bglight1"></div>
-          <div class="bglight2"></div>
-          <div class="bglight3"></div>
-         <div class="bglight4"></div>
-          <div class="bglight5"></div> -->
-
         </div>
         <!-- 首屏 end -->
+
         <div class="decoline"></div>
-        <!-- 分割线 -->
-        <!-- 工业设计作品集 start-->
-        <div class="portfolio w">
-            <h1>工业设计作品集</h1>
-            <p>做过的事情，要记下来，时时去看，复盘短板，发扬优点，温故而知新，且不枉人间一趟</p>
-            <!-- 作品卡示例：使用外链图片（图床），请将下面的 src 替换为你图床中的真实 URL -->
-            <div class="portfoliocard">
-                <img class="portfolio-cover" src="https://your-image-host.example.com/project1-cover.jpg" loading="lazy" alt="Project 1 cover">
-                <div class="desc">
-                    <span>UI-小程序</span>
-                    <h2>示例作品：Project One</h2>
-                    <p>描述：这是一个示例作品，简短介绍项目目标与我的职责。</p>
-                    <a href="https://example.com" target="_blank">作品详情</a>
-                </div>
+
+        <!-- 板块一：T1 核心主打项目（原版 .portfoliocard 大横卡） -->
+        <div class="portfolio w" id="featured-section">
+            <div id="projects-audit-slot"></div>
+            <h1>核心主打项目</h1>
+            <div class="portfolio-head-bar">
+                <p>做过的事情，要记下来，时时去看，复盘短板，发扬优点，温故而知新，且不枉人间一趟</p>
+                <span class="section-sub-count">T1 精选 7 项</span>
             </div>
-            <div class="portfoliocard">
-                <img class="portfolio-cover" src="https://your-image-host.example.com/project2-cover.jpg" loading="lazy" alt="Project 2 cover">
-                <div class="desc">
-                    <span>UI-H5-Mobile</span>
-                    <h2>示例作品：Project Two</h2>
-                    <p>描述：这是另一个示例作品，展示移动端交互与视觉重构。</p>
-                    <a href="https://example.com" target="_blank">作品详情</a>
-                </div>
-            </div>
-            <div class="portfoliocard">
-                <img class="portfolio-cover" src="https://your-image-host.example.com/project3-cover.jpg" loading="lazy" alt="Project 3 cover">
-                <div class="desc">
-                    <span>UI-App-Web-运营</span>
-                    <h2>示例作品：Project Three</h2>
-                    <p>描述：项目简介与我的贡献摘要。</p>
-                    <a href="https://example.com" target="_blank">作品详情</a>
-                </div>
-            </div>
-            <div class="portfoliocard">
-                <img class="portfolio-cover" src="https://your-image-host.example.com/project4-cover.jpg" loading="lazy" alt="Project 4 cover">
-                <div class="desc">
-                    <span>UI-App</span>
-                    <h2>示例作品：Project Four</h2>
-                    <p>描述：项目展示，包含交互与动效说明。</p>
-                    <a href="https://example.com" target="_blank">作品详情</a>
-                </div>
-            </div>
+            <div id="featured-projects"></div>
         </div>
 
-        <!-- 去码头整点薯条 -->
-        <div class="chips w">
-            <h1>去码头整点薯条🍟</h1>
-            <p>记录了一些自己的练习，和一些有趣的小玩意儿</p>
-            <div class="firstchip">
-                <div class="fl">
-                    <div class="pop">
-                        <a href="https://www.figma.com/community/file/1112948227193153617" target="_blank">Figma文件链接</a>
-                    </div>
-                </div>
-                <div class="fr">
-                    <div class="pop">
-                        <a href="https://www.figma.com/community/file/1089387236233953847" target="_blank">Figma文件链接</a>
-                    </div>
-                </div>
+        <!-- 板块二：T2 分类精选作品库（双列原版毛玻璃卡片 + 分类筛选） -->
+        <div class="portfolio w" id="selected-section">
+            <h1>分类作品库</h1>
+            <div class="portfolio-head-bar">
+                <p>按方向浏览嵌入式机电、数据工具、XR 真机原型、AIGC 与工业设计代表作</p>
+                <div class="portfolio-tabs" id="selected-tabs"></div>
             </div>
-            <div class="secchip">
-                <div class="fl">
-                    <h4>3D之<br>Blender练习</h4>
-                    <p>辛苦拧了一天的螺丝，回到家不得摇个骰子开瓶<br>快乐水，美滋滋（这个卡片没有链接🔗）</p>
-                    <div class="thrdimg"></div>
-                </div>
-                <div class="fr">
-                    <!-- <iframe src="//player.bilibili.com/player.html?aid=427518843&bvid=BV1o3411g78E&cid=748357449&page=1"
-                        scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe> -->
-                    <video src="upload/cyber.avi" poster="../个人网站/upload/cyber.png" autoplay="autoplay" muted="muted"
-                        loop="loop" controls="controls" height="321px">您的浏览器不支持video标签</video>
-                </div>
-            </div>
+            <div class="pj-selected-grid" id="selected-projects"></div>
+        </div>
 
-            <div class="thichip">
-                <div class="fl">
-                    <div class="snow"></div>
+        <!-- 板块三：去码头整点薯条（三列毛玻璃轻展示画廊，收纳 T3 与 T4 项目） -->
+        <div class="portfolio w" id="gallery-section">
+            <h1>去码头整点薯条🍟</h1>
+            <div class="portfolio-head-bar">
+                <p>记录了一些轻展示实验、3D 建模、概念提案与专题研究</p>
+                <div class="portfolio-tabs" id="gallery-tabs"></div>
+            </div>
+            <div class="pj-gallery-grid" id="gallery-grid"></div>
+        </div>
+
+        <!-- 板块四：经历与荣誉（双列毛玻璃卡片） -->
+        <div class="portfolio w" id="timeline-section">
+            <h1>经历与荣誉</h1>
+            <p>实习实践、社团科研与竞赛获奖记录</p>
+            <div class="tl-grid">
+                <div class="tl-column">
+                    <h3 class="tl-col-title">实习、科研与社团</h3>
+                    <ul class="tl-list" id="timeline-experiences"></ul>
                 </div>
-                <div class="fr"></div>
+                <div class="tl-column">
+                    <h3 class="tl-col-title">竞赛与荣誉</h3>
+                    <ul class="tl-list" id="timeline-awards"></ul>
+                </div>
             </div>
         </div>
     </div>
-
-
 
     <!-- 第二大脑 -->
     <div class="brain">
@@ -233,11 +188,11 @@ t.parentNode.insertBefore(e,t)}})();
             <div class="desc">
                 <h1>我的第二大脑</h1>
                 <p>好记性不如烂笔头，在学习工作之余也应将自己的所学所感记录下来，一是成长的脚印，二是分享出去，和我一样遇到类似的问题的朋友可以更快攻破难关，整理更新中...</p>
-                <a href="https://blog.karyll.art/"
-                    target="_blank">打开Blog</a>
+                <a href="https://blog.karyll.art/" target="_blank" rel="noopener noreferrer">打开Blog</a>
             </div>
         </div>
     </div>
+
     <!-- 影像集 -->
     <div class="album">
         <div class="w">
@@ -258,35 +213,31 @@ t.parentNode.insertBefore(e,t)}})();
                     读万卷书，行万里路，观世间百态，做坦荡旅人<br>
                     提高审美，感悟世界<br>
                 </p>
-                <a href="https://unsplash.com/@guiyu " target=" _blank">看看我的 Unsplash</a>
+                <a href="https://500px.com.cn/karyll" target="_blank" rel="noopener noreferrer">看看我的 500px</a>
             </div>
-
         </div>
-
     </div>
 
     <!-- 关于我 -->
-
     <div class="about">
         <h1>关于我</h1>
         <p>
-            我是一个对新鲜事物有巨大好奇心的人。<br>
-            我喜欢去探索，探索新型的工具；探索前沿的设计；探索舒适的交互；探索规范背后的原理；探索一切美学的事物。对设计细节和用户体验非常看重。<br>
-            从高中开始对手机系统，UI界面感兴趣，为了体验不同的系统，我给手机刷上各种各样的系统。现在我很幸运的进入了这一行，我从不给自己设限，为成为一名六边形战士而努力💪。<br><br>
-
-            不是科班出身，所以要付出更多努力去提升自己，但我不认为这是完全的坏事，计算机专业的我能更好的理解产品，理解代码逻辑，同时也能从体验上去做出分析优化，人生没有什么事是白白经历的，它总会在某一时刻生根发芽。<br>
-            我是一个刚踏入产品设计界的新生，我喜欢摄影，喜欢练字，喜欢溜达，喜欢一切美的东西，最后，我喜欢这个世界。<br>
+            我是周兴（karyll），一个对新鲜事物有巨大好奇心、游走于工业设计、空间交互与 AI 工程之间的探索者。<br>
+            我喜欢从真实人群与场景出发——无论是水下渔猎的光学痛点、家庭自驾的儿童安全，还是听障群体的跨群体沟通——先用调研与数据定义真问题，再用工业造型、3D 原型或全栈与大模型代码把想法做成可触摸的成品。<br><br>
+            从 STM32 闭环小车与 3D 打印实物，到 Unity AR/VR 真机体验，再到端侧模型微调与全栈工具，我从不给自己设限，努力把美学直觉与工程落地结合在一起。<br>
+            工作之余，我喜欢摄影，喜欢折腾工具与知识网络，喜欢一切认真打磨过的事物，最后，我喜欢这个世界。
         </p>
     </div>
+
     <div class="contact">
         <h1>联系我</h1>
         <div class="link">
-            <a href="https://x.com/KaryllXXD" target="_blank" title='Twitter'></a>
-            <a href="https://blog.karyll.art/" target="_blank" title="Blog"></a>
-            <a href="https://www.zcool.com.cn/u/26219973" target="_blank" title="站酷"></a>
-            <a href="https://github.com/Karyll-star"  title="微博"></a>
-            <a href="https://500px.com.cn/karyll" target="_blank" title="视觉中国"></a>
-            <a href="https://img.karyll.xn--6qq986b3xl/file/1762874899926_微信二维码.jpg" target="_blank"title="微信">
+            <a href="https://x.com/KaryllXXD" target="_blank" rel="noopener noreferrer" title="Twitter"></a>
+            <a href="https://blog.karyll.art/" target="_blank" rel="noopener noreferrer" title="Blog"></a>
+            <a href="https://www.zcool.com.cn/u/26219973" target="_blank" rel="noopener noreferrer" title="站酷"></a>
+            <a href="https://github.com/Karyll-star" target="_blank" rel="noopener noreferrer" title="GitHub"></a>
+            <a href="https://500px.com.cn/karyll" target="_blank" rel="noopener noreferrer" title="视觉中国"></a>
+            <a href="https://img.karyll.fun/file/1762874899926_微信二维码.jpg" target="_blank" rel="noopener noreferrer" title="微信">
                 <div class="mecode"></div>
             </a>
             <a href="mailto:karyllddx@gmail.com" title="邮箱">
@@ -295,8 +246,16 @@ t.parentNode.insertBefore(e,t)}})();
         </div>
     </div>
 
+    <!-- 站内项目详情弹窗 -->
+    <div id="project-modal" class="pm-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="pm-dialog">
+            <button type="button" class="pm-close" data-close-modal aria-label="关闭弹窗">×</button>
+            <div id="project-modal-body"></div>
+        </div>
+    </div>
 
-
+    <script src="js/projects-data.js"></script>
+    <script src="js/projects-render.js"></script>
 </body>
 
 </html>

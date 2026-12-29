@@ -1,0 +1,739 @@
+/**
+ * me.karyll.fun 作品集数据中心（中文版）
+ *
+ * 图床说明：
+ * - 所有封面图（cover）、详情图（gallery）与演示视频（video）均统一使用 Cloudflare 图床外链。
+ * - 将图片上传到 Cloudflare 图床后，直接填入对应的完整 https:// URL 即可生效。
+ * - 在 URL 留空期间，站点会自动渲染排版封面，保持视觉完整；访问 index.html?audit=1 可查看双机补图进度。
+ */
+
+window.PORTFOLIO_DATA = {
+    meta: {
+        imageHostBase: "https://img.karyll.fun/",
+        imageHostNote: "Cloudflare 图床（https://img.karyll.fun/）",
+        lang: "zh-CN"
+    },
+
+    categories: [
+        "全部",
+        "AI 与全栈",
+        "XR 与软硬结合",
+        "工业与 UI/UX"
+    ],
+
+    projects: [
+        /* ==================== T1 首页核心主打（7 项） ==================== */
+        {
+            id: "01",
+            slug: "arlib",
+            tier: "T1",
+            category: "XR 与软硬结合",
+            theme: "cobalt",
+            title: "智慧图书馆 AR 导航（ARlib）",
+            subtitle: "高校图书馆 AR 实景找书导航与阅读互动一体化应用",
+            period: "2024.05 – 2025.12",
+            role: "负责人 & 总策划（4 人跨学科团队）",
+            badge: "国家级大创项目",
+            tags: ["Unity AR", "React Native + Expo", "室内导航", "产品策划"],
+            summary: "面向高校图书馆找书效率低与阅读互动不足的痛点，整合 AR 实景找书导航、图书检索、AI 推荐与交流区，统筹跨学科团队完成多版 Unity 室内导航工程、校园建图与商业路演。",
+            metrics: [
+                { label: "项目级别", value: "国家级大创" },
+                { label: "团队角色", value: "负责人 / 总策划" },
+                { label: "工程迭代", value: "ARlib 01–03 多版" }
+            ],
+            details: {
+                problem: "高校图书馆藏书量大、排架编号抽象，学生找书耗时长且缺乏基于同本书/同领域的深度阅读互动。",
+                approach: "负责整体产品定义、信息架构与跨学科推进；联合开发基于 Unity AR 搭建校园实景建图与室内导航原型，并结合 React Native + Expo 探索移动端检索、AI 推荐与社区交流闭环。",
+                outcome: "完成多轮 Unity AR 工程迭代、中期检查与商业计划书，产出分级路演材料与实景导航测试视频。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\VR社\\ARlib新-桌面、Z:\\ARlib) 上传 AR 实景测试截图/短视频与核心界面到图床"
+        },
+        {
+            id: "02",
+            slug: "healaura",
+            tier: "T1",
+            category: "XR 与软硬结合",
+            theme: "violet",
+            title: "HealAura — 沉浸式 VR 心理疗愈应用",
+            subtitle: "正念冥想与游戏化情绪宣泄结合的 VR 数字疗愈空间",
+            period: "2025.03 – 2025.05",
+            role: "3D 产品设计师实习生（设计组原型设计）",
+            badge: "耶鲁线上实习",
+            tags: ["VR", "Unity", "Blender", "AIGC 辅助原型", "心理健康"],
+            summary: "结合正念冥想与游戏化情绪宣泄（如挥剑斩竹林）构建沉浸式 VR 心理疗愈体验；负责软件内容与 3D 场景交互原型设计，运用多模态 AIGC 加速概念可视化，并联合耶鲁多学院完成测试。",
+            metrics: [
+                { label: "项目背书", value: "耶鲁线上实习" },
+                { label: "交付产出", value: "中英策划 + 3D 资产" },
+                { label: "验证阶段", value: "多学院联合测试" }
+            ],
+            details: {
+                problem: "传统文字或音频冥想工具难以让高压群体快速进入沉浸状态，缺少安全、具象的情绪宣泄通道。",
+                approach: "参与 MVP3.0 策划与技术路线梳理，负责 3D 疗愈空间交互机制与 Blender/Unity 场景资产搭建，结合 SD、Midjourney、Runway 与 Sora 快速验证多套氛围方案。",
+                outcome: "完成可体验的 VR 交互原型与多版场景资产，2025 年 5 月联合耶鲁多学院完成用户测试反馈迭代。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\耶鲁) 挑选可公开脱敏的 3D 场景渲染图与交互截图上传图床"
+        },
+        {
+            id: "03",
+            slug: "handtalk-ai",
+            tier: "T1",
+            category: "AI 与全栈",
+            theme: "indigo",
+            title: "HandTalk AI — 无障碍手语实时识别与听障定量研究",
+            subtitle: "双群体统计建模 × 连续手语流式识别 × LLM 后处理闭环",
+            period: "2026.05 – 2026.07",
+            role: "定量用户研究 & 算法原型改造",
+            badge: "研究 + 算法全闭环",
+            tags: ["PyTorch", "FastAPI", "Nuxt 3", "LLM 后处理", "SPSS / 线性回归"],
+            summary: "围绕聋哑人与听人跨群体沟通痛点，先完成双群体定量问卷与多元线性回归分析，再构建连续手语实时识别与 BGE 语义检索管道，叠加 LLM 后处理优化无语境断句与成句连贯性。",
+            metrics: [
+                { label: "调研样本", value: "N = 133（双群体）" },
+                { label: "回归拟合", value: "Adj. R² = 0.646" },
+                { label: "识别链路", value: "CNN+BiLSTM+CTC+LLM" }
+            ],
+            details: {
+                problem: "听障与听人日常高频沟通存在语义割裂；现有端到端手语识别模型在连续流式场景下易出现词序生硬与无语境累积误差。",
+                approach: "前期采集聋哑人（N=72）与听人（N=61）双群体数据，以多元线性回归验证视觉提示与文字点单接受度对设备采纳的显著影响；工程侧基于 ResNet18 + 1D-CNN + BiLSTM + CTC 搭建流式识别，配合 BGE 中文语义检索与 LLM 后处理层完成自然成句。",
+                outcome: "形成从实证研究到 FastAPI + Nuxt 3 实时翻译原型的完整闭环，留有增量训练、自定义数据集与实时演示录屏。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "karyll-x 导出回归分析图表，karyll-z (Z:\\my\\handsign) 上传实时识别录屏与架构图到图床"
+        },
+        {
+            id: "04",
+            slug: "knowledge-network",
+            tier: "T1",
+            category: "AI 与全栈",
+            theme: "slate",
+            title: "知识网络白板 + 每日 AI 早晚报系统",
+            subtitle: "信息抓取、图谱共现与 Obsidian 双向同步的个人 AI 知识工程",
+            period: "2026.12",
+            role: "独立设计 & 全栈开发",
+            badge: "持续运行中",
+            tags: ["AI Agent", "全栈 Web", "知识图谱", "Obsidian 同步", "自动化推送"],
+            summary: "独立构建的 AI 信息追踪与知识沉淀系统，将每日 AI 早晚报自动抓取/微信推送与无限白板时间轴、知识拼图、关系共现数据库串联，并打通 GitHub Actions 到 Obsidian 库的自动同步。",
+            metrics: [
+                { label: "工作流", value: "抓取 → 归纳 → 同步" },
+                { label: "交互形态", value: "无限白板 + 知识拼图" },
+                { label: "数据闭环", value: "Obsidian 双向同步" }
+            ],
+            details: {
+                problem: "AI 领域信息密度极高，碎片化阅读难以沉淀成长期可检索、可关联的知识网络。",
+                approach: "搭建自动化早晚报抓取与摘要推送管线，前端构建支持时间轴与词条共现关系的无限白板，后端结合 Workers / 数据接口与 GitHub Actions 将新增词条与条目定时回写至本地 Obsidian 知识库。",
+                outcome: "已在日常稳定运行，实现从外部前沿资讯到个人本地知识库的低摩擦闭环沉淀。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x",
+            mediaTodo: "在 karyll-x 截取白板时间轴、知识拼图与早晚报推送效果上传图床，并补充线上链接"
+        },
+        {
+            id: "05",
+            slug: "xiaoshi-edge-ai",
+            tier: "T1",
+            category: "AI 与全栈",
+            theme: "emerald",
+            title: "「小食」— 端侧个人健康饮食助手",
+            subtitle: "Qwen 0.5B LoRA 微调、llama.cpp 本地部署与推理性能监控",
+            period: "2025.07 – 2025.08",
+            role: "端侧微调 & 监控工具开发",
+            badge: "Datawhale 夏令营实战",
+            tags: ["LoRA 微调", "Qwen 0.5B", "llama.cpp", "Ollama", "Plotly"],
+            summary: "围绕个人饮食隐私保护与本地低成本推理需求，基于营养数据集完成 Qwen1.5-0.5B LoRA 微调、权重合并与 llama.cpp 端侧部署验证，并独立开发 Ollama GPU/CPU 推理性能监控与 Plotly 可视化工具。",
+            metrics: [
+                { label: "基座模型", value: "Qwen1.5-0.5B" },
+                { label: "部署方式", value: "LoRA + llama.cpp" },
+                { label: "配套工具", value: "GPU/CPU 实时监控" }
+            ],
+            details: {
+                problem: "健康饮食记录涉及敏感个人数据，云端 API 存在隐私顾虑与持续调用成本。",
+                approach: "整理营养领域指令数据集，编写训练与合并脚本（ss_train.py、merge_lora.py）完成轻量模型微调与本地推理验证；同步构建 monitor.py 与 htmldatashow.py 采集本地推理时的显存、算力与吞吐曲线。",
+                outcome: "验证了 0.5B 级别端侧小模型在垂直饮食问答场景的可用性，沉淀一套可复用的本地推理性能观测报告工具。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\modle、Z:\\my\\modle-monitor) 导出微调对比图与 Plotly 监控图表上传图床"
+        },
+        {
+            id: "06",
+            slug: "futuotuo",
+            tier: "T1",
+            category: "XR 与软硬结合",
+            theme: "amber",
+            title: "福妥妥 — 车载儿童安全监测预警设备",
+            subtitle: "降低家庭自驾分心风险的外挂式车载智能安全终端",
+            period: "2025.08 – 2025.09",
+            role: "团队核心成员（产品与外观设计）",
+            badge: "福特优行国赛二等奖",
+            tags: ["智能硬件", "车载安全", "产品设计", "AIGC 外观探索", "商业可行性"],
+            summary: "聚焦家庭自驾过程中家长频繁回头照看儿童导致的驾驶分心痛点，设计兼顾低成本、车内安装兼容性与温和交互预警的外挂式智能监测终端方案，获 2025 福特优行创新挑战赛国赛二等奖。",
+            metrics: [
+                { label: "竞赛成绩", value: "国赛二等奖" },
+                { label: "核心场景", value: "家庭自驾防分心" },
+                { label: "交付内容", value: "商业方案 + 外观渲染" }
+            ],
+            details: {
+                problem: "有娃家庭自驾出行时，驾驶员回头确认后排儿童状态极易造成视线脱离路面，现有后装方案成本高或交互干扰强。",
+                approach: "从真实用车动线出发拆解状态识别与分级提醒机制，兼顾装机成本与后装普及性，并运用 Krita 与 AI 绘画工作流迭代产品形态与车内融合视觉。",
+                outcome: "完成完整商业可行性论证、决赛答辩方案与外观渲染图（futuotuo.png），斩获 2025 福特优行创新挑战赛全国二等奖。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\福特、Z:\\my\\desktop\\卓尔谟AI绘画工具) 上传 futuotuo.png 与决赛关键方案页到图床"
+        },
+        {
+            id: "07",
+            slug: "tidewater-fishing",
+            tier: "T1",
+            category: "AI 与全栈",
+            theme: "teal",
+            title: "「潮汐归途 / 荒岛钓鱼」产品系统与多端游戏原型",
+            subtitle: "创业商业系统策划 × H5/微信小程序 × WebGPU 二次开发",
+            period: "2026.09 – 2026.12",
+            role: "产品系统设计 & 多端原型实现（个人模块待细化）",
+            badge: "商业 + 多端双版本",
+            tags: ["产品系统", "WebGPU / WGSL", "Canvas 2D", "微信小程序", "商业运营"],
+            summary: "围绕轻量小游戏团队「微趣互娱」完成全链路设计：既输出 800 万三年资金策划、投流宣发与 6 套交互展示页，也落地自研 H5/微信小程序版与基于 MIT 开源 WebGPU 二次改造的中文荒岛主线双版本。",
+            metrics: [
+                { label: "商业展示", value: "6 套交互 HTML 页" },
+                { label: "游戏原型", value: "自研 + WebGPU 二改" },
+                { label: "多端适配", value: "H5 / 微信小游戏" }
+            ],
+            details: {
+                problem: "轻量小游戏项目往往只停留在纸面商业计划，缺少可玩核心循环验证与商业化变现结构联动。",
+                approach: "商业侧梳理三年资金、抖音投流、达人宣发与 4→7→9 人组织演进；产品侧实现抛竿、张力收线、换物资修船、Boss 开岛主循环，并基于开源 MIT 项目 tidewater 改造三岛主线、触屏控制及广告/内购适配层，同步打包 Canvas 2D 微信小游戏版。",
+                outcome: "交付完整商业系统交互展示与两套可运行游戏原型，串联产品规划、视觉表现与工程验证。（待补充：个人核心分工占比）"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x",
+            mediaTodo: "在 karyll-x (C:\\Users\\karyl\\Documents\\作业\\四.产品系统设计) 截取游戏画面与商业展示页上传图床，并补齐个人分工"
+        },
+
+        /* ==================== T2 分类精选（10 项） ==================== */
+        {
+            id: "08",
+            slug: "logistics-car",
+            tier: "T2",
+            category: "XR 与软硬结合",
+            theme: "slate",
+            title: "智能物流搬运小车",
+            subtitle: "STM32F103 + OpenMV 机器视觉 + 闭环步进全栈机电系统",
+            period: "2025.01 – 2025.03",
+            role: "硬件 / 控制与竞赛调试",
+            badge: "上海市工训赛二等奖",
+            tags: ["STM32F103", "OpenMV 视觉", "闭环步进", "PCB 设计", "学术论文"],
+            summary: "面向智能物流搬运赛道设计自主识别与精准搬运小车，以 STM32F103RCT6 为主控、TB6612 与 ZDT 闭环步进驱动，结合 OpenMV 视觉识别、串口屏交互、自绘 PCB 与定稿论文。",
+            metrics: [
+                { label: "竞赛荣誉", value: "上海工训赛二等奖" },
+                { label: "核心架构", value: "STM32 + OpenMV" },
+                { label: "沉淀产出", value: "自绘 PCB + 论文" }
+            ],
+            details: {
+                problem: "赛道任务要求小车在有限时间内完成扫码/色块识别、精准对位抓取与长距离稳态搬运。",
+                approach: "采用 STM32F103RCT6 主控搭配 ZDT 闭环步进与 TB6612 驱动，使用 OpenMV 执行视觉定位并通过自定义串口协议与主控通信，配备 Nextion 串口屏与 OLED 辅助现场调参。",
+                outcome: "获第十四届上海市大学生工程实践与创新能力大赛二等奖，完整留存自绘 PCB、视觉脚本、结构渲染与学术论文。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\物流搬运小车) 上传结构渲染、PCB 截图与视觉识别图到图床"
+        },
+        {
+            id: "09",
+            slug: "poi-evaluator",
+            tier: "T2",
+            category: "AI 与全栈",
+            theme: "cobalt",
+            title: "社区服务设计 POI 量化筛选与评估工具",
+            subtitle: "高德 API / MCP Server 驱动的自动化空间选址流水线",
+            period: "2026.03",
+            role: "独立开发",
+            badge: "服务设计 × 数据工程",
+            tags: ["Python", "高德 API / MCP", "SQLite", "Web 查看器", "量化评估"],
+            summary: "针对社区服务设计前期人工查地图效率低、主观性强的问题，开发自动化空间数据评估流水线，支持批量地理编码、三层半径 POI 抓取、六维加权评分与本地 Web 查看器回写 SQLite。",
+            metrics: [
+                { label: "空间采样", value: "200 / 300 / 450m" },
+                { label: "评分模型", value: "六维加权 + 硬淘汰" },
+                { label: "数据落盘", value: "CSV + SQLite + Web" }
+            ],
+            details: {
+                problem: "社区更新与服务设计选址前期常依赖人工踩点或零散查地图，候选社区横向对比成本高且缺乏量化依据。",
+                approach: "用 Python 构建 pipeline.py，支持直连高德 API 或经 mcprouter 调用高德 MCP Server，按三层半径抓取周边设施并执行六维加权评分，生成全量 SQLite 数据库与支持行内编辑回写的本地 Web 查看器。",
+                outcome: "把原本耗费数天的候选点筛查压缩至分钟级自动输出，为设计决策提供可复现的数据底座。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "在 karyll-x (C:\\Users\\karyl\\Documents\\作业\\zhuantisheji\\gaode) 截取 Web 查看器界面与报表上传图床"
+        },
+        {
+            id: "10",
+            slug: "cloudmate-travel",
+            tier: "T2",
+            category: "AI 与全栈",
+            theme: "teal",
+            title: "云旅搭子（CloudMate-Travel）全栈应用",
+            subtitle: "场景化流式对话与实时语音陪伴的轻量文旅 Web Demo",
+            period: "2026.02 – 2026.03",
+            role: "全栈原型 & 美术动效协同",
+            badge: "黑客松完整工程",
+            tags: ["Vue 3 + Vite", "Flask", "GLM-4-Flash", "GLM-Realtime", "Lottie"],
+            summary: "黑客松「云旅行 + AI 旅游搭子」完整前后端工程，基于智谱 GLM-4-Flash 与 GLM-Realtime-Flash 实现云南多景点场景切换、流式文字对话与实时语音通话，探索轻量数字疗愈。",
+            metrics: [
+                { label: "前端架构", value: "Vue 3 + Lottie" },
+                { label: "模型能力", value: "文字流式 + 实时语音" },
+                { label: "体验场景", value: "湖畔 / 森林 / 梯田" }
+            ],
+            details: {
+                problem: "都市高压人群渴望获得低成本的「在路上」情绪陪伴，但传统图文攻略缺乏实时互动与情绪价值。",
+                approach: "构建 Vue 3 + Flask 前后端分离架构，接入智谱文字流式与实时语音接口，按云南民宿湖畔、森林栈道、元阳梯田等场景注入差异化提示词与角色设定，叠加 Lottie 动效增强氛围。",
+                outcome: "在黑客松周期内跑通完整文字与语音交互链路，沉淀一套可复用的人物美术与场景交互模板。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\web\\CloudMate-Travel) 截取场景对话与实时语音界面上传图床"
+        },
+        {
+            id: "11",
+            slug: "web-matrix",
+            tier: "T2",
+            category: "AI 与全栈",
+            theme: "indigo",
+            title: "个人 Web 产品与工具矩阵",
+            subtitle: "karyll-blog 全栈博客 × 709 寝室宇宙工具站",
+            period: "2025 – 2026",
+            role: "独立设计与全栈开发",
+            badge: "多站点持续演进",
+            tags: ["Next.js", "Sanity / Neon", "Clerk / Redis", "GitHub Actions", "Canvas"],
+            summary: "独立构建并维护多套创意 Web 产品：包括集成 Sanity CMS、Clerk、Neon PostgreSQL 与 Upstash Redis 的全栈博客 karyll-blog，以及含华理宿舍电费自动监控预警与 FPS Aim 训练营的 709 寝室宇宙。",
+            metrics: [
+                { label: "博客架构", value: "Next.js + Neon + Redis" },
+                { label: "自动化工具", value: "宿舍电费 Actions 预警" },
+                { label: "交互实验", value: "Pointer Lock 瞄准训练" }
+            ],
+            details: {
+                problem: "希望把个人技术写作、日常校园痛点与前端交互实验统一沉淀为可长期访问的真实线上产品。",
+                approach: "博客采用 Next.js App Router + Sanity 无头 CMS + Drizzle/Neon 评论留言板 + Upstash 限流与 Resend 邮件订阅；工具站集成定时抓取华理宿舍电量并推送告急的 Actions 流水线，以及基于 Canvas 与 Pointer Lock API 的网页瞄准训练器。",
+                outcome: "多个站点稳定上线运行，覆盖内容系统、自动化运维与浏览器原生交互 API 实战。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [
+                { label: "访问 karyll-blog", url: "https://blog.karyll.art/" }
+            ],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\web\\karyll-blog、Z:\\my\\709web) 截取博客、电费监控与 Aim 训练营画面上传图床"
+        },
+        {
+            id: "12",
+            slug: "rising-auto-vr",
+            tier: "T2",
+            category: "XR 与软硬结合",
+            theme: "violet",
+            title: "飞凡汽车 Pico 4 VR 沉浸式座舱体验原型",
+            subtitle: "智能座舱 HUD 导航、换电与安全场景的虚实融合 VR 体验",
+            period: "2025.03 – 2025.05",
+            role: "VR 交互设计与 3D 场景协同",
+            badge: "5 版 Pico 4 真机 APK",
+            tags: ["Pico 4 VR", "Unity APK", "Blender", "智能座舱 HUD", "汽车体验"],
+            summary: "围绕飞凡 F7 打造「现实与虚拟融合」的 VR 驾驶与产品亮点体验，涵盖 HUD 可视化导航、防颠簸/横风/危险警告与换电场景，交付完整 Blender 车模场景与 5 版可安装 Pico 4 真机 APK。",
+            metrics: [
+                { label: "目标硬件", value: "Pico 4 VR 一体机" },
+                { label: "真机交付", value: "5 版迭代 APK" },
+                { label: "体验模块", value: "HUD / 险情 / 换电" }
+            ],
+            details: {
+                problem: "线下静态看车难以直观感受智能座舱 HUD、底盘防颠簸及换电等核心卖点。",
+                approach: "基于 Blender 搭建飞凡 F7 车模与道路环境资产，在 Unity 中设计座舱第一视角交互流程、险情警示动效与沉浸式空间音效，多轮真机打包调试舒适度。",
+                outcome: "稳定输出 5 个迭代版 Pico 4 安装包，完整跑通沉浸式汽车亮点展示链路。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\设计呈现\\大作业、Z:\\my\\非凡) 导出 HUD 场景图或 Pico 4 录屏上传图床"
+        },
+        {
+            id: "13",
+            slug: "rokit-ar",
+            tier: "T2",
+            category: "XR 与软硬结合",
+            theme: "cobalt",
+            title: "AR 实景弹幕 / Emoji-travel",
+            subtitle: "面向 Rokit AR 眼镜的空间定位社交与手势交互原型",
+            period: "2024.07 – 2024.11",
+            role: "产品实现负责人",
+            badge: "Rokit 高校 AR 挑战赛",
+            tags: ["Unity 6", "AR 眼镜", "手势追踪", "空间社交", "APK 原型"],
+            summary: "面向 Rokit AR 眼镜打造实景空间社交体验，围绕实景锚点与 3D 弹幕渲染设计自然手势交互，基于 Unity 6 完成多轮迭代打包与真机验证。",
+            metrics: [
+                { label: "开发引擎", value: "Unity 6" },
+                { label: "交互方式", value: "空间定位 + 手势追踪" },
+                { label: "真机产物", value: "多版 APK + 实测视频" }
+            ],
+            details: {
+                problem: "传统二维弹幕局限于屏幕平面，在 AR 眼镜佩戴场景下缺少与物理空间锚定的社交表达方式。",
+                approach: "负责原型搭建与开发协同，基于 Unity 6 集成手势追踪与 3D 弹幕空间渲染逻辑，先后迭代 Emoji-travel、handtrackertest、Tripal 等真机测试包。",
+                outcome: "在 AR 眼镜真机跑通手势触发与空间弹幕展示，沉淀完整源码仓库与真机实拍视频。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\Rokit、C:\\Users\\z\\Documents\\GitHub\\3moji) 上传真机演示视频片段与关键帧到图床"
+        },
+        {
+            id: "14",
+            slug: "zhangjiang-aigc",
+            tier: "T2",
+            category: "工业与 UI/UX",
+            theme: "amber",
+            title: "张江数链元宇宙创新大赛 AIGC 视觉作品",
+            subtitle: "多工具协同的 AIGC 图像与动态影像创作工作流",
+            period: "2024.11",
+            role: "AIGC 视觉工作流与成片制作",
+            badge: "铂金奖（第一名）",
+            tags: ["AIGC", "ComfyUI / SD", "Midjourney", "Runway / Sora", "视频成片"],
+            summary: "全流程协同运用 Stable Diffusion、ComfyUI、Midjourney、Runway、Sora 与即梦等工具完成元宇宙主题视觉与影像短片创作，获张江数链元宇宙创新大赛铂金奖（第一名）。",
+            metrics: [
+                { label: "比赛名次", value: "铂金奖（第一名）" },
+                { label: "工具链", value: "SD / ComfyUI / 视频生成" },
+                { label: "交付成果", value: "决赛成片 + 答辩 PPT" }
+            ],
+            details: {
+                problem: "单一生成模型在角色一致性、镜头连贯度与光影控制上难以直接满足竞赛级影像叙事标准。",
+                approach: "拆解概念设定、关键帧一致性控制、图生视频与后期剪辑四个环节，组合使用多款 AIGC 模型建立可控出片流水线。",
+                outcome: "以 A004 组斩获张江数链元宇宙创新大赛铂金奖第一名，完整保留初赛/决赛成片视频与答辩材料。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\VR社\\项目\\张江) 压缩上传决赛成片视频与 3–4 张关键帧到图床"
+        },
+        {
+            id: "15",
+            slug: "lightsaber-flashlight",
+            tier: "T2",
+            category: "工业与 UI/UX",
+            theme: "slate",
+            title: "光剑 — 夜间水下渔猎专业电筒",
+            subtitle: "KANO 模型调研 × 光学防眩改良 × 人因工程专业照明工具",
+            period: "2025.09 – 2025.12",
+            role: "工业设计 & 用户研究",
+            badge: "完整方法论代表作",
+            tags: ["工业设计", "KANO 模型", "光学与人因", "数据可视化"],
+            summary: "针对浑浊水体夜间强光背向反射导致视野受阻的核心痛点，通过潜水捕鱼调研、KANO 需求模型计算与 HTML 数据可视化分析，设计带副灯、荧光上下姿态指示器与手臂便携装配的专业电筒。",
+            metrics: [
+                { label: "研究方法", value: "KANO 模型 + 人因报告" },
+                { label: "功能创新", value: "副灯 + 荧光姿态指示" },
+                { label: "成果形式", value: "高清展板 + 可视化报告" }
+            ],
+            details: {
+                problem: "夜间浑浊水下渔猎时，主光强光容易在水体悬浮物上产生背向眩光，同时单手持灯与水下姿态判别极易造成操作失误。",
+                approach: "开展一线潜水捕鱼人群访谈与 KANO 问卷量化优先级，自写 HTML 数据看板梳理需求权重，最终在结构上引入近距副灯、荧光姿态标识、无线充电与手臂快拆装配。",
+                outcome: "产出完整人因研究报告、高清展板 PDF/PSD 与作品集核心章节。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\desktop\\水下捕鱼、Z:\\my\\大三课程\\设计改良) 导出主视觉、KANO 图与展板上传图床"
+        },
+        {
+            id: "16",
+            slug: "lurepulse",
+            tier: "T2",
+            category: "工业与 UI/UX",
+            theme: "emerald",
+            title: "LurePulse — 路亚新手软硬件一体化学习支持系统",
+            subtitle: "服务蓝图 × 矢量图标规范 × 移动端 UI/UX 与数据可视化",
+            period: "2025",
+            role: "服务设计 & UI/UX 设计",
+            badge: "软硬一体服务设计",
+            tags: ["服务设计", "UI/UX", "用户旅程", "图标规范", "数据可视化"],
+            summary: "基于路亚钓鱼人群结构桌面调研与完整钓鱼用户旅程拆解，面向新手选饵、控竿与复盘痛点，输出软硬一体服务蓝图、设计规范、矢量图标体系、移动端 App UI 与配套数据可视化网页。",
+            metrics: [
+                { label: "设计维度", value: "服务蓝图 + 移动端 UI" },
+                { label: "系统规范", value: "组件库 + 矢量图标" },
+                { label: "数据配套", value: "luya.html 交互报告" }
+            ],
+            details: {
+                problem: "路亚钓鱼门槛较高，新手面对繁杂的拟饵选型、水层手法与作钓复盘缺少系统化的实时辅助反馈。",
+                approach: "完成桌面调研与交互式数据可视化报告（luya.html），沿作钓前-中-后全旅程定位关键触点，设计软硬件联动反馈逻辑、统一视觉规范与高辨识度移动端界面。",
+                outcome: "收录入个人正式作品集，体现从服务系统规划到高保真界面落地的完整设计链路。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-x + karyll-z",
+            mediaTodo: "从 karyll-x (作品集/三.服务设计) 与 karyll-z (luya.html) 导出 UI 界面与服务蓝图上传图床"
+        },
+        {
+            id: "17",
+            slug: "oxygen-shield",
+            tier: "T2",
+            category: "工业与 UI/UX",
+            theme: "amber",
+            title: "高原氧盾 — 越野车衍生高原便携供氧设备",
+            subtitle: "硬派越野自驾场景下的车载/便携应急供氧终端与 3D 打印实体",
+            period: "2025.05 – 2025.06",
+            role: "工业设计 & 实物原型制作",
+            badge: "3D 打印实体落地",
+            tags: ["工业设计", "材料与工艺", "Blender", "3D 打印实体"],
+            summary: "结合牧马人、福特烈马等美式硬派越野车高原自驾场景，设计兼具车载固定与随身携行能力的便携应急供氧终端，完成多版 Blender 建模、STL 切片 3D 打印实体模型与实物演示视频。",
+            metrics: [
+                { label: "造型语言", value: "硬派越野衍生" },
+                { label: "物理验证", value: "3D 打印实体模型" },
+                { label: "展示素材", value: "实物视频 + 展示 PDF" }
+            ],
+            details: {
+                problem: "高原自驾应急供氧产品普遍偏医疗器械外观，与户外越野装备格格不入，且在颠簸车内取放与便携性欠佳。",
+                approach: "提取硬派越野结构特征与防撞耐候材料工艺，通过 Blender 迭代结构分件与人机握持比例，进一步切片 3D 打印验证装配手感与视觉体量。",
+                outcome: "交付高精度渲染展板、完整 3D 打印实体模型与实物演示视频。"
+            },
+            cover: "",
+            gallery: [],
+            video: "",
+            links: [],
+            sourceHost: "karyll-z",
+            mediaTodo: "从 karyll-z (Z:\\my\\材料\\大作业-高原氧盾) 上传 3D 打印实物照、演示短视频与展板图到图床"
+        }
+    ],
+
+    /* ==================== T3 & T4 画廊区（轻展示、提案与研究留档，共 13 项） ==================== */
+    galleryItems: [
+        /* ---------- T3 轻展示（8 项） ---------- */
+        {
+            id: "18",
+            slug: "smartfood-sim",
+            tier: "T3",
+            tag: "AI / Web 实验",
+            title: "餐饮创业模拟器（神经网络版）& 合同陷阱游戏",
+            desc: "以神经网络替代线性公式预测日营收与影响因子，配套商业合同陷阱识别互动游戏与 Docker 部署。",
+            period: "2025 – 2026",
+            cover: "",
+            sourceHost: "karyll-z",
+            details: "基于 Python Flask 与神经网络非线性预测模型捕捉装修、服务、口碑、员工士气与天气对餐饮经营的联合影响，输出置信区间与可解释因子，并配套商业合同陷阱识别小游戏。"
+        },
+        {
+            id: "19",
+            slug: "lingxi-ai-companion",
+            tier: "T3",
+            tag: "产品策划 / 腾讯青科",
+            title: "「灵犀」— 腾讯生态下一代 AI 陪伴产品方案",
+            desc: "依托混元大模型与微信/QQ 入口设计的「人生智能体 Co-pilot」方案，含用户调研、商业模式与防沉迷机制。",
+            period: "2025",
+            cover: "",
+            sourceHost: "karyll-x",
+            details: "腾讯青科产品经理参赛方案，系统拆解多模态情感陪伴场景、分级订阅变现模型与防沉迷护栏机制，沉淀完整调研分析与产品方案文档。"
+        },
+        {
+            id: "20",
+            slug: "vehicle-3d",
+            tier: "T3",
+            tag: "交通工具 / 3D",
+            title: "交通工具概念设计与 Blender 3D 建模",
+            desc: "从情绪板、手绘草图与 AI 概念抽卡出发，完成两版整车 3D 建模（含 car3.glb）与两张正式展板。",
+            period: "2026.04 – 2026.06",
+            cover: "",
+            sourceHost: "karyll-x + karyll-z",
+            details: "融合用户画像、手绘表达、AI 形态发散与 Blender 整车建模，产出 car3.glb 三维模型与正式展板成图，后续计划接入网页交互式 3D 预览。"
+        },
+        {
+            id: "21",
+            slug: "wood-jupiter-table",
+            tier: "T3",
+            tag: "米兰设计周 / 家具",
+            title: "木韵星瞳 — 木星主题环保边几",
+            desc: "利用带天然木节的弃置木材呼应木星大红斑意象，结合传统榫卯、双层储物桌面与 T 字异形桌脚。",
+            period: "2024.10 – 2025.04",
+            cover: "",
+            sourceHost: "karyll-x + karyll-z",
+            details: "由课程提案迭代至米兰设计周与工业设计大赛参赛作品，完整保留渲染视图、细节图、展板 PSD 与参赛文案。"
+        },
+        {
+            id: "22",
+            slug: "smart-trash-bin",
+            tier: "T3",
+            tag: "人机工学 / 智能家居",
+            title: "家用极简套系智能垃圾桶",
+            desc: "面向都市白领客/厨/卫/卧四类家居场景做人机工学调研、套系化 Blender 建模与概念演示视频。",
+            period: "2025.06",
+            cover: "",
+            sourceHost: "karyll-x + karyll-z",
+            details: "结合细分场景垃圾投放动线与人机高度调研，产出多版 Blender 渲染源工程、展板 PDF 与《都市白领的垃圾桶创新设计》概念视频。"
+        },
+        {
+            id: "23",
+            slug: "vertical-dock-pro",
+            tier: "T3",
+            tag: "米兰设计周 / 桌面硬件",
+            title: "立式桌面拓展坞 PRO",
+            desc: "面向轻薄本多接口扩展与桌面空间集约化痛点，完成模块化立式拓展坞建模渲染与可行性分析。",
+            period: "2025.03",
+            cover: "",
+            sourceHost: "karyll-z",
+            details: "通过立式模块化分区释放横向桌面面积，配套客厅/桌面场景 Blender 渲染图与《立式拓展坞可行性创新性分析》文档。"
+        },
+        {
+            id: "24",
+            slug: "aigc-cg-gallery",
+            tier: "T3",
+            tag: "AIGC / 科幻 CG",
+            title: "AIGC 创意视觉 & 硬核科幻 CG 动画",
+            desc: "收录 Mrdonothing 动态短片、敦煌飞天火箭概念图，以及 Rhino + Blender 未来太空工业货运飞船 CG。",
+            period: "2024.11 – 2025.06",
+            cover: "",
+            sourceHost: "karyll-z",
+            details: "跨界视觉表达实验集，涵盖 AnimateDiff / ComfyUI / 即梦动态工作流短片、东方美学航天概念图与 Rhino 工业曲面科幻载具动画。"
+        },
+        {
+            id: "25",
+            slug: "hardware-lingqu",
+            tier: "T3",
+            tag: "开源硬件 / 信息可视化",
+            title: "开源硬件互动装置 & 秦代灵渠信息可视化",
+            desc: "Arduino + PCA9685 16 路舵机 3D 打印装置与无限隧道光影原型；白金创意大赛秦代灵渠大型信息图。",
+            period: "2023.11 – 2024.07",
+            cover: "",
+            sourceHost: "karyll-z",
+            details: "早期硬软探索与平面信息设计代表作：硬件侧融合机械视觉、多路舵机驱动与 3D 打印外壳；平面侧基于历史文献绘制秦代灵渠工程测量与太平坝大型信息可视化海报。"
+        },
+
+        /* ---------- T4 提案、练习与专题研究（5 项） ---------- */
+        {
+            id: "T4-1",
+            slug: "mocopi-proposals",
+            tier: "T4",
+            tag: "概念提案 / 动捕",
+            title: "基于索尼 mocopi 的动捕应用方案（2 套）",
+            desc: "包含「青少年体态健康监测与干预系统」与「人因工程便携姿态/行为分析方案」两套完整应用提案。",
+            period: "2025",
+            cover: "",
+            sourceHost: "karyll-x",
+            details: "围绕轻量穿戴式惯性动捕设备探索校园脊柱侧弯筛查闭环与便携人因行为分析工具，完整文档留存于个人知识库。"
+        },
+        {
+            id: "T4-2",
+            slug: "mars-nana-disney",
+            tier: "T4",
+            tag: "IP 概念 / 体验设计",
+            title: "火星梦境采集师 Nana（迪士尼体验概念赛）",
+            desc: "火星基地主题世界观设定、主角 Nana 与机甲兔、载具「云帆号」及分镜玩法概念设计。",
+            period: "2025",
+            cover: "",
+            sourceHost: "karyll-x",
+            details: "面向主题乐园与沉浸体验的原创 IP 提案，覆盖世界观叙事、角色与载具视觉设定及交互分镜流程。"
+        },
+        {
+            id: "T4-3",
+            slug: "unity-vr-sugo",
+            tier: "T4",
+            tag: "Unity / 3D 早期练习",
+            title: "Unity 独立游戏、VR 博物馆与 SUGO 飞行汽车",
+            desc: "收录 Escape from the Ghost、CarOne、SteamVR/PICO 虚拟博物馆客户端及 SUGO 飞行汽车城市动画。",
+            period: "2024.03 – 2025.05",
+            cover: "",
+            sourceHost: "karyll-z",
+            details: "早期三维与引擎实战合集，覆盖 Blender 角色建模、C# 赛车与交互原型、双平台 VR 博物馆打包与概念载具动画渲染。"
+        },
+        {
+            id: "T4-4",
+            slug: "ecust-web-works",
+            tier: "T4",
+            tag: "校园 Web / 社团门户",
+            title: "华理校园论坛骨架 & VR 俱乐部官网",
+            desc: "ECUST_Forum（Django 6 + Vite + Tailwind + PostgreSQL）起步工程，及华东理工大学 VR 俱乐部官方门户。",
+            period: "2025 – 2026.02",
+            cover: "",
+            sourceHost: "karyll-x + karyll-z",
+            details: "包含前后端分离校园论坛接口规划与 Nginx/Gunicorn 部署实践，以及社团简介、成果展示与导航门户站点（ecustvr）。"
+        },
+        {
+            id: "T4-5",
+            slug: "research-essays",
+            tier: "T4",
+            tag: "专题研究 / 材料工艺",
+            title: "设计研究报告与材料工艺专题集",
+            desc: "涵盖《文明 6》设计心理学、CNN 用户体验综述、云铸三维 3D 打印调研及沙漠/PLA/非遗面人材料展板。",
+            period: "2024 – 2025",
+            cover: "",
+            sourceHost: "karyll-x + karyll-z",
+            details: "系统沉淀多篇课程学术研究与材料展板成果（含桑基图可视化与产业调研），精选篇目将持续整理发布至个人博客。"
+        }
+    ],
+
+    /* ==================== 经历与荣誉时间线 ==================== */
+    timeline: {
+        experiences: [
+            {
+                period: "2025.06 – 2025.09",
+                title: "iGroup（长煦）｜AI 视觉内容实习生",
+                desc: "负责 ComfyUI 与 AI 视觉工作流本地服务器搭建、流程优化及视觉内容生产落地。"
+            },
+            {
+                period: "2025.03 – 2025.05",
+                title: "HealAura（耶鲁线上实习）｜3D 产品设计师实习生",
+                desc: "负责沉浸式 VR 心理疗愈软件 3D 场景交互原型与 AIGC 概念可视化，联合耶鲁多学院完成测试。"
+            },
+            {
+                period: "2024 – 2025",
+                title: "华东理工大学 VR 俱乐部 & 艺助小队队长",
+                desc: "主导社团活动与官方门户站点搭建；策划 AI 教学案例并编写志愿时长自动化统计脚本。"
+            },
+            {
+                period: "学术产出",
+                title: "机械创新方向学术论文 1 篇",
+                desc: "结合软硬工程与机电系统实践形成科研成果（具体篇名与发表信息待核对补充）。"
+            }
+        ],
+        awards: [
+            { year: "2025", level: "国家级", title: "福特优行创新挑战赛 全国二等奖（福妥妥）" },
+            { year: "2024", level: "第一名", title: "张江数链元宇宙创新大赛 铂金奖（AIGC 视觉）" },
+            { year: "2025", level: "省级/市级", title: "第十四届上海市大学生工训赛 智能物流搬运二等奖" },
+            { year: "2025", level: "国家级", title: "第四届全国大学生数据分析科普竞赛 理论赛一等奖" },
+            { year: "2024", level: "国家级", title: "国家级大学生创新创业训练计划 负责人（ARlib）" },
+            { year: "2024", level: "省级/市级", title: "第十五届蓝桥杯上海赛区 单片机设计与开发三等奖" },
+            { year: "2025", level: "训练营", title: "2025 Datawhale AI 夏令营结营（端侧 Agent 实战）" }
+        ]
+    }
+};
