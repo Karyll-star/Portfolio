@@ -157,7 +157,7 @@ window.PORTFOLIO_DATA = {
             },
             cover: "https://img.karyll.fun/file/1798522124971_handtalk-cover.webp",
             collage: {
-                main: "https://img.karyll.fun/file/1798522127965_handtalk-01-realtime.webp",
+                main: "https://img.karyll.fun/file/1798522132177_handtalk-04-arch.webp",
                 sub: "https://img.karyll.fun/file/1798524627520_handtalk-05-regression.webp",
                 label: "PyTorch · FastAPI · Nuxt 3",
                 value: "N=133 回归验证 × 实时手语识别"
