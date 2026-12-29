@@ -34,17 +34,20 @@
     font-family: 'Noto Serif SC', serif;
     font-size: 13px;
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.56);
-    background: rgba(255, 255, 255, 0.42);
-    border: 1px solid #FFFFFF;
-    border-radius: 4px;
+    color: rgba(0, 0, 0, 0.62);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(24, 22, 42, 0.08);
+    border-radius: 6px;
     padding: 6px 14px;
+    box-shadow: 0 1px 3px rgba(24, 22, 42, 0.05);
     transition: all 0.25s ease;
 }
 
 .portfolio-tab:hover {
     color: #3C2CFF;
+    background: rgba(255, 255, 255, 0.92);
     border-color: rgba(60, 44, 255, 0.35);
+    box-shadow: 0 3px 10px rgba(60, 44, 255, 0.1);
 }
 
 .portfolio-tab.is-active {
@@ -60,7 +63,7 @@
     opacity: 0.78;
 }
 
-/* ---------- 1. T1 核心主打：原版 .portfoliocard 大横卡 ---------- */
+/* ---------- 1. T1 核心主打：原版 .portfoliocard 大横卡 + Material 层次高度 ---------- */
 .portfolio .portfoliocard.pj-card {
     display: flex;
     align-items: stretch;
@@ -68,17 +71,29 @@
     height: auto;
     min-height: 272px;
     padding: 16px;
-    margin-bottom: 16px;
-    background-color: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid #FFFFFF;
-    border-radius: 12px;
-    transition: all 0.3s;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(20, 18, 38, 0.06),
+        0 6px 20px rgba(20, 18, 38, 0.07),
+        0 0 0 1px rgba(20, 18, 38, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease, border-color 0.28s ease;
 }
 
 .portfolio .portfoliocard.pj-card:hover {
-    box-shadow: 0px 9px 30px rgba(60, 44, 255, 0.13);
+    transform: translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.86);
+    border-color: rgba(60, 44, 255, 0.22);
+    box-shadow:
+        0 4px 10px rgba(60, 44, 255, 0.08),
+        0 16px 36px rgba(60, 44, 255, 0.14),
+        0 0 0 1px rgba(60, 44, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .pj-card-cover {
@@ -89,8 +104,9 @@
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(20, 18, 38, 0.07);
+    box-shadow: 0 2px 8px rgba(20, 18, 38, 0.05);
 }
 
 .pj-card-cover img,
@@ -284,27 +300,39 @@
     color: rgba(0, 0, 0, 0.42);
 }
 
-/* ---------- 2. T2 分类精选：双列原版毛玻璃卡片网格 ---------- */
+/* ---------- 2. T2 分类精选：双列原版毛玻璃卡片网格 + Material 层次高度 ---------- */
 .pj-selected-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
 }
 
 .pj-selected-card {
     display: flex;
     flex-direction: column;
     padding: 16px;
-    background-color: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid #FFFFFF;
-    border-radius: 12px;
-    transition: all 0.3s;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(20, 18, 38, 0.06),
+        0 6px 20px rgba(20, 18, 38, 0.07),
+        0 0 0 1px rgba(20, 18, 38, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease, border-color 0.28s ease;
 }
 
 .pj-selected-card:hover {
-    box-shadow: 0px 9px 30px rgba(60, 44, 255, 0.13);
+    transform: translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.86);
+    border-color: rgba(60, 44, 255, 0.22);
+    box-shadow:
+        0 4px 10px rgba(60, 44, 255, 0.08),
+        0 16px 36px rgba(60, 44, 255, 0.14),
+        0 0 0 1px rgba(60, 44, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .pj-grid-cover {
@@ -315,8 +343,9 @@
     overflow: hidden;
     margin-bottom: 14px;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(20, 18, 38, 0.07);
+    box-shadow: 0 2px 8px rgba(20, 18, 38, 0.05);
 }
 
 .pj-selected-body {
@@ -341,28 +370,40 @@
     flex: 1;
 }
 
-/* ---------- 3. T3 & T4 画廊区：三列轻展示毛玻璃画廊 ---------- */
+/* ---------- 3. T3 & T4 画廊区：三列轻展示毛玻璃画廊 + Material 层次高度 ---------- */
 .pj-gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
 }
 
 .pj-gallery-card {
     display: flex;
     flex-direction: column;
     padding: 12px;
-    background-color: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid #FFFFFF;
-    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    border-radius: 14px;
     cursor: pointer;
-    transition: all 0.3s;
+    box-shadow:
+        0 1px 2px rgba(20, 18, 38, 0.06),
+        0 6px 18px rgba(20, 18, 38, 0.065),
+        0 0 0 1px rgba(20, 18, 38, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease, border-color 0.28s ease;
 }
 
 .pj-gallery-card:hover {
-    box-shadow: 0px 9px 30px rgba(60, 44, 255, 0.13);
+    transform: translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.88);
+    border-color: rgba(60, 44, 255, 0.22);
+    box-shadow:
+        0 4px 10px rgba(60, 44, 255, 0.08),
+        0 14px 32px rgba(60, 44, 255, 0.14),
+        0 0 0 1px rgba(60, 44, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .pj-gallery-cover {
@@ -372,8 +413,8 @@
     border-radius: 8px;
     overflow: hidden;
     margin-bottom: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 240, 255, 0.72) 100%);
+    border: 1px solid rgba(20, 18, 38, 0.07);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 240, 255, 0.78) 100%);
 }
 
 .pj-gallery-placeholder {
@@ -456,25 +497,36 @@
     color: #3C2CFF;
 }
 
-/* ---------- 4. 经历与荣誉：双列毛玻璃质感卡片 ---------- */
+/* ---------- 4. 经历与荣誉：双列毛玻璃质感卡片 + Material 层次高度 ---------- */
 .tl-grid {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    gap: 18px;
+    gap: 20px;
 }
 
 .tl-column {
     padding: 24px 26px;
-    background-color: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid #FFFFFF;
-    border-radius: 12px;
-    transition: box-shadow 0.3s;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(20, 18, 38, 0.06),
+        0 6px 20px rgba(20, 18, 38, 0.07),
+        0 0 0 1px rgba(20, 18, 38, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease;
 }
 
 .tl-column:hover {
-    box-shadow: 0px 9px 30px rgba(60, 44, 255, 0.08);
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.84);
+    box-shadow:
+        0 4px 10px rgba(60, 44, 255, 0.07),
+        0 14px 32px rgba(60, 44, 255, 0.12),
+        0 0 0 1px rgba(60, 44, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .tl-col-title {
@@ -661,11 +713,18 @@
     border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.pm-media img,
-.pm-media video {
+.pm-media img {
     width: 100%;
     max-height: 420px;
     object-fit: cover;
+    display: block;
+}
+
+.pm-media video {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    background: #141418;
     display: block;
 }
 
@@ -727,8 +786,10 @@
 
 .pm-gallery img {
     width: 100%;
-    height: 180px;
-    object-fit: cover;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-fit: contain;
+    background: rgba(246, 245, 252, 0.78);
     display: block;
 }
 

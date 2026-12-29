@@ -46,12 +46,29 @@ window.PORTFOLIO_DATA = {
                 approach: "负责整体产品定义、信息架构与跨学科推进；联合开发基于 Unity AR 搭建校园实景建图与室内导航原型，并结合 React Native + Expo 探索移动端检索、AI 推荐与社区交流闭环。",
                 outcome: "完成多轮 Unity AR 工程迭代、中期检查与商业计划书，产出分级路演材料与实景导航测试视频。"
             },
-            cover: "",
-            gallery: [],
-            video: "",
+            cover: "https://img.karyll.fun/file/1798521106553_arlib-cover-v2.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798519362573_arlib-cover.webp",
+                    caption: "Unity + EasyAR Mega 图书馆实景三维建图与空间节点标注"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798519360433_arlib-01-ui.webp",
+                    caption: "Smart Library AR 移动端核心界面（首页 / AI 荐书 3.0 / 讨论区 / 个人中心）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798519370062_arlib-02-ar-mobile.webp",
+                    caption: "实景 AR 虚拟向导界面原型与 Unity 室内路径小地图实测"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798519367395_arlib-03-floorplan-wide.webp",
+                    caption: "华东理工大学图书馆五楼空间测绘与书架区域建图底图"
+                }
+            ],
+            video: "https://img.karyll.fun/file/1798519380164_arlib-demo.mp4",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\VR社\\ARlib新-桌面、Z:\\ARlib) 上传 AR 实景测试截图/短视频与核心界面到图床"
+            mediaTodo: ""
         },
         {
             id: "02",
