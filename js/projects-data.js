@@ -1006,7 +1006,7 @@ window.PORTFOLIO_DATA = {
             company: "iGroup（长煦）",
             role: "AI 视觉内容实习生",
             badge: "AIGC 工程落地",
-            badgeTone: "accent",
+            badgeTone: "gold",
             mode: "本地服务器 · ComfyUI 管线",
             summary: "面向团队真实视觉生产目标，打通从设计需求拆解、本地服务器 AIGC 工具链部署、ComfyUI 工作流编排到视觉内容生成精修的完整工程闭环。",
             highlights: [
