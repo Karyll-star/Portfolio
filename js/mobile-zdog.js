@@ -1,7 +1,11 @@
 /**
- * 移动端首屏 Zdog 风格 3D 交互徽章（Karyll 皇冠云朵雕塑）
- * - 仅在 <=768px 视口运行，离屏自动暂停（IntersectionObserver），零 WebGL 负担
- * - 支持手指 360° 拖拽旋转，双击复位，默认轻柔立体摆动 + 轨道公转
+ * 移动端首屏 Zdog 风格 3D 交互徽章（Karyll 皇冠角色雕塑）
+ * - 纯表面球体/胶囊拓扑（零同心大球 Z 排序打架、零 backface 突然显隐）：
+ *   1. 单一温润肤色圆球为核心，头发由贴合后脑/头顶/鬓角表面的立体发球与尖簇构成，
+ *      旋转 0°–360° 时所有部件随球面自然绕行，绝不突然凭空消失或穿脸闪烁
+ *   2. 五官编入 Zdog.Group 固定层级，平滑随正面转入背面
+ *   3. 轨道光环拆分为 4 段四分之一弧（quarters: 1），自然前后环绕无整环跳变
+ * - 仅在 <=768px 视口运行，离屏自动暂停，支持手指 360° 拖拽与双击复位
  */
 (function () {
     "use strict";
@@ -20,7 +24,7 @@
             element: canvas,
             zoom: 1.62,
             dragRotate: true,
-            rotate: { x: -0.1, y: 0.24, z: 0 },
+            rotate: { x: -0.08, y: 0.22, z: 0 },
             onDragStart: function () {
                 isDragging = true;
                 userHasDragged = true;
@@ -30,228 +34,235 @@
             }
         });
 
-        /* ==================== 1. 整体悬浮主锚点 ==================== */
         var scene = new Zdog.Anchor({
             addTo: illo,
             translate: { y: 4 }
         });
 
-        /* ==================== 2. 3D 轨道光环与小卫星（独立公转） ==================== */
+        /* ==================== 1. 四分段 3D 轨道环与清晰小卫星 ==================== */
         var orbitTilt = new Zdog.Anchor({
             addTo: scene,
-            rotate: { x: 1.28, y: 0.22, z: -0.12 }
-        });
-
-        new Zdog.Ellipse({
-            addTo: orbitTilt,
-            diameter: 128,
-            stroke: 2.2,
-            color: "rgba(255, 255, 255, 0.42)"
+            rotate: { x: 1.24, y: 0.2, z: -0.1 }
         });
 
         var orbitSpin = new Zdog.Anchor({
             addTo: orbitTilt
         });
 
-        // 轨道金色立体菱星
+        for (var q = 0; q < 4; q++) {
+            new Zdog.Ellipse({
+                addTo: orbitSpin,
+                diameter: 138,
+                quarters: 1,
+                stroke: 2.2,
+                color: "rgba(255, 255, 255, 0.44)",
+                rotate: { z: (TAU / 4) * q }
+            });
+        }
+
+        // 卫星 1：金色立体菱星
         var starAnchor = new Zdog.Anchor({
             addTo: orbitSpin,
-            translate: { x: 64, y: 0, z: 0 },
+            translate: { x: 69, y: 0, z: 0 },
             rotate: { x: -1.1 }
         });
         new Zdog.Polygon({
             addTo: starAnchor,
-            radius: 6.5,
+            radius: 6,
             sides: 4,
-            stroke: 3.5,
+            stroke: 3,
             fill: true,
             color: "#FFD24C"
         });
         new Zdog.Polygon({
             addTo: starAnchor,
-            radius: 6.5,
+            radius: 6,
             sides: 4,
-            stroke: 3.5,
+            stroke: 3,
             fill: true,
             color: "#FFF1B8",
             rotate: { y: TAU / 4 }
         });
 
-        // 轨道电光蓝小星球
+        // 卫星 2：电光蓝光泽小球（实心球 + 高光点，各角度都圆润饱满）
         var planetAnchor = new Zdog.Anchor({
             addTo: orbitSpin,
-            translate: { x: -55, y: 32, z: 0 }
+            translate: { x: -60, y: 34, z: 0 }
         });
         new Zdog.Shape({
             addTo: planetAnchor,
             stroke: 12,
-            color: "#2C1EFF"
+            color: "#3C2CFF"
         });
-        new Zdog.Ellipse({
+        new Zdog.Shape({
             addTo: planetAnchor,
-            diameter: 20,
-            stroke: 2,
-            color: "#FFFFFF",
-            rotate: { x: 0.65, y: 0.42 }
+            translate: { x: -2.2, y: -2.2, z: 4 },
+            stroke: 3.2,
+            color: "#B8C0FF"
         });
 
-        // 轨道薄荷亮点
+        // 卫星 3：薄荷星点
         new Zdog.Shape({
             addTo: orbitSpin,
-            translate: { x: -18, y: -61, z: 0 },
+            translate: { x: -16, y: -67, z: 0 },
             stroke: 6.5,
             color: "#86F7DF"
         });
 
-        /* ==================== 3. 立体蓬松云朵（前景 + 背景层次） ==================== */
-        function addCloud(parent, x, y, z, scale, frontColor, shadeColor) {
-            var cloud = new Zdog.Anchor({
-                addTo: parent,
-                translate: { x: x, y: y, z: z },
-                scale: scale
-            });
-            // 底部微暗托底球，增强 Zdog 体积感
-            new Zdog.Shape({
-                addTo: cloud,
-                translate: { x: 0, y: 4, z: -4 },
-                stroke: 18,
-                color: shadeColor
-            });
-            new Zdog.Shape({
-                addTo: cloud,
-                translate: { x: -11, y: 3, z: 0 },
-                stroke: 15,
-                color: frontColor
-            });
-            new Zdog.Shape({
-                addTo: cloud,
-                translate: { x: 0, y: -3, z: 3 },
-                stroke: 20,
-                color: frontColor
-            });
-            new Zdog.Shape({
-                addTo: cloud,
-                translate: { x: 12, y: 2, z: 1 },
-                stroke: 15,
-                color: frontColor
-            });
-            return cloud;
-        }
-
-        // 左下前景云
-        addCloud(scene, -42, 26, 20, 0.88, "#FFFFFF", "#D8DEFF");
-        // 右上后景云
-        addCloud(scene, 45, -24, -22, 0.78, "#F4F6FF", "#C8CEFF");
-        // 右下远景小云
-        addCloud(scene, 42, 30, -14, 0.62, "#FFFFFF", "#D4DAFF");
-
-        /* ==================== 4. Karyll 3D 皇冠主角雕塑 ==================== */
+        /* ==================== 2. Karyll 3D 皇冠角色雕塑 ==================== */
         var mascot = new Zdog.Anchor({
             addTo: scene,
             translate: { y: 4 }
         });
 
-        var INK = "#19172E";
-        var INK_BACK = "#2B2652";
-        var FACE = "#FFFDF9";
+        var INK = "#221E3A";
+        var SKIN = "#FFE0C2";       // 自然健康暖肤色
+        var SKIN_SHADE = "#F4C29B"; // 耳廓暖影
+        var BLUSH = "#F4978E";      // 自然腮红
         var GOLD = "#FFD24C";
         var GOLD_DARK = "#E89B00";
         var GOLD_LIGHT = "#FFF2B2";
 
-        // 4.1 头部核心：后脑立体黑发球 + 前脸温润白瓷球（360° 任意角度无缝咬合，无侧额漏白）
+        // 2.1 单一核心头部圆球（位于原点，不与任何同心大球竞争排序）
         new Zdog.Shape({
             addTo: mascot,
-            stroke: 65,
-            color: INK,
-            translate: { y: -3, z: -5 }
+            stroke: 58,
+            color: SKIN
         });
 
-        new Zdog.Shape({
-            addTo: mascot,
-            stroke: 59,
-            color: FACE,
-            translate: { y: 2, z: 3 }
-        });
-
-        // 4.2 额前八字刘海 + 鬓角衔接发球（呼应 logo.png 的双侧弧形刘海并封严太阳穴）
+        // 两侧立体小耳朵（位于球面边缘 r=28，旋转永不穿模）
         [-1, 1].forEach(function (side) {
             new Zdog.Shape({
                 addTo: mascot,
+                translate: { x: side * 28, y: 5, z: 1 },
+                stroke: 12,
+                color: SKIN_SHADE
+            });
+        });
+
+        // 2.2 表面贴合式立体发型（全部由位于球面外侧 r≈22–28 的圆润发球组成，360° 平滑过渡无闪烁）
+        // 头顶与额上发冠圈（无缝托住皇冠底座，正面/侧面/背面皆无断层露白）
+        var topHairPuffs = [
+            { x: 0, y: -21, z: 12, s: 22 },
+            { x: -14, y: -19, z: 10, s: 22 },
+            { x: 14, y: -19, z: 10, s: 22 },
+            { x: -21, y: -13, z: 2, s: 22 },
+            { x: 21, y: -13, z: 2, s: 22 },
+            { x: -17, y: -18, z: -10, s: 24 },
+            { x: 17, y: -18, z: -10, s: 24 },
+            { x: 0, y: -21, z: -12, s: 26 }
+        ];
+        topHairPuffs.forEach(function (p) {
+            new Zdog.Shape({
+                addTo: mascot,
+                translate: { x: p.x, y: p.y, z: p.z },
+                stroke: p.s,
+                color: INK
+            });
+        });
+
+        // 后脑蓬松发球阵（全覆盖后脑勺与两侧后缘，中心远离原点，90° 侧脸绝不跳闪）
+        var backHairPuffs = [
+            { x: 0, y: -6, z: -21, s: 28 },
+            { x: 0, y: 10, z: -20, s: 28 },
+            { x: -16, y: -4, z: -17, s: 26 },
+            { x: 16, y: -4, z: -17, s: 26 },
+            { x: -16, y: 11, z: -16, s: 25 },
+            { x: 16, y: 11, z: -16, s: 25 },
+            { x: -23, y: 1, z: -8, s: 22 },
+            { x: 23, y: 1, z: -8, s: 22 },
+            { x: -21, y: 13, z: -8, s: 20 },
+            { x: 21, y: 13, z: -8, s: 20 }
+        ];
+        backHairPuffs.forEach(function (p) {
+            new Zdog.Shape({
+                addTo: mascot,
+                translate: { x: p.x, y: p.y, z: p.z },
+                stroke: p.s,
+                color: INK
+            });
+        });
+
+        // 2.3 额前标志性八字刘海弧线（贴合前额表面）
+        var bangsGroup = new Zdog.Group({
+            addTo: mascot,
+            translate: { y: -15, z: 22 }
+        });
+        [-1, 1].forEach(function (side) {
+            new Zdog.Shape({
+                addTo: bangsGroup,
                 path: [
-                    { x: 0, y: -22, z: 24 },
+                    { x: 0, y: -4, z: 4 },
                     {
                         bezier: [
-                            { x: side * 13, y: -22, z: 28 },
-                            { x: side * 23, y: -13, z: 23 },
-                            { x: side * 28, y: -3, z: 13 }
+                            { x: side * 11, y: -3, z: 4 },
+                            { x: side * 19, y: 4, z: -3 },
+                            { x: side * 24, y: 12, z: -12 }
                         ]
                     }
                 ],
                 closed: false,
-                stroke: 12.5,
-                color: INK
-            });
-            new Zdog.Shape({
-                addTo: mascot,
-                translate: { x: side * 21, y: -14, z: 9 },
-                stroke: 20,
+                stroke: 10,
                 color: INK
             });
         });
 
-        // 4.3 标志性两侧三层炸毛发簇（还原 logo.png 左右各 3 枚尖角轮廓）
+        // 2.4 左右标志性三层尖角炸毛（作为独立立体发锥贴合在左右耳后外缘 x=±29, z=-6，侧面也清晰可见不消失）
         [-1, 1].forEach(function (side) {
             var tufts = [
-                { yTop: -12, yTip: -5, yBot: 2, xBase: 26, xTip: 42, z: 3 },
-                { yTop: -2, yTip: 7, yBot: 14, xBase: 25, xTip: 45, z: -1 },
-                { yTop: 10, yTip: 19, yBot: 25, xBase: 22, xTip: 41, z: -5 }
+                { y: -7, xTip: 42, z: -5, s: 7.5 },
+                { y: 5, xTip: 45, z: -7, s: 8 },
+                { y: 16, xTip: 41, z: -9, s: 7.5 }
             ];
             tufts.forEach(function (t) {
                 new Zdog.Shape({
                     addTo: mascot,
                     path: [
-                        { x: side * t.xBase, y: t.yTop, z: t.z },
-                        { x: side * t.xTip, y: t.yTip, z: t.z - 2 },
-                        { x: side * (t.xBase - 3), y: t.yBot, z: t.z }
+                        { x: side * 25, y: t.y - 4.5, z: t.z + 1 },
+                        { x: side * t.xTip, y: t.y + 1, z: t.z - 2 },
+                        { x: side * 25, y: t.y + 5.5, z: t.z + 1 }
                     ],
                     closed: true,
                     fill: true,
-                    stroke: 6.5,
+                    stroke: t.s,
                     color: INK
                 });
             });
         });
 
-        // 4.4 精致立体五官（豆豆眼 + 高光 + 标志性小三角鼻 + 微笑弧线 + 柔粉腮红）
-        var faceGroup = new Zdog.Anchor({
+        // 2.5 五官编入整体 Zdog.Group（贴合正脸表面 z=29，作为整体平滑隐入背面）
+        var faceGroup = new Zdog.Group({
             addTo: mascot,
             translate: { z: 29 }
         });
 
-        // 左右眼 + 白色眼神光
+        // 柔粉腮红
+        [-1, 1].forEach(function (side) {
+            new Zdog.Ellipse({
+                addTo: faceGroup,
+                width: 7.2,
+                height: 4.4,
+                fill: true,
+                stroke: 1,
+                color: BLUSH,
+                translate: { x: side * 17.5, y: 8.5, z: -4 },
+                rotate: { y: side * -0.45 }
+            });
+        });
+
+        // 豆豆眼 + 白色高光
         [-1, 1].forEach(function (side) {
             new Zdog.Shape({
                 addTo: faceGroup,
-                translate: { x: side * 12, y: 1, z: 1.5 },
-                stroke: 6.5,
+                translate: { x: side * 11, y: 0.5, z: 0 },
+                stroke: 6,
                 color: INK
             });
             new Zdog.Shape({
                 addTo: faceGroup,
-                translate: { x: side * 12 - 1.2, y: -0.4, z: 4.5 },
+                translate: { x: side * 11 - 1.1, y: -0.8, z: 2.2 },
                 stroke: 1.8,
                 color: "#FFFFFF"
-            });
-            // 淡淡的粉嫩腮红
-            new Zdog.Ellipse({
-                addTo: faceGroup,
-                width: 7,
-                height: 4.2,
-                fill: true,
-                stroke: 1,
-                color: "#FFA6BE",
-                translate: { x: side * 19.5, y: 9.5, z: -3.5 },
-                rotate: { y: side * -0.45 }
             });
         });
 
@@ -259,42 +270,41 @@
         new Zdog.Polygon({
             addTo: faceGroup,
             sides: 3,
-            radius: 3.4,
-            stroke: 2.2,
+            radius: 3.1,
+            stroke: 2,
             fill: true,
             color: INK,
-            translate: { x: 0, y: 8.5, z: 3.5 }
+            translate: { x: 0, y: 7.5, z: 1.8 }
         });
 
         // 温暖微笑弧线
         new Zdog.Shape({
             addTo: faceGroup,
             path: [
-                { x: -9.5, y: 14.5, z: 1 },
+                { x: -8.8, y: 13.5, z: -0.5 },
                 {
                     bezier: [
-                        { x: -5, y: 21, z: 3 },
-                        { x: 5, y: 21, z: 3 },
-                        { x: 9.5, y: 14.5, z: 1 }
+                        { x: -4.5, y: 19.5, z: 1.5 },
+                        { x: 4.5, y: 19.5, z: 1.5 },
+                        { x: 8.8, y: 13.5, z: -0.5 }
                     ]
                 }
             ],
             closed: false,
-            stroke: 3.6,
+            stroke: 3.4,
             color: INK
         });
 
-        /* ==================== 5. 立体 3D 皇冠（360° 六角圆冠，正面呈经典三峰） ==================== */
+        /* ==================== 3. 立体 3D 皇冠（稳坐头顶发冠之上） ==================== */
         var crown = new Zdog.Anchor({
             addTo: mascot,
-            translate: { y: -25 },
-            rotate: { x: 0.08, z: -0.04 }
+            translate: { y: -27.5 },
+            rotate: { x: 0.06, z: -0.04 }
         });
 
-        // 皇冠底座金圈（带厚度的圆柱底座）
         new Zdog.Cylinder({
             addTo: crown,
-            diameter: 46,
+            diameter: 44,
             length: 10,
             stroke: 4,
             color: GOLD,
@@ -304,39 +314,32 @@
             translate: { y: -4 }
         });
 
-        // 皇冠腰带暗金描边环
-        new Zdog.Ellipse({
-            addTo: crown,
-            diameter: 49,
-            stroke: 3.5,
-            color: GOLD_DARK,
-            rotate: { x: TAU / 4 },
-            translate: { y: 0.5 }
-        });
-
-        // 6 枚环绕式立体皇冠尖峰（正中最高峰，左右次峰，背面 3 峰闭合 360° 雕塑）
         var crownPeaks = [
-            { angle: 0, height: 27, spread: 0.42, pearl: true },            // 正中主峰
-            { angle: 0.92, height: 21, spread: 0.38, pearl: true },         // 右前峰
-            { angle: -0.92, height: 21, spread: 0.38, pearl: true },        // 左前峰
-            { angle: 2.02, height: 19, spread: 0.38, pearl: false },        // 右后峰
-            { angle: -2.02, height: 19, spread: 0.38, pearl: false },       // 左后峰
-            { angle: Math.PI, height: 21, spread: 0.4, pearl: false }       // 正后峰
+            { angle: 0, height: 25, spread: 0.4, pearl: true },
+            { angle: 0.96, height: 20, spread: 0.36, pearl: true },
+            { angle: -0.96, height: 20, spread: 0.36, pearl: true },
+            { angle: 2.04, height: 18, spread: 0.36, pearl: false },
+            { angle: -2.04, height: 18, spread: 0.36, pearl: false },
+            { angle: Math.PI, height: 20, spread: 0.38, pearl: false }
         ];
-        var crownRadius = 22.5;
+        var crownRadius = 21;
 
         crownPeaks.forEach(function (pk, idx) {
             var aL = pk.angle - pk.spread;
             var aR = pk.angle + pk.spread;
-            var tipX = Math.sin(pk.angle) * (crownRadius + 2.5);
-            var tipZ = Math.cos(pk.angle) * (crownRadius + 2.5);
+            var tipX = Math.sin(pk.angle) * (crownRadius + 2);
+            var tipZ = Math.cos(pk.angle) * (crownRadius + 2);
             var lX = Math.sin(aL) * crownRadius;
             var lZ = Math.cos(aL) * crownRadius;
             var rX = Math.sin(aR) * crownRadius;
             var rZ = Math.cos(aR) * crownRadius;
 
+            var peakGroup = new Zdog.Group({
+                addTo: crown
+            });
+
             new Zdog.Shape({
-                addTo: crown,
+                addTo: peakGroup,
                 path: [
                     { x: lX, y: -6, z: lZ },
                     { x: tipX, y: -6 - pk.height, z: tipZ },
@@ -344,49 +347,50 @@
                 ],
                 closed: true,
                 fill: true,
-                stroke: 5,
+                stroke: 4.8,
                 color: idx === 0 ? "#FFDC66" : (idx <= 2 ? GOLD : GOLD_DARK),
                 backface: GOLD_DARK
             });
 
             if (pk.pearl) {
                 new Zdog.Shape({
-                    addTo: crown,
+                    addTo: peakGroup,
                     translate: { x: tipX, y: -8 - pk.height, z: tipZ },
-                    stroke: idx === 0 ? 7.5 : 6,
+                    stroke: idx === 0 ? 7 : 5.8,
                     color: GOLD_LIGHT
                 });
             }
         });
 
-        // 皇冠正中电光蓝宝石（呼应全站主色 #3C2CFF）
-        new Zdog.Polygon({
+        var gemGroup = new Zdog.Group({
             addTo: crown,
+            translate: { x: 0, y: -8, z: 24.5 }
+        });
+        new Zdog.Polygon({
+            addTo: gemGroup,
             sides: 4,
-            radius: 4.8,
-            stroke: 2.5,
+            radius: 4.6,
+            stroke: 2.2,
             fill: true,
-            color: "#3C2CFF",
-            translate: { x: 0, y: -8, z: 25.5 }
+            color: "#3C2CFF"
         });
         new Zdog.Shape({
-            addTo: crown,
-            translate: { x: -1, y: -9.5, z: 28 },
-            stroke: 1.6,
+            addTo: gemGroup,
+            translate: { x: -1, y: -1.4, z: 2 },
+            stroke: 1.5,
             color: "#FFFFFF"
         });
 
-        /* ==================== 6. 交互与丝滑渲染循环 ==================== */
+        /* ==================== 4. 交互与丝滑渲染循环 ==================== */
         var isDragging = false;
         var userHasDragged = false;
         var isVisible = true;
         var rafId = null;
         var ticker = 0;
 
-        // 双击柔和复位到默认 3/4 视角
         var resetTarget = null;
         canvas.addEventListener("dblclick", function () {
-            resetTarget = { x: -0.1, y: 0.24, z: 0 };
+            resetTarget = { x: -0.08, y: 0.22, z: 0 };
             userHasDragged = false;
         });
 
@@ -398,10 +402,8 @@
 
             if (!reducedMotion) {
                 ticker += 0.018;
-                // 轨道卫星稳定公转
-                orbitSpin.rotate.z += 0.011;
-                // 主体轻柔呼吸悬浮
-                mascot.translate.y = 4 + Math.sin(ticker * 1.4) * 2.8;
+                orbitSpin.rotate.z += 0.01;
+                mascot.translate.y = 4 + Math.sin(ticker * 1.35) * 2.6;
 
                 if (resetTarget) {
                     illo.rotate.x += (resetTarget.x - illo.rotate.x) * 0.12;
@@ -415,12 +417,10 @@
                     }
                 } else if (!isDragging) {
                     if (!userHasDragged) {
-                        // 默认在正面 ±26° 之间优雅展示 3D 体积感
-                        illo.rotate.y = Math.sin(ticker * 0.72) * 0.44;
-                        illo.rotate.x = -0.08 + Math.cos(ticker * 0.5) * 0.08;
+                        illo.rotate.y = Math.sin(ticker * 0.68) * 0.42;
+                        illo.rotate.x = -0.06 + Math.cos(ticker * 0.48) * 0.07;
                     } else {
-                        // 用户手动转过之后，保持轻柔慢速自转
-                        illo.rotate.y += 0.0055;
+                        illo.rotate.y += 0.005;
                     }
                 }
             }
@@ -445,7 +445,6 @@
             }
         }
 
-        // 离屏自动停帧，节省手机电量
         if ("IntersectionObserver" in window) {
             var io = new IntersectionObserver(function (entries) {
                 isVisible = entries[0] && entries[0].isIntersecting;
@@ -455,7 +454,6 @@
             io.observe(canvas);
         }
 
-        // 视口切换监听（桌面 ↔ 移动）
         if (mq.addEventListener) {
             mq.addEventListener("change", function () {
                 if (mq.matches) startLoop();
@@ -463,11 +461,9 @@
             });
         }
 
-        // 首次渲染（包含降级静态帧）
         illo.updateRenderGraph();
         startLoop();
 
-        // 暴露少量调试钩子方便验收不同 3D 角度
         window.__MOBILE_ZDOG_ILLO__ = illo;
         window.__MOBILE_ZDOG_SET_ANGLE__ = function (rx, ry) {
             stopLoop();

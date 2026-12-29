@@ -1144,15 +1144,6 @@ body {
         cursor: grabbing;
     }
 
-    .mobile-zdog-hint {
-        margin-top: -6px;
-        font-family: 'Noto Serif SC', serif;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        color: rgba(255, 255, 255, 0.66);
-        pointer-events: none;
-    }
-
     .mobile-scroll-cue {
         display: inline-flex;
         align-items: center;
