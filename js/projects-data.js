@@ -98,8 +98,8 @@ window.PORTFOLIO_DATA = {
             ],
             details: {
                 problem: "传统文字或音频冥想工具难以让高压群体快速进入沉浸状态，缺少安全、具象的情绪宣泄通道。",
-                approach: "参与 MVP3.0 策划与技术路线梳理，负责 3D 疗愈空间交互机制与 Blender/Unity 场景资产搭建，结合 SD、Midjourney、Runway 与 Sora 快速验证多套氛围方案。",
-                outcome: "完成可体验的 VR 交互原型与多版场景资产，2025 年 5 月联合耶鲁多学院完成用户测试反馈迭代。"
+                approach: "参与 MVP 3.0（28 页）与 25 页游戏策划机制共创，负责「竹韵禅林」等 3D 疗愈空间动态交互参数与 Blender/Unity PBR 场景资产搭建（21 份源工程、3 套标准化资产包），结合 SD、Midjourney、Runway、可灵与 Sora 快速产出 26 张概念参考验证多套氛围方案。",
+                outcome: "交付含 4K PBR 贴图的 3 套 Unity 场景资产包（共 425 个文件 / 1.18 GB）与三档 FBX 模型，梳理四大视觉素材总览架构，2025 年 5 月联合耶鲁多学院完成用户测试反馈迭代。"
             },
             cover: "https://img.karyll.fun/file/1798522129206_healaura-cover.webp",
             collage: {
@@ -1063,8 +1063,8 @@ window.PORTFOLIO_DATA = {
                     }
                 ],
                 complianceNote: "注：为保护公司数据安全与出版物版权，本页仅展示脱敏后的系统架构、工作流方法论与量化产出，未公开内网环境凭据及未发行绘本成图。",
-                nextProjectId: "02",
-                nextProjectLabel: "查看另一段实习：HealAura →"
+                nextInternshipId: "intern-healaura",
+                nextInternshipLabel: "查看另一段实习：HealAura →"
             },
             relatedProjectId: "",
             footerNote: ""
@@ -1078,23 +1078,23 @@ window.PORTFOLIO_DATA = {
             role: "3D 产品设计师实习生",
             badge: "耶鲁线上实习",
             badgeTone: "gold",
-            mode: "VR 心理疗愈 · 3D 交互原型",
-            summary: "参与沉浸式 VR 心理疗愈应用的核心体验定义与 3D 场景落地，衔接内容策略与工程实现，将正念冥想与情绪宣泄机制转化为可交互的虚拟空间。",
+            mode: "VR 心理疗愈 · 3D 场景原型",
+            summary: "参与面向都市高压人群的沉浸式 VR 心理疗愈应用 HealAura 研发，在跨学科团队中负责 3D 疗愈场景原型构建、游戏化疗愈机制策划、多模态 AIGC 概念可视化与 Unity 标准化 PBR 资产交付，支撑 2025 年 5 月耶鲁多学院联合用户测试。",
             highlights: [
                 {
-                    lead: "疗愈体验定义与 3D 场景资产创作",
-                    text: "将正念冥想、压力释放等抽象心理疗愈概念转化为具象可交互的 3D 虚拟环境与核心玩法资产（静谧冥想空间、挥剑斩竹林等）。"
+                    lead: "循证疗愈机制策划与动态交互参数",
+                    text: "参与 MVP 3.0（28 页）与《Heal Aura DEMO 游戏策划机制》（25 页）共创，细化竹韵禅林、正念山径、潮韵海居三场景及竹林剑舞宣泄玩法，标定色彩、呼吸同步与 100–150 BPM 有氧反馈参数。"
                 },
                 {
-                    lead: "快速 3D 交互原型与多模态视觉验证",
-                    text: "结合 Unity、Blender 与多模态 AIGC 工具快速搭建并迭代 3D 原型，辅助团队直观评估氛围光效与关键交互手感（如挥剑打击反馈）。"
+                    lead: "多模态 AIGC 概念视觉与四维资产架构",
+                    text: "结合 Stable Diffusion、Midjourney、Runway、可灵与 Sora 快速产出 26 张场景氛围参考图，梳理覆盖 Unity 环境、3D 道具、UI/2D 与特效动画的视觉素材总览架构，缩短跨组认知对齐周期。"
                 },
                 {
-                    lead: "跨学科协同与耶鲁多学院联合测试",
-                    text: "产出中英策划与技术路线文档，确保设计初衷在工程侧高保真落地，并于 2025 年 5 月联合耶鲁多学院完成用户测试迭代。"
+                    lead: "Blender / Unity 3D 资产交付与多学院测试",
+                    text: "完成 21 份程序化竹林与自然地形 Blender 源工程迭代，输出含 4K PBR 贴图的 3 套 Unity 标准化资产包（共 425 个文件 / 1.18 GB）与三档 FBX 模型，配合完成 2025 年 5 月耶鲁多学院联合测试迭代。"
                 }
             ],
-            tags: ["Unity VR", "Blender 3D", "交互原型", "AIGC 辅助视觉", "跨学科协作"],
+            tags: ["Unity VR", "Blender 3D", "PBR 场景资产", "AIGC 概念可视化", "疗愈机制策划", "耶鲁多学院测试"],
             visual: {
                 type: "collage",
                 mainImage: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
@@ -1103,6 +1103,54 @@ window.PORTFOLIO_DATA = {
                 subAlt: "HealAura 疗愈终章月夜竹桥场景",
                 chipLabel: "Unity VR · Blender 3D",
                 chipValue: "耶鲁多学院联合测试"
+            },
+            detail: {
+                title: "HealAura（耶鲁线上实习）— 沉浸式 VR 心理疗愈 3D 场景原型与交互机制落地",
+                subtitle: "循证疗愈机制策划 · 多模态 AIGC 概念探索 · Blender / Unity 3D 资产交付",
+                heroImage: "https://img.karyll.fun/file/1798522128470_healaura-04-asset-arch.webp",
+                heroAlt: "HealAura 3D 场景、道具、UI 与动效四大视觉资产总览架构",
+                metrics: [
+                    { label: "文档与规范沉淀", value: "MVP 3.0 + 25 页策划" },
+                    { label: "概念与架构拆解", value: "26 张参考图 / 4 大模块" },
+                    { label: "3D 工程与交付包", value: "21 份 Blend · 3 套资产包" },
+                    { label: "联合验证阶段", value: "2025.05 耶鲁多学院测试" }
+                ],
+                sections: [
+                    {
+                        heading: "业务背景与个人定位",
+                        body: "面向现代都市与高校人群日益凸显的焦虑、压力及情绪压抑痛点，HealAura 融合虚拟现实、生物反馈与 AI 音乐生成技术打造「数字心流疗愈空间」，由涵盖系统架构/后端、AI 音乐算法、心理学研究与设计（UI/UX + 3D 场景原型）的跨学科远程团队协同推进，并获耶鲁校友会委员会主席、康州政府相关部门主任及多位领域教授关注与指导。我在团队中担任设计组 3D 产品设计师实习生，核心定位是「内容策划/心理学框架」与「Unity 工程实现」之间的视觉原型与资产桥梁，负责将抽象心理干预理论与交互参数转译为具象可交互的 3D 场景、PBR 资产与视觉规范。"
+                    },
+                    {
+                        heading: "一、循证疗愈机制策划与动态交互参数细化",
+                        body: "深度参与 MVP 3.0（28 页）与《Heal Aura DEMO 游戏策划机制》（25 页）共创校对，在五层系统架构（OpenXR 手势与生物传感输入 → AI 音乐与动态环境生成 → 音画生理映射交互 → VR 渲染与空间音频呈现 → 匿名化数据层）框架下，围绕「心灵之岛」与引导精灵「艾灵」细化【竹韵禅林】【正念山径】【潮韵海居】三大 MVP 场景及 9 类拓展场景。量化标定竹林主视觉与动态参数——低饱和翠绿（#2E8B57）配 ≤5% 暖橙/淡粉点缀、1.2m 柔和石材小径、3000K 暖金至蓝绿渐变光与 30–100m 远山薄雾，并确立正常/紧张态呼吸驱动竹叶摇曳（0.05/0.15 振幅、0.1/0.3 Hz）、晨露滑落（0.1/0.3 m/s）及 <100ms 视听同步延迟基准；针对情绪压抑用户策划「竹林剑舞（竹林剑气冲天 / 竹林乱舞）」有氧宣泄玩法（100–150 BPM、连续 ≥1 分钟、步伐移动 ≥2m），以柔和青藤绽放与萤火虫替代具压迫感的金属锁链隐喻。"
+                    },
+                    {
+                        heading: "二、多模态 AIGC 概念视觉探索与资产架构规划",
+                        body: "针对远程跨学科团队前期对 VR 空间氛围、光影情绪与交互质感理解易产生偏差的痛点，系统结合 Stable Diffusion、Midjourney、Runway、可灵（Kling）与 Sora 等多模态 AIGC 工具，快速产出 26 张高质量风格参考图（17 张新版核心概念 + 9 张早期迭代参考），覆盖晨雾竹径、竹林挥剑光效、月夜发光竹桥与海滩潮汐等关键画面，在重度建模前完成导师评审与跨组视觉对齐。同时梳理并输出《视觉素材总览》架构图，将视觉生产清晰拆解为「Unity 环境素材搭建」「3D 模型与道具」「UI & 2D 元素」「特效与动画」四大产线，明确竹子 Prefab 的冥想（稀疏静谧）与剑舞（密集武侠）双配置、可斩断再生逻辑、武器套装及竹桥生成等转场特效。"
+                    },
+                    {
+                        heading: "三、Blender 3D 场景原型、PBR 资产交付与联合测试",
+                        body: "严格按照设计分工与竹林场景规范（specs），利用 Blender 开展多轮程序化竹林（procedural_bamboo_forest）、动态地形与溪流地貌（Dynamic Terrain Asset、TerraNode、ground、ground2）、360° 入口空间（begin.blend）及岩石苔藓植被制作，累计沉淀 21 份核心 .blend 源工程与 400+ 张 2K/4K PBR 材质贴图（Color / Normal / Roughness / AO / Displacement / Opacity）。分批打包交付 3 套面向 Unity 导入的标准化 PBR 资产包（bamboo.zip 129 MB / ground.zip 584 MB / ground-river.zip 500 MB，共 425 个文件 / 1.18 GB），并进一步拆分输出 low / middle / tall 三档 FBX 规格模型与 EXR 环境光照图兼顾实时渲染性能；2025 年 5 月配合项目联合耶鲁多学院与部门开展用户测试，依据反馈持续迭代场景材质与体验细节。"
+                    }
+                ],
+                galleryTitle: "核心疗愈场景概念与氛围视觉",
+                gallery: [
+                    {
+                        url: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
+                        caption: "「竹韵禅林」核心情绪宣泄场景：VR 竹林剑舞有氧宣泄与光效反馈概念视觉"
+                    },
+                    {
+                        url: "https://img.karyll.fun/file/1798522133921_healaura-02-bamboo-path.webp",
+                        caption: "正念冥想入场路径：晨雾竹林、3000K 柔和光斑与呼吸同频视觉探索"
+                    },
+                    {
+                        url: "https://img.karyll.fun/file/1798522130697_healaura-03-bridge.webp",
+                        caption: "疗愈终章场景：击碎执念竹简重组为月夜发光竹桥与水面光波共鸣"
+                    }
+                ],
+                complianceNote: "注：本项目为跨学科远程协作团队成果（涵盖架构后端、AI 音乐算法、心理学研究与设计组）；本页聚焦展示本人核心负责的 3D 场景原型与 PBR 资产构建、AIGC 概念可视化、疗愈机制与动态交互参数细化及跨组落地工作，并已对团队成员姓名与未公开测试数据完成脱敏处理。",
+                nextInternshipId: "intern-igroup",
+                nextInternshipLabel: "查看另一段实习：iGroup →"
             },
             relatedProjectId: "02",
             footerNote: ""

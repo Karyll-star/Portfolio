@@ -239,9 +239,11 @@
         }
 
         if (v.type === "collage") {
-            var openAttr = item.relatedProjectId
-                ? ' data-open-project="' + escapeHtml(item.relatedProjectId) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 关联项目详情"'
-                : "";
+            var openAttr = item.detail
+                ? ' data-open-internship="' + escapeHtml(item.id) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 实习详录"'
+                : (item.relatedProjectId
+                    ? ' data-open-project="' + escapeHtml(item.relatedProjectId) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 关联项目详情"'
+                    : "");
             return (
                 '<div class="intern-visual intern-visual--collage"' + openAttr + ">" +
                     '<div class="intern-collage-main">' +
@@ -287,10 +289,10 @@
                 return '<span class="intern-tag">' + escapeHtml(t) + "</span>";
             }).join("");
 
-            var actionHtml = item.relatedProjectId
-                ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-project="' + escapeHtml(item.relatedProjectId) + '">查看关联项目 →</button>'
-                : (item.detail
-                    ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-internship="' + escapeHtml(item.id) + '">查看实习详录 →</button>'
+            var actionHtml = item.detail
+                ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-internship="' + escapeHtml(item.id) + '">查看实习详录 →</button>'
+                : (item.relatedProjectId
+                    ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-project="' + escapeHtml(item.relatedProjectId) + '">查看关联项目 →</button>'
                     : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : ""));
 
             return (
@@ -891,9 +893,11 @@
             ? '<div class="pm-compliance-note">' + escapeHtml(d.complianceNote) + "</div>"
             : "";
 
-        var navRightHtml = d.nextProjectId
-            ? '<button type="button" data-open-project="' + escapeHtml(d.nextProjectId) + '">' + escapeHtml(d.nextProjectLabel || "查看另一段实习 →") + "</button>"
-            : '<button type="button" data-close-modal>关闭弹窗</button>';
+        var navRightHtml = d.nextInternshipId
+            ? '<button type="button" data-open-internship="' + escapeHtml(d.nextInternshipId) + '">' + escapeHtml(d.nextInternshipLabel || "查看另一段实习 →") + "</button>"
+            : (d.nextProjectId
+                ? '<button type="button" data-open-project="' + escapeHtml(d.nextProjectId) + '">' + escapeHtml(d.nextProjectLabel || "查看另一段实习 →") + "</button>"
+                : '<button type="button" data-close-modal>关闭弹窗</button>');
 
         modalBodyEl.innerHTML =
             '<div class="pm-kicker">' +
