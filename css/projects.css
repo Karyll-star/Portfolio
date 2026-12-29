@@ -1863,15 +1863,10 @@
     }
 
     .pj-collage-sheen,
+    .pj-collage-top,
     .pj-collage-float,
     .pj-collage-peek {
         display: none;
-    }
-
-    .pj-collage-top {
-        top: 8px;
-        left: 8px;
-        transform: none;
     }
 
     /* 移动端 T2 分类卡片封面：padding-top 精确比例（35:24）全机型零塌陷 */
