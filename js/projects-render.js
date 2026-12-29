@@ -125,15 +125,82 @@
         }).join("");
     }
 
-    /* ---------- 1.5 实习经历（独立双列毛玻璃板块，位于 T1 下方、T2 上方） ---------- */
+    /* ---------- 1.5 实习经历（独占一行、左右交错异形毛玻璃卡 + 视差/节点联动交互） ---------- */
+    function renderInternshipVisual(item) {
+        var v = item.visual || {};
+        if (v.type === "workflow") {
+            var nodesHtml = (v.nodes || []).map(function (nd, idx) {
+                return (
+                    '<button type="button" class="intern-wf-node' + (idx === 0 ? " is-active" : "") + '" data-intern-step="' + idx + '">' +
+                        '<span class="intern-wf-step">' + escapeHtml(nd.step) + "</span>" +
+                        '<span class="intern-wf-copy">' +
+                            "<strong>" + escapeHtml(nd.title) + "</strong>" +
+                            "<em>" + escapeHtml(nd.sub) + "</em>" +
+                        "</span>" +
+                        '<span class="intern-wf-dot" aria-hidden="true"></span>' +
+                    "</button>"
+                );
+            }).join("");
+
+            return (
+                '<div class="intern-visual intern-visual--workflow">' +
+                    '<div class="intern-wf-header">' +
+                        '<span class="intern-wf-pill"><i class="intern-pulse" aria-hidden="true"></i>' + escapeHtml(v.kicker || "") + "</span>" +
+                        '<span class="intern-wf-index">NO.' + escapeHtml(item.indexLabel || "01") + "</span>" +
+                    "</div>" +
+                    '<div class="intern-wf-canvas">' +
+                        '<svg class="intern-wf-wires" viewBox="0 0 280 180" fill="none" aria-hidden="true">' +
+                            '<path d="M52 34 C 138 34, 118 90, 212 90" stroke="rgba(60,44,255,0.28)" stroke-width="2" stroke-dasharray="4 4"/>' +
+                            '<path d="M212 90 C 122 90, 140 146, 56 146" stroke="rgba(60,44,255,0.28)" stroke-width="2" stroke-dasharray="4 4"/>' +
+                        "</svg>" +
+                        '<div class="intern-wf-nodes">' + nodesHtml + "</div>" +
+                    "</div>" +
+                    '<div class="intern-wf-status">' +
+                        "<span>" + escapeHtml(v.statusText || "") + "</span>" +
+                    "</div>" +
+                "</div>"
+            );
+        }
+
+        if (v.type === "collage") {
+            var openAttr = item.relatedProjectId
+                ? ' data-open-project="' + escapeHtml(item.relatedProjectId) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 关联项目详情"'
+                : "";
+            return (
+                '<div class="intern-visual intern-visual--collage"' + openAttr + ">" +
+                    '<div class="intern-collage-main">' +
+                        '<img src="' + escapeHtml(v.mainImage) + '" loading="lazy" alt="' + escapeHtml(v.mainAlt || item.company) + '">' +
+                    "</div>" +
+                    (v.subImage
+                        ? '<div class="intern-collage-sub">' +
+                            '<img src="' + escapeHtml(v.subImage) + '" loading="lazy" alt="' + escapeHtml(v.subAlt || item.company) + '">' +
+                          "</div>"
+                        : "") +
+                    '<div class="intern-collage-chip">' +
+                        '<span class="intern-chip-label">' + escapeHtml(v.chipLabel || "") + "</span>" +
+                        "<strong>" + escapeHtml(v.chipValue || "") + "</strong>" +
+                    "</div>" +
+                    '<span class="intern-visual-index">NO.' + escapeHtml(item.indexLabel || "02") + "</span>" +
+                "</div>"
+            );
+        }
+
+        return "";
+    }
+
     function renderInternships() {
         var container = document.getElementById("internships-list");
         if (!container || !data.internships || !data.internships.length) return;
 
-        container.innerHTML = data.internships.map(function (item) {
-            var highlightsHtml = (item.highlights || []).map(function (h) {
+        container.innerHTML = data.internships.map(function (item, idx) {
+            var isReverse = item.layout === "media-right" || idx % 2 === 1;
+            var isWorkflow = item.visual && item.visual.type === "workflow";
+
+            var highlightsHtml = (item.highlights || []).map(function (h, hIdx) {
+                var stepAttr = isWorkflow ? ' data-intern-step="' + hIdx + '"' : "";
+                var activeCls = isWorkflow && hIdx === 0 ? ' class="is-active"' : "";
                 return (
-                    "<li>" +
+                    "<li" + activeCls + stepAttr + ">" +
                         "<strong>" + escapeHtml(h.lead) + "：</strong>" +
                         "<span>" + escapeHtml(h.text) + "</span>" +
                     "</li>"
@@ -149,27 +216,89 @@
                 : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : "");
 
             return (
-                '<article class="intern-card" data-intern-id="' + escapeHtml(item.id) + '">' +
-                    '<div class="intern-head">' +
-                        '<div class="intern-meta-row">' +
-                            '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
-                            renderBadge(item, "pj-kicker-badge") +
+                '<article class="intern-card ' + (isReverse ? "intern-card--right" : "intern-card--left") + '" data-intern-id="' + escapeHtml(item.id) + '">' +
+                    '<div class="intern-spotlight" aria-hidden="true"></div>' +
+                    '<div class="intern-visual-col">' +
+                        renderInternshipVisual(item) +
+                    "</div>" +
+                    '<div class="intern-content-col">' +
+                        '<div class="intern-head">' +
+                            '<div class="intern-meta-row">' +
+                                '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
+                                renderBadge(item, "pj-kicker-badge") +
+                            "</div>" +
+                            (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
                         "</div>" +
-                        (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
-                    "</div>" +
-                    '<div class="intern-title-group">' +
-                        "<h2>" + escapeHtml(item.company) + "</h2>" +
-                        '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
-                    "</div>" +
-                    '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
-                    '<ul class="intern-highlights">' + highlightsHtml + "</ul>" +
-                    '<div class="intern-footer">' +
-                        '<div class="intern-tags">' + tagsHtml + "</div>" +
-                        actionHtml +
+                        '<div class="intern-title-group">' +
+                            "<h2>" + escapeHtml(item.company) + "</h2>" +
+                            '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
+                        "</div>" +
+                        '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
+                        '<ul class="intern-highlights' + (isWorkflow ? " intern-highlights--interactive" : "") + '">' + highlightsHtml + "</ul>" +
+                        '<div class="intern-footer">' +
+                            '<div class="intern-tags">' + tagsHtml + "</div>" +
+                            actionHtml +
+                        "</div>" +
                     "</div>" +
                 "</article>"
             );
         }).join("");
+
+        bindInternshipInteractions(container);
+    }
+
+    function bindInternshipInteractions(container) {
+        var cards = container.querySelectorAll(".intern-card");
+        var supportsHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        cards.forEach(function (card) {
+            // 1. 节点 <-> 右侧条目双向联动高亮（iGroup 工作流卡片）
+            var stepEls = card.querySelectorAll("[data-intern-step]");
+            if (stepEls.length) {
+                var setActiveStep = function (stepVal) {
+                    stepEls.forEach(function (el) {
+                        if (el.getAttribute("data-intern-step") === stepVal) {
+                            el.classList.add("is-active");
+                        } else {
+                            el.classList.remove("is-active");
+                        }
+                    });
+                };
+                stepEls.forEach(function (el) {
+                    var stepVal = el.getAttribute("data-intern-step");
+                    el.addEventListener("mouseenter", function () { setActiveStep(stepVal); });
+                    el.addEventListener("focus", function () { setActiveStep(stepVal); });
+                    el.addEventListener("click", function () { setActiveStep(stepVal); });
+                });
+            }
+
+            // 2. 桌面端微视差与光斑跟随互动（仅精细指针设备 + 未禁用动效）
+            if (supportsHover && !reducedMotion) {
+                card.addEventListener("mousemove", function (e) {
+                    var rect = card.getBoundingClientRect();
+                    var px = (e.clientX - rect.left) / rect.width;
+                    var py = (e.clientY - rect.top) / rect.height;
+                    var rx = (0.5 - py) * 3.2;
+                    var ry = (px - 0.5) * 3.2;
+                    var dx = (px - 0.5) * 14;
+                    var dy = (py - 0.5) * 10;
+                    card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+                    card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+                    card.style.setProperty("--rx", rx.toFixed(2) + "deg");
+                    card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+                    card.style.setProperty("--px", dx.toFixed(1) + "px");
+                    card.style.setProperty("--py", dy.toFixed(1) + "px");
+                }, { passive: true });
+
+                card.addEventListener("mouseleave", function () {
+                    card.style.setProperty("--rx", "0deg");
+                    card.style.setProperty("--ry", "0deg");
+                    card.style.setProperty("--px", "0px");
+                    card.style.setProperty("--py", "0px");
+                });
+            }
+        });
     }
 
     /* ---------- 2. T2 分类作品库（双列原版毛玻璃卡片） ---------- */
@@ -543,9 +672,14 @@
 
         document.addEventListener("keydown", function (e) {
             if (e.key !== "Enter" && e.key !== " ") return;
-            var cover = e.target.closest(".pj-card-cover, .pj-grid-cover");
+            var cover = e.target.closest(".pj-card-cover, .pj-grid-cover, .intern-visual--collage[data-open-project]");
             if (cover) {
                 e.preventDefault();
+                var pid = cover.getAttribute("data-open-project");
+                if (pid) {
+                    openProjectModal(pid);
+                    return;
+                }
                 var card = cover.closest("[data-project-id]");
                 if (card) openProjectModal(card.getAttribute("data-project-id"));
                 return;

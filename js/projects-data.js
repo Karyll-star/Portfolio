@@ -954,16 +954,18 @@ window.PORTFOLIO_DATA = {
         }
     ],
 
-    /* ==================== 实习经历（独立板块，位于 T1 下方、T2 上方） ==================== */
+    /* ==================== 实习经历（独占一行交错异形卡，位于 T1 下方、T2 上方） ==================== */
     internships: [
         {
             id: "intern-igroup",
+            indexLabel: "01",
+            layout: "media-left",
             period: "2025.06 – 2025.09",
             company: "iGroup（长煦）",
             role: "AI 视觉内容实习生",
             badge: "AIGC 工程落地",
             badgeTone: "accent",
-            mode: "本地服务器 · 工作流部署",
+            mode: "本地服务器 · ComfyUI 管线",
             summary: "面向团队真实视觉生产目标，打通从设计需求拆解、本地服务器 AIGC 工具链部署、ComfyUI 工作流编排到视觉内容生成精修的完整工程闭环。",
             highlights: [
                 {
@@ -980,11 +982,23 @@ window.PORTFOLIO_DATA = {
                 }
             ],
             tags: ["ComfyUI", "本地服务器部署", "AIGC 工作流", "视觉内容生成", "算力效能优化"],
+            visual: {
+                type: "workflow",
+                kicker: "LOCAL SERVER · COMFYUI",
+                nodes: [
+                    { step: "01", title: "视觉管线搭建", sub: "工具选型 · 节点编排" },
+                    { step: "02", title: "本地服务器部署", sub: "目标落地 · 可控复用" },
+                    { step: "03", title: "低功耗高产出", sub: "排障调优 · 稳定推理" }
+                ],
+                statusText: "AIGC 生产工作流 · 全链路交付"
+            },
             relatedProjectId: "",
-            footerNote: "全链路 AI 视觉工具链落地"
+            footerNote: "悬停左侧节点或右侧条目可联动查看"
         },
         {
             id: "intern-healaura",
+            indexLabel: "02",
+            layout: "media-right",
             period: "2025.03 – 2025.05",
             company: "HealAura（耶鲁线上实习）",
             role: "3D 产品设计师实习生",
@@ -1007,6 +1021,15 @@ window.PORTFOLIO_DATA = {
                 }
             ],
             tags: ["Unity VR", "Blender 3D", "交互原型", "AIGC 辅助视觉", "跨学科协作"],
+            visual: {
+                type: "collage",
+                mainImage: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
+                mainAlt: "HealAura「竹韵禅林」VR 情绪宣泄场景",
+                subImage: "https://img.karyll.fun/file/1798522130697_healaura-03-bridge.webp",
+                subAlt: "HealAura 疗愈终章月夜竹桥场景",
+                chipLabel: "Unity VR · Blender 3D",
+                chipValue: "耶鲁多学院联合测试"
+            },
             relatedProjectId: "02",
             footerNote: ""
         }
