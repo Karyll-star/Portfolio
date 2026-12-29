@@ -127,6 +127,20 @@
                     <script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
                     <spline-viewer loading-anim-type="spinner-small-light" url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></spline-viewer>
                 </div>
+                <!-- 移动端首屏轻量头像徽章与下滑引导（仅 <=768px 显示） -->
+                <div class="mobile-hero-visual">
+                    <div class="mobile-avatar-stage">
+                        <div class="mobile-avatar-ring">
+                            <img src="image/logo.png" alt="karyll 头像徽章">
+                        </div>
+                    </div>
+                    <a href="#featured-section" class="mobile-scroll-cue" aria-label="向下浏览作品">
+                        <span>向下浏览 30 项作品</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
             <!-- 背景光效 -->
             <div class="bglight"></div>
