@@ -575,7 +575,7 @@ window.PORTFOLIO_DATA = {
             ],
             video: "",
             links: [
-                { label: "访问 karyll-blog", url: "https://blog.karyll.art/" }
+                { label: "访问 karyll-blog", url: "https://blog.karyll.fun/" }
             ],
             sourceHost: "karyll-x + karyll-z",
             mediaTodo: ""

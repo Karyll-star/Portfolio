@@ -114,7 +114,7 @@ me2021-main/
 ## ✉️ 联系方式
 
 -   **Twitter**: [KaryllXXD](https://x.com/KaryllXXD)
--   **Blog**: [blog.karyll.art](https://blog.karyll.art/)
+-   **Blog**: [blog.karyll.fun](https://blog.karyll.fun/)
 -   **站酷**: [zcool.com.cn/u/26219973](https://www.zcool.com.cn/u/26219973)
 -   **GitHub**: [Karyll-star](https://github.com/Karyll-star)
 -   **500px**: [500px.com.cn/karyll](https://500px.com.cn/karyll)
