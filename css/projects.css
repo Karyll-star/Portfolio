@@ -821,6 +821,15 @@
     border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
+.pm-gallery figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.pm-gallery figure:last-child:nth-child(odd) img {
+    aspect-ratio: 16 / 9;
+    max-height: 420px;
+}
+
 .pm-gallery img {
     width: 100%;
     aspect-ratio: 16 / 10;
