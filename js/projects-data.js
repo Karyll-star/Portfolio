@@ -421,12 +421,25 @@ window.PORTFOLIO_DATA = {
                 approach: "用 Python 构建 pipeline.py，支持直连高德 API 或经 mcprouter 调用高德 MCP Server，按三层半径抓取周边设施并执行六维加权评分，生成全量 SQLite 数据库与支持行内编辑回写的本地 Web 查看器。",
                 outcome: "把原本耗费数天的候选点筛查压缩至分钟级自动输出，为设计决策提供可复现的数据底座。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798528270094_poi-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798528277821_poi-01-viewer.webp",
+                    caption: "本地 SQLite Web 查看器：目标排名、161 条 POI 命中明细、分页筛选、CSV 导出与双击行内编辑回写"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798528276769_poi-02-scores.webp",
+                    caption: "六维加权评分明细表（上海市奉贤区一号新村实测总分 3.95，逐项附命中证据与距离）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798528275149_poi-03-pipeline.webp",
+                    caption: "高德 API / MCP 自动化空间选址流水线架构、六维权重实测分布与三层半径统计（823 条全量 POI）"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "在 karyll-x (C:\\Users\\karyl\\Documents\\作业\\zhuantisheji\\gaode) 截取 Web 查看器界面与报表上传图床"
+            mediaTodo: ""
         },
         {
             id: "10",
