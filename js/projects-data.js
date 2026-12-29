@@ -160,12 +160,16 @@ window.PORTFOLIO_DATA = {
                 {
                     url: "https://img.karyll.fun/file/1798522132177_handtalk-04-arch.webp",
                     caption: "从 N=133 双群体定量研究到实时识别与 LLM 润色的全链路架构"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524627520_handtalk-05-regression.webp",
+                    caption: "jamovi 双群体多元线性回归实证原表（听人 N=61 Adj. R²=0.646；听障 N=72 Adj. R²=0.548，p < .001）"
                 }
             ],
             video: "https://img.karyll.fun/file/1798522136706_handtalk-demo.mp4",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "karyll-z 侧录屏、界面与架构图已补齐；karyll-x 可按需追加回归分析原图"
+            mediaTodo: ""
         },
         {
             id: "04",
@@ -191,12 +195,31 @@ window.PORTFOLIO_DATA = {
                 approach: "搭建自动化早晚报抓取与摘要推送管线，前端构建支持时间轴与词条共现关系的无限白板，后端结合 Workers / 数据接口与 GitHub Actions 将新增词条与条目定时回写至本地 Obsidian 知识库。",
                 outcome: "已在日常稳定运行，实现从外部前沿资讯到个人本地知识库的低摩擦闭环沉淀。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798525574910_kn-cover-v2.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798524614399_kn-cover.webp",
+                    caption: "知识拼图与「关注榜」侧边栏联动视图（按关注次数实时追踪核心技术词条）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524619914_kn-01-overview.webp",
+                    caption: "无限白板全览视图：左侧层级知识拼图与右侧多日早晚报时间轴联动"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524619019_kn-02-puzzle.webp",
+                    caption: "知识拼图（98 词条按领域层级打包，圆面积随关注度动态生长并自动连线共现）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524623640_kn-03-timeline.webp",
+                    caption: "竖直时间轴与 AI 全面版早报 / 技术提问卡片流（同步回写 Obsidian 知识库）"
+                }
+            ],
             video: "",
-            links: [],
+            links: [
+                { label: "打开知识网络白板", url: "https://knowledge-network.karyllddx.workers.dev/" }
+            ],
             sourceHost: "karyll-x",
-            mediaTodo: "在 karyll-x 截取白板时间轴、知识拼图与早晚报推送效果上传图床，并补充线上链接"
+            mediaTodo: ""
         },
         {
             id: "05",
@@ -299,7 +322,7 @@ window.PORTFOLIO_DATA = {
             title: "「潮汐归途 / 荒岛钓鱼」产品系统与多端游戏原型",
             subtitle: "创业商业系统策划 × H5/微信小程序 × WebGPU 二次开发",
             period: "2026.09 – 2026.12",
-            role: "产品系统设计 & 多端原型实现（个人模块待细化）",
+            role: "技术研发负责人（CTO）｜前后端架构、多端游戏原型与演示控制台",
             badge: "商业 + 多端双版本",
             badgeTone: "gold",
             tags: ["产品系统", "WebGPU / WGSL", "Canvas 2D", "微信小程序", "商业运营"],
@@ -312,14 +335,35 @@ window.PORTFOLIO_DATA = {
             details: {
                 problem: "轻量小游戏项目往往只停留在纸面商业计划，缺少可玩核心循环验证与商业化变现结构联动。",
                 approach: "商业侧梳理三年资金、抖音投流、达人宣发与 4→7→9 人组织演进；产品侧实现抛竿、张力收线、换物资修船、Boss 开岛主循环，并基于开源 MIT 项目 tidewater 改造三岛主线、触屏控制及广告/内购适配层，同步打包 Canvas 2D 微信小游戏版。",
-                outcome: "交付完整商业系统交互展示与两套可运行游戏原型，串联产品规划、视觉表现与工程验证。（待补充：个人核心分工占比）"
+                outcome: "交付完整商业系统交互控制台与两套可运行游戏原型，担任团队技术研发负责人（CTO），负责前后端开发、系统架构、数据系统与多端原型落地。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798525582998_tidewater-cover-v2.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798524621883_tidewater-cover.webp",
+                    caption: "「潮汐归途」WebGPU 3D 海岛 / 轻量触屏双入口主界面（中文主线二次改造版）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524619361_tidewater-01-console.webp",
+                    caption: "「荒岛钓鱼求生」7 模块交互式项目汇报演示控制台总览"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524620215_tidewater-02-h5game.webp",
+                    caption: "「潮汐手记」自研单机版 H5 / 微信小程序原型（抛竿、交易、背包与 Boss 航路）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524624299_tidewater-03-budget.webp",
+                    caption: "800 万元三财年资金总盘、预算释放节奏与 ECharts 交互可视化看板"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798524623657_tidewater-04-org.webp",
+                    caption: "三年组织架构演进（4→7→9 人前台 + 共享中台）与技术研发部职责分工"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x",
-            mediaTodo: "在 karyll-x (C:\\Users\\karyl\\Documents\\作业\\四.产品系统设计) 截取游戏画面与商业展示页上传图床，并补齐个人分工"
+            mediaTodo: ""
         },
 
         /* ==================== T2 分类精选（10 项） ==================== */
