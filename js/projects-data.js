@@ -93,12 +93,29 @@ window.PORTFOLIO_DATA = {
                 approach: "参与 MVP3.0 策划与技术路线梳理，负责 3D 疗愈空间交互机制与 Blender/Unity 场景资产搭建，结合 SD、Midjourney、Runway 与 Sora 快速验证多套氛围方案。",
                 outcome: "完成可体验的 VR 交互原型与多版场景资产，2025 年 5 月联合耶鲁多学院完成用户测试反馈迭代。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798522129206_healaura-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
+                    caption: "「竹韵禅林」核心情绪宣泄场景：VR 竹林剑舞与光效反馈概念视觉"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522133921_healaura-02-bamboo-path.webp",
+                    caption: "正念冥想入场路径：晨雾竹林光斑与呼吸同频视觉探索"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522130697_healaura-03-bridge.webp",
+                    caption: "疗愈终章场景：月夜发光竹桥与水面光波共鸣氛围设计"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522128470_healaura-04-asset-arch.webp",
+                    caption: "HealAura 3D 场景、道具、UI 与动效视觉资产总览架构"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\耶鲁) 挑选可公开脱敏的 3D 场景渲染图与交互截图上传图床"
+            mediaTodo: ""
         },
         {
             id: "03",
@@ -123,12 +140,29 @@ window.PORTFOLIO_DATA = {
                 approach: "前期采集聋哑人（N=72）与听人（N=61）双群体数据，以多元线性回归验证视觉提示与文字点单接受度对设备采纳的显著影响；工程侧基于 ResNet18 + 1D-CNN + BiLSTM + CTC 搭建流式识别，配合 BGE 中文语义检索与 LLM 后处理层完成自然成句。",
                 outcome: "形成从实证研究到 FastAPI + Nuxt 3 实时翻译原型的完整闭环，留有增量训练、自定义数据集与实时演示录屏。"
             },
-            cover: "",
-            gallery: [],
-            video: "",
+            cover: "https://img.karyll.fun/file/1798522124971_handtalk-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798522127965_handtalk-01-realtime.webp",
+                    caption: "Nuxt 3 实时摄像头手语识别界面（95% 置信度实时输出）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522126659_handtalk-02-video.webp",
+                    caption: "视频手语批量上传与 CTC 整段翻译交互界面"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522131969_handtalk-03-finetune.webp",
+                    caption: "自定义手语词条增量训练与 CTC-BiLSTM 调参实录（Train Token Acc 86.6%）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522132177_handtalk-04-arch.webp",
+                    caption: "从 N=133 双群体定量研究到实时识别与 LLM 润色的全链路架构"
+                }
+            ],
+            video: "https://img.karyll.fun/file/1798522136706_handtalk-demo.mp4",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "karyll-x 导出回归分析图表，karyll-z (Z:\\my\\handsign) 上传实时识别录屏与架构图到图床"
+            mediaTodo: "karyll-z 侧录屏、界面与架构图已补齐；karyll-x 可按需追加回归分析原图"
         },
         {
             id: "04",
@@ -183,12 +217,25 @@ window.PORTFOLIO_DATA = {
                 approach: "整理营养领域指令数据集，编写训练与合并脚本（ss_train.py、merge_lora.py）完成轻量模型微调与本地推理验证；同步构建 monitor.py 与 htmldatashow.py 采集本地推理时的显存、算力与吞吐曲线。",
                 outcome: "验证了 0.5B 级别端侧小模型在垂直饮食问答场景的可用性，沉淀一套可复用的本地推理性能观测报告工具。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798522136274_xiaoshi-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798522130295_xiaoshi-01-lora-loss.webp",
+                    caption: "Qwen1.5-0.5B 营养对话模型 LoRA 微调收敛实测曲线（Eval Loss 0.104）"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522132342_xiaoshi-02-gpu-monitor.webp",
+                    caption: "Ollama 本地推理 GPU/CPU 占用率与显存双轴性能监控报告"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522135592_xiaoshi-03-pipeline.webp",
+                    caption: "端侧健康饮食助手训练、权重合并、llama.cpp 部署与监控全链路"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\modle、Z:\\my\\modle-monitor) 导出微调对比图与 Plotly 监控图表上传图床"
+            mediaTodo: ""
         },
         {
             id: "06",
@@ -213,12 +260,29 @@ window.PORTFOLIO_DATA = {
                 approach: "从真实用车动线出发拆解状态识别与分级提醒机制，兼顾装机成本与后装普及性，并运用 Krita 与 AI 绘画工作流迭代产品形态与车内融合视觉。",
                 outcome: "完成完整商业可行性论证、决赛答辩方案与外观渲染图（futuotuo.png），斩获 2025 福特优行创新挑战赛全国二等奖。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798522125984_futuotuo-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798522125667_futuotuo-01-exploded.webp",
+                    caption: "福妥妥整机结构爆炸图：外壳、广角镜头、红外传感、主控 PCB 与头枕支架"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522126807_futuotuo-02-studio.webp",
+                    caption: "外挂式车载儿童监测终端 3D 外观渲染与圆角一体化造型"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522128657_futuotuo-03-incar.webp",
+                    caption: "前排头枕背挂实车安装场景：实时看护后排儿童、避免回头分心驾驶"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798522128415_futuotuo-04-keyvisual.webp",
+                    caption: "2025 福特优行创新挑战赛决赛主视觉海报（全国二等奖）"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\福特、Z:\\my\\desktop\\卓尔谟AI绘画工具) 上传 futuotuo.png 与决赛关键方案页到图床"
+            mediaTodo: ""
         },
         {
             id: "07",
