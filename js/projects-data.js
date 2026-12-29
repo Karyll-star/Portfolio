@@ -391,12 +391,29 @@ window.PORTFOLIO_DATA = {
                 approach: "采用 STM32F103RCT6 主控搭配 ZDT 闭环步进与 TB6612 驱动，使用 OpenMV 执行视觉定位并通过自定义串口协议与主控通信，配备 Nextion 串口屏与 OLED 辅助现场调参。",
                 outcome: "获第十四届上海市大学生工程实践与创新能力大赛二等奖，完整留存自绘 PCB、视觉脚本、结构渲染与学术论文。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798531334747_logistics-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531341159_logistics-01-cad.webp",
+                    caption: "整车三维机械装配设计：麦克纳姆轮底盘、升降机械臂、旋转料盘与 OpenMV 视觉模组"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531337604_logistics-02-openmv.webp",
+                    caption: "OpenMV LAB 颜色空间物料识别与机械爪居中抓取实测画面"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531338436_logistics-03-fea.webp",
+                    caption: "底盘结构有限元（Von Mises）静力学应力校核分析"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531341811_logistics-04-wiring.webp",
+                    caption: "STM32F103RCT6 主控引脚分配、闭环步进（PUL/DIR/EN）与串口/OLED 硬件接线架构"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\物流搬运小车) 上传结构渲染、PCB 截图与视觉识别图到图床"
+            mediaTodo: ""
         },
         {
             id: "09",
@@ -464,12 +481,21 @@ window.PORTFOLIO_DATA = {
                 approach: "构建 Vue 3 + Flask 前后端分离架构，接入智谱文字流式与实时语音接口，按云南民宿湖畔、森林栈道、元阳梯田等场景注入差异化提示词与角色设定，叠加 Lottie 动效增强氛围。",
                 outcome: "在黑客松周期内跑通完整文字与语音交互链路，沉淀一套可复用的人物美术与场景交互模板。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798531341206_cloudmate-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531334268_cloudmate-01-forest.webp",
+                    caption: "云南「森林湖畔」沉浸式云旅行背景场景美术资产"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531336597_cloudmate-02-scenes.webp",
+                    caption: "多景点场景切换（洱海 / 大理古城 / 翠湖公园）与原创云南 AI 旅伴角色立绘"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\web\\CloudMate-Travel) 截取场景对话与实时语音界面上传图床"
+            mediaTodo: ""
         },
         {
             id: "11",
@@ -494,14 +520,23 @@ window.PORTFOLIO_DATA = {
                 approach: "博客采用 Next.js App Router + Sanity 无头 CMS + Drizzle/Neon 评论留言板 + Upstash 限流与 Resend 邮件订阅；工具站集成定时抓取华理宿舍电量并推送告急的 Actions 流水线，以及基于 Canvas 与 Pointer Lock API 的网页瞄准训练器。",
                 outcome: "多个站点稳定上线运行，覆盖内容系统、自动化运维与浏览器原生交互 API 实战。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798531115723_webmatrix-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531114179_webmatrix-01-showcase.webp",
+                    caption: "个人站点矩阵总览：karyll-blog 全栈博客、me.karyll.fun 作品集与 709 寝室宇宙"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531109729_webmatrix-02-arch.webp",
+                    caption: "全栈生产技术栈与三大核心模块：Next.js + Neon 博客、Actions 电费预警与 FPS Aim 训练营"
+                }
+            ],
             video: "",
             links: [
                 { label: "访问 karyll-blog", url: "https://blog.karyll.art/" }
             ],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\web\\karyll-blog、Z:\\my\\709web) 截取博客、电费监控与 Aim 训练营画面上传图床"
+            mediaTodo: ""
         },
         {
             id: "12",
@@ -526,12 +561,21 @@ window.PORTFOLIO_DATA = {
                 approach: "基于 Blender 搭建飞凡 F7 车模与道路环境资产，在 Unity 中设计座舱第一视角交互流程、险情警示动效与沉浸式空间音效，多轮真机打包调试舒适度。",
                 outcome: "稳定输出 5 个迭代版 Pico 4 安装包，完整跑通沉浸式汽车亮点展示链路。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798531343500_risingauto-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531341013_risingauto-01-story.webp",
+                    caption: "Pico 4 VR 座舱体验《一场暴雨的回声》四幕叙事分镜与多感官交互架构"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531337458_risingauto-02-city.webp",
+                    caption: "Blender 城市雨夜道路与车辆环境三维场景渲染资产"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\设计呈现\\大作业、Z:\\my\\非凡) 导出 HUD 场景图或 Pico 4 录屏上传图床"
+            mediaTodo: ""
         },
         {
             id: "13",
@@ -556,12 +600,25 @@ window.PORTFOLIO_DATA = {
                 approach: "负责原型搭建与开发协同，基于 Unity 6 集成手势追踪与 3D 弹幕空间渲染逻辑，先后迭代 Emoji-travel、handtrackertest、Tripal 等真机测试包。",
                 outcome: "在 AR 眼镜真机跑通手势触发与空间弹幕展示，沉淀完整源码仓库与真机实拍视频。"
             },
-            cover: "",
-            gallery: [],
-            video: "",
+            cover: "https://img.karyll.fun/file/1798531216349_rokit-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531218435_rokit-01-spatial.webp",
+                    caption: "Rokit AR 眼镜第一视角：物理空间内悬浮 3D 表情与实景锚定弹幕"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531211790_rokit-02-interaction.webp",
+                    caption: "Unity 6 + Rokid UXR SDK 空间手势追踪与 3D 弹幕交互实测"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531211967_rokit-03-demo.webp",
+                    caption: "多版迭代真机 APK（Emoji-travel / handtrackertest / Tripal）实景演示画面"
+                }
+            ],
+            video: "https://img.karyll.fun/file/1798531226406_rokit-demo.mp4",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\Rokit、C:\\Users\\z\\Documents\\GitHub\\3moji) 上传真机演示视频片段与关键帧到图床"
+            mediaTodo: ""
         },
         {
             id: "14",
@@ -587,12 +644,25 @@ window.PORTFOLIO_DATA = {
                 approach: "拆解概念设定、关键帧一致性控制、图生视频与后期剪辑四个环节，组合使用多款 AIGC 模型建立可控出片流水线。",
                 outcome: "以 A004 组斩获张江数链元宇宙创新大赛铂金奖第一名，完整保留初赛/决赛成片视频与答辩材料。"
             },
-            cover: "",
-            gallery: [],
-            video: "",
+            cover: "https://img.karyll.fun/file/1798531216029_zhangjiang-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531218546_zhangjiang-01-aerial.webp",
+                    caption: "决赛成片《赛博视界·梦幻园区》核心镜头：霓虹未来智慧园区鸟瞰"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531210155_zhangjiang-02-transit.webp",
+                    caption: "无人驾驶出行与立体轨道交通 AIGC 连续镜头生成"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531215785_zhangjiang-03-night.webp",
+                    caption: "多模型协同（ComfyUI / SD / Runway / 即梦）光影与材质一致性成片画面"
+                }
+            ],
+            video: "https://img.karyll.fun/file/1798531226891_zhangjiang-demo.mp4",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\VR社\\项目\\张江) 压缩上传决赛成片视频与 3–4 张关键帧到图床"
+            mediaTodo: ""
         },
         {
             id: "15",
@@ -617,12 +687,25 @@ window.PORTFOLIO_DATA = {
                 approach: "开展一线潜水捕鱼人群访谈与 KANO 问卷量化优先级，自写 HTML 数据看板梳理需求权重，最终在结构上引入近距副灯、荧光姿态标识、无线充电与手臂快拆装配。",
                 outcome: "产出完整人因研究报告、高清展板 PDF/PSD 与作品集核心章节。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798531108272_lightsaber-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531107923_lightsaber-01-hero.webp",
+                    caption: "「光剑」夜间水下渔猎电筒核心 3D 造型：主灯、副灯、荧光上下姿态指示与手臂快装导轨"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531107890_lightsaber-02-detail.webp",
+                    caption: "作品集核心设计章节：水下背向反射痛点改良、KANO 模型与人因细节"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531111984_lightsaber-03-board.webp",
+                    caption: "最终高清设计展板：控光原理、无线充电、三视图与整机爆炸图"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\desktop\\水下捕鱼、Z:\\my\\大三课程\\设计改良) 导出主视觉、KANO 图与展板上传图床"
+            mediaTodo: ""
         },
         {
             id: "16",
@@ -647,12 +730,21 @@ window.PORTFOLIO_DATA = {
                 approach: "完成桌面调研与交互式数据可视化报告（luya.html），沿作钓前-中-后全旅程定位关键触点，设计软硬件联动反馈逻辑、统一视觉规范与高辨识度移动端界面。",
                 outcome: "收录入个人正式作品集，体现从服务系统规划到高保真界面落地的完整设计链路。"
             },
-            cover: "",
-            gallery: [],
+            cover: "https://img.karyll.fun/file/1798531110077_lurepulse-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531109050_lurepulse-01-ui.webp",
+                    caption: "LurePulse 移动端 App 高保真 UI 界面、设计规范、矢量图标与软硬一体服务蓝图"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531115557_lurepulse-02-data.webp",
+                    caption: "配套交互式桌面调研数据可视化报告（luya.html）：1.6 亿路亚人群画像与心理动机分析"
+                }
+            ],
             video: "",
             links: [],
             sourceHost: "karyll-x + karyll-z",
-            mediaTodo: "从 karyll-x (作品集/三.服务设计) 与 karyll-z (luya.html) 导出 UI 界面与服务蓝图上传图床"
+            mediaTodo: ""
         },
         {
             id: "17",
@@ -677,12 +769,25 @@ window.PORTFOLIO_DATA = {
                 approach: "提取硬派越野结构特征与防撞耐候材料工艺，通过 Blender 迭代结构分件与人机握持比例，进一步切片 3D 打印验证装配手感与视觉体量。",
                 outcome: "交付高精度渲染展板、完整 3D 打印实体模型与实物演示视频。"
             },
-            cover: "",
-            gallery: [],
-            video: "",
+            cover: "https://img.karyll.fun/file/1798531111781_oxygen-cover.webp",
+            gallery: [
+                {
+                    url: "https://img.karyll.fun/file/1798531107964_oxygen-01-render.webp",
+                    caption: "高原氧盾 Blender 三维造型渲染：硬派越野模块化主机与可拆手持终端"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531112565_oxygen-02-physical.webp",
+                    caption: "STL 切片 3D 打印与军绿涂装实物模型：主机、便携控制终端、输氧管与指南针实拍"
+                },
+                {
+                    url: "https://img.karyll.fun/file/1798531112339_oxygen-03-views.webp",
+                    caption: "多角度结构分件、防撞护角与人机握持比例三维视图"
+                }
+            ],
+            video: "https://img.karyll.fun/file/1798531132429_oxygen-demo.mp4",
             links: [],
             sourceHost: "karyll-z",
-            mediaTodo: "从 karyll-z (Z:\\my\\材料\\大作业-高原氧盾) 上传 3D 打印实物照、演示短视频与展板图到图床"
+            mediaTodo: ""
         }
     ],
 
