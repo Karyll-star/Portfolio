@@ -30,15 +30,8 @@
         var illo = new Zdog.Illustration({
             element: canvas,
             zoom: 1.75,
-            dragRotate: true,
-            rotate: { x: -0.08, y: 0.22, z: 0 },
-            onDragStart: function () {
-                isDragging = true;
-                userHasDragged = true;
-            },
-            onDragEnd: function () {
-                isDragging = false;
-            }
+            dragRotate: false,
+            rotate: { x: -0.08, y: 0.22, z: 0 }
         });
 
         var scene = new Zdog.Anchor({
@@ -364,7 +357,34 @@
         var ticker = 0;
 
         var resetTarget = null;
-        canvas.addEventListener("dblclick", function () {
+        var dragTarget = document.getElementById("mobile-zdog-hitbox") || canvas;
+        var dragStartRX = 0;
+        var dragStartRY = 0;
+
+        new Zdog.Dragger({
+            startElement: dragTarget,
+            onDragStart: function () {
+                isDragging = true;
+                userHasDragged = true;
+                resetTarget = null;
+                dragStartRX = illo.rotate.x;
+                dragStartRY = illo.rotate.y;
+            },
+            onDragMove: function (pointer, moveX, moveY) {
+                var displaySize = Math.min(illo.width, illo.height) || 270;
+                illo.rotate.x = dragStartRX - (moveY / displaySize) * TAU;
+                illo.rotate.y = dragStartRY - (moveX / displaySize) * TAU;
+            },
+            onDragEnd: function () {
+                isDragging = false;
+            }
+        });
+
+        window.addEventListener("pointercancel", function () {
+            isDragging = false;
+        });
+
+        dragTarget.addEventListener("dblclick", function () {
             resetTarget = { x: -0.08, y: 0.22, z: 0 };
             userHasDragged = false;
         });

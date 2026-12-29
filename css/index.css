@@ -1249,19 +1249,40 @@ body {
         pointer-events: none;
     }
 
+    .mobile-zdog-frame {
+        position: relative;
+        width: 284px;
+        height: 270px;
+        flex-shrink: 0;
+    }
+
     .mobile-zdog-canvas {
         position: relative;
         display: block;
         width: 284px;
         height: 270px;
-        cursor: grab;
-        touch-action: none;
-        -webkit-tap-highlight-color: transparent;
+        pointer-events: none;
         user-select: none;
         filter: drop-shadow(0 16px 28px rgba(20, 12, 92, 0.28));
     }
 
-    .mobile-zdog-canvas:active {
+    /* 仅在人头与星环之间的范围内响应拖拽旋转，外围与星环边缘放行原生页面滚动 */
+    .mobile-zdog-hitbox {
+        position: absolute;
+        left: 50%;
+        top: 58px;
+        width: 168px;
+        height: 162px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        cursor: grab;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        z-index: 2;
+    }
+
+    .mobile-zdog-hitbox:active {
         cursor: grabbing;
     }
 

@@ -19,7 +19,7 @@
     <link rel="shortcut icon" href="favicon.ico" />
 
     <link rel="stylesheet" href="css/base.css?v=20261229j">
-    <link rel="stylesheet" href="css/index.css?v=20261229q">
+    <link rel="stylesheet" href="css/index.css?v=20261230b">
     <link rel="stylesheet" href="css/projects.css?v=20261229p">
     <style>
         /* 全程隐藏滚动条 */
@@ -130,7 +130,10 @@
                 <!-- 移动端首屏 Zdog 3D 交互雕塑与下滑引导（仅 <=768px 显示） -->
                 <div class="mobile-hero-visual">
                     <div class="mobile-zdog-stage">
-                        <canvas id="mobile-zdog-canvas" class="mobile-zdog-canvas" width="284" height="270" aria-label="可拖动旋转的 karyll 3D 皇冠徽章"></canvas>
+                        <div class="mobile-zdog-frame">
+                            <canvas id="mobile-zdog-canvas" class="mobile-zdog-canvas" width="284" height="270" aria-hidden="true"></canvas>
+                            <div id="mobile-zdog-hitbox" class="mobile-zdog-hitbox" role="img" aria-label="拖动头像旋转 karyll 3D 皇冠徽章，双击复位"></div>
+                        </div>
                     </div>
                     <a href="#featured-section" class="mobile-scroll-cue" aria-label="向下浏览作品">
                         <span>向下浏览 29 项作品</span>
@@ -459,7 +462,7 @@
     <script src="js/projects-data.js?v=20261229o"></script>
     <script src="js/projects-render.js?v=20261229p"></script>
     <script src="js/zdog.dist.min.js?v=20261229j" defer></script>
-    <script src="js/mobile-zdog.js?v=20261229j" defer></script>
+    <script src="js/mobile-zdog.js?v=20261230a" defer></script>
 </body>
 
 </html>
