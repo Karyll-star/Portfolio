@@ -75,7 +75,7 @@ Portfolio/
 ├── .gitattributes                # 换行符与文本属性规范
 ├── assets/                       # 静态轻量资产
 │   ├── walking_dog.json          # 开屏 2s Lottie 行走小狗动效
-│   └── 周兴-通用简历25918.pdf     # 简历 PDF 下载文件
+│   └── 周兴-通用简历251224.pdf     # 简历 PDF 下载文件
 ├── css/                          # 样式表
 │   ├── base.css                  # 全局 Reset 与基础版心（.w）
 │   ├── index.css                 # 原版 me2021 首屏、导航、第二大脑、影像集、关于我、联系我与基础响应式
