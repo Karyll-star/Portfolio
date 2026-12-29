@@ -195,6 +195,10 @@
                 );
             }).join("");
 
+            var statusOpenAttr = item.detail
+                ? ' data-open-internship="' + escapeHtml(item.id) + '" role="button" tabindex="0" aria-label="查看 ' + escapeHtml(item.company) + ' 实习详录"'
+                : "";
+            var statusCls = item.detail ? "intern-wf-status intern-wf-status--clickable" : "intern-wf-status";
             return (
                 '<div class="intern-visual intern-visual--workflow">' +
                     '<div class="intern-wf-header">' +
@@ -208,8 +212,9 @@
                         "</svg>" +
                         '<div class="intern-wf-nodes">' + nodesHtml + "</div>" +
                     "</div>" +
-                    '<div class="intern-wf-status">' +
+                    '<div class="' + statusCls + '"' + statusOpenAttr + ">" +
                         "<span>" + escapeHtml(v.statusText || "") + "</span>" +
+                        (item.detail ? '<em class="intern-wf-open">详录 ↗</em>' : "") +
                     "</div>" +
                 "</div>"
             );
@@ -266,7 +271,9 @@
 
             var actionHtml = item.relatedProjectId
                 ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-project="' + escapeHtml(item.relatedProjectId) + '">查看关联项目 →</button>'
-                : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : "");
+                : (item.detail
+                    ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-internship="' + escapeHtml(item.id) + '">查看实习详录 →</button>'
+                    : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : ""));
 
             return (
                 '<div class="intern-card-shell ' + (isReverse ? "intern-shell--bottom" : "intern-shell--top") + '">' +
@@ -686,11 +693,35 @@
         document.body.style.overflow = "hidden";
     }
 
+    function openInternshipModal(internId) {
+        ensureModal();
+        if (!modalEl || !modalBodyEl) return;
+
+        var list = (data.internships || []).filter(function (i) { return !!i.detail; });
+        var target = list.find(function (i) { return i.id === internId; });
+        if (!target) return;
+
+        state.modalType = "internship";
+        state.modalList = list;
+        state.modalIndex = list.indexOf(target);
+
+        lastFocus = document.activeElement;
+        renderInternshipModal(target);
+        modalEl.classList.add("is-open");
+        modalEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        var dialog = modalEl.querySelector(".pm-dialog");
+        if (dialog) dialog.scrollTop = 0;
+    }
+
     function stepModal(delta) {
+        if (state.modalType === "internship" && state.modalList.length <= 1) return;
         if (!state.modalList.length || state.modalIndex < 0) return;
         state.modalIndex = (state.modalIndex + delta + state.modalList.length) % state.modalList.length;
         if (state.modalType === "gallery") {
             renderGalleryModal(state.modalList[state.modalIndex]);
+        } else if (state.modalType === "internship") {
+            renderInternshipModal(state.modalList[state.modalIndex]);
         } else {
             renderProjectModal(state.modalList[state.modalIndex]);
         }
@@ -804,6 +835,70 @@
             "</div>";
     }
 
+    function renderInternshipModal(item) {
+        var d = item.detail || {};
+        var mediaHtml = d.heroImage
+            ? '<div class="pm-media pm-media--wide"><img src="' + escapeHtml(d.heroImage) + '" alt="' + escapeHtml(d.heroAlt || d.title || item.company) + '"></div>'
+            : "";
+
+        var metricsHtml = (d.metrics || []).map(function (m) {
+            return (
+                "<div>" +
+                    '<span class="pm-metric-label">' + escapeHtml(m.label) + "</span>" +
+                    '<span class="pm-metric-val">' + escapeHtml(m.value) + "</span>" +
+                "</div>"
+            );
+        }).join("");
+
+        var sectionsHtml = (d.sections || []).map(function (sec) {
+            return '<div class="pm-section"><h4>' + escapeHtml(sec.heading) + "</h4><p>" + escapeHtml(sec.body) + "</p></div>";
+        }).join("");
+
+        var galleryHtml = "";
+        if (d.gallery && d.gallery.length) {
+            galleryHtml =
+                '<div class="pm-section"><h4>' + escapeHtml(d.galleryTitle || "架构与过程图解") + '</h4><div class="pm-gallery pm-gallery--wide">' +
+                d.gallery.map(function (img) {
+                    return (
+                        "<figure>" +
+                            '<img src="' + escapeHtml(img.url) + '" alt="' + escapeHtml(img.caption || item.company) + '">' +
+                            (img.caption ? "<figcaption>" + escapeHtml(img.caption) + "</figcaption>" : "") +
+                        "</figure>"
+                    );
+                }).join("") +
+                "</div></div>";
+        }
+
+        var noteHtml = d.complianceNote
+            ? '<div class="pm-compliance-note">' + escapeHtml(d.complianceNote) + "</div>"
+            : "";
+
+        var navRightHtml = d.nextProjectId
+            ? '<button type="button" data-open-project="' + escapeHtml(d.nextProjectId) + '">' + escapeHtml(d.nextProjectLabel || "查看另一段实习 →") + "</button>"
+            : '<button type="button" data-close-modal>关闭弹窗</button>';
+
+        modalBodyEl.innerHTML =
+            '<div class="pm-kicker">' +
+                "<span>实习详录</span>" +
+                "<span>·</span>" +
+                "<span>" + escapeHtml(item.period) + "</span>" +
+                renderBadge(item, "pm-badge") +
+            "</div>" +
+            '<h2 class="pm-title">' + escapeHtml(d.title || item.company) + "</h2>" +
+            '<p class="pm-role">' + escapeHtml(item.role) + " ｜ " + escapeHtml(d.subtitle || item.mode || "") + "</p>" +
+            mediaHtml +
+            (metricsHtml ? '<div class="pm-metrics">' + metricsHtml + "</div>" : "") +
+            sectionsHtml +
+            galleryHtml +
+            noteHtml +
+            '<div class="pm-tags">技术栈与关键词：' + escapeHtml((item.tags || []).join(" / ")) + "</div>" +
+            '<div class="pm-nav">' +
+                '<button type="button" data-close-modal>← 返回实习经历</button>' +
+                "<span>" + escapeHtml(item.company) + " · 实习复盘</span>" +
+                navRightHtml +
+            "</div>";
+    }
+
     function bindEvents() {
         document.addEventListener("click", function (e) {
             var catBtn = e.target.closest("[data-selected-cat]");
@@ -819,6 +914,12 @@
                 state.galleryTier = tierBtn.getAttribute("data-gallery-tier");
                 renderGalleryTabs();
                 renderGallery();
+                return;
+            }
+
+            var internBtn = e.target.closest("[data-open-internship]");
+            if (internBtn) {
+                openInternshipModal(internBtn.getAttribute("data-open-internship"));
                 return;
             }
 
@@ -843,6 +944,12 @@
 
         document.addEventListener("keydown", function (e) {
             if (e.key !== "Enter" && e.key !== " ") return;
+            var internTrigger = e.target.closest("[data-open-internship]");
+            if (internTrigger) {
+                e.preventDefault();
+                openInternshipModal(internTrigger.getAttribute("data-open-internship"));
+                return;
+            }
             var cover = e.target.closest(".pj-card-cover, .pj-grid-cover, .intern-visual--collage[data-open-project]");
             if (cover) {
                 e.preventDefault();
