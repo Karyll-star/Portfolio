@@ -52,6 +52,32 @@
     }
 
     function renderCardCover(item) {
+        if (item.tier === "T1" && item.collage && item.collage.main) {
+            var c = item.collage;
+            var videoPill = item.video && item.video.trim()
+                ? '<span class="pj-collage-video">▶ 演示视频</span>'
+                : "";
+            return (
+                '<div class="pj-collage">' +
+                    '<div class="pj-collage-main">' +
+                        '<img src="' + escapeHtml(c.main) + '" loading="lazy" alt="' + escapeHtml(item.title) + '">' +
+                    "</div>" +
+                    (c.sub
+                        ? '<div class="pj-collage-sub">' +
+                            '<img src="' + escapeHtml(c.sub) + '" loading="lazy" alt="' + escapeHtml(item.title) + ' 细节">' +
+                          "</div>"
+                        : "") +
+                    '<div class="pj-collage-top">' +
+                        '<span class="pj-collage-index">NO.' + escapeHtml(item.id) + "</span>" +
+                        videoPill +
+                    "</div>" +
+                    '<div class="pj-collage-chip">' +
+                        '<span class="pj-chip-label">' + escapeHtml(c.label || item.category) + "</span>" +
+                        "<strong>" + escapeHtml(c.value || item.subtitle) + "</strong>" +
+                    "</div>" +
+                "</div>"
+            );
+        }
         if (item.cover && item.cover.trim()) {
             return '<img src="' + escapeHtml(item.cover) + '" loading="lazy" alt="' + escapeHtml(item.title) + '">';
         }
@@ -123,6 +149,33 @@
                 "</div>"
             );
         }).join("");
+
+        bindParallaxHover(container.querySelectorAll(".pj-card"));
+    }
+
+    function bindParallaxHover(cards) {
+        var supportsHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!supportsHover || reducedMotion) return;
+
+        cards.forEach(function (card) {
+            card.addEventListener("mousemove", function (e) {
+                var rect = card.getBoundingClientRect();
+                var px = (e.clientX - rect.left) / rect.width;
+                var py = (e.clientY - rect.top) / rect.height;
+                var dx = (px - 0.5) * 14;
+                var dy = (py - 0.5) * 10;
+                card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+                card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+                card.style.setProperty("--px", dx.toFixed(1) + "px");
+                card.style.setProperty("--py", dy.toFixed(1) + "px");
+            }, { passive: true });
+
+            card.addEventListener("mouseleave", function () {
+                card.style.setProperty("--px", "0px");
+                card.style.setProperty("--py", "0px");
+            });
+        });
     }
 
     /* ---------- 1.5 实习经历（独占一行、左右交错异形毛玻璃卡 + 视差/节点联动交互） ---------- */
@@ -216,35 +269,159 @@
                 : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : "");
 
             return (
-                '<article class="intern-card ' + (isReverse ? "intern-card--right" : "intern-card--left") + '" data-intern-id="' + escapeHtml(item.id) + '">' +
-                    '<div class="intern-spotlight" aria-hidden="true"></div>' +
-                    '<div class="intern-visual-col">' +
-                        renderInternshipVisual(item) +
-                    "</div>" +
-                    '<div class="intern-content-col">' +
-                        '<div class="intern-head">' +
-                            '<div class="intern-meta-row">' +
-                                '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
-                                renderBadge(item, "pj-kicker-badge") +
+                '<div class="intern-card-shell ' + (isReverse ? "intern-shell--bottom" : "intern-shell--top") + '">' +
+                    '<article class="intern-card ' + (isReverse ? "intern-card--right" : "intern-card--left") + '" data-intern-id="' + escapeHtml(item.id) + '">' +
+                        '<svg class="intern-seam-svg" aria-hidden="true"><path class="intern-seam-path" fill="none"/></svg>' +
+                        '<div class="intern-spotlight" aria-hidden="true"></div>' +
+                        '<div class="intern-visual-col">' +
+                            renderInternshipVisual(item) +
+                        "</div>" +
+                        '<div class="intern-content-col">' +
+                            '<div class="intern-head">' +
+                                '<div class="intern-meta-row">' +
+                                    '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
+                                    renderBadge(item, "pj-kicker-badge") +
+                                "</div>" +
+                                (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
                             "</div>" +
-                            (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
+                            '<div class="intern-title-group">' +
+                                "<h2>" + escapeHtml(item.company) + "</h2>" +
+                                '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
+                            "</div>" +
+                            '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
+                            '<ul class="intern-highlights' + (isWorkflow ? " intern-highlights--interactive" : "") + '">' + highlightsHtml + "</ul>" +
+                            '<div class="intern-footer">' +
+                                '<div class="intern-tags">' + tagsHtml + "</div>" +
+                                actionHtml +
+                            "</div>" +
                         "</div>" +
-                        '<div class="intern-title-group">' +
-                            "<h2>" + escapeHtml(item.company) + "</h2>" +
-                            '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
-                        "</div>" +
-                        '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
-                        '<ul class="intern-highlights' + (isWorkflow ? " intern-highlights--interactive" : "") + '">' + highlightsHtml + "</ul>" +
-                        '<div class="intern-footer">' +
-                            '<div class="intern-tags">' + tagsHtml + "</div>" +
-                            actionHtml +
-                        "</div>" +
-                    "</div>" +
-                "</article>"
+                    "</article>" +
+                "</div>"
             );
         }).join("");
 
         bindInternshipInteractions(container);
+        setupInterlockingCards(container);
+    }
+
+    /**
+     * 互锁咬合卡片（Interlocking Stepped-Seam Cards）精确圆角 SVG 路径计算
+     * - 上卡右下角向上内凹 S=58px（x: 38% → 56% 斜坡过渡），下卡右上角向上凸起 S=58px 与之平行咬合
+     * - 使用精确像素尺寸与圆角过渡生成原生 CSS clip-path: path(...) 及描边，保证任意高度下接缝等宽平行
+     */
+    function buildRoundedPolyPath(pts, radii) {
+        var n = pts.length;
+        var segs = [];
+        for (var i = 0; i < n; i++) {
+            var prev = pts[(i - 1 + n) % n];
+            var curr = pts[i];
+            var next = pts[(i + 1) % n];
+            var v1x = prev[0] - curr[0], v1y = prev[1] - curr[1];
+            var v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+            var len1 = Math.hypot(v1x, v1y) || 1;
+            var len2 = Math.hypot(v2x, v2y) || 1;
+            var r = Math.min(radii[i] || 18, len1 * 0.45, len2 * 0.45);
+            var p1x = curr[0] + (v1x / len1) * r;
+            var p1y = curr[1] + (v1y / len1) * r;
+            var p2x = curr[0] + (v2x / len2) * r;
+            var p2y = curr[1] + (v2y / len2) * r;
+            if (i === 0) segs.push("M " + p1x.toFixed(1) + " " + p1y.toFixed(1));
+            else segs.push("L " + p1x.toFixed(1) + " " + p1y.toFixed(1));
+            segs.push("Q " + curr[0].toFixed(1) + " " + curr[1].toFixed(1) + " " + p2x.toFixed(1) + " " + p2y.toFixed(1));
+        }
+        segs.push("Z");
+        return segs.join(" ");
+    }
+
+    function setupInterlockingCards(container) {
+        var topCard = container.querySelector(".intern-card--left");
+        var botCard = container.querySelector(".intern-card--right");
+        if (!topCard || !botCard) return;
+
+        var mqDesktop = window.matchMedia("(min-width: 901px)");
+
+        function applyShapes() {
+            if (!mqDesktop.matches) {
+                [topCard, botCard].forEach(function (card) {
+                    card.style.clipPath = "";
+                    card.style.webkitClipPath = "";
+                    var p = card.querySelector(".intern-seam-path");
+                    if (p) p.setAttribute("d", "");
+                });
+                return;
+            }
+
+            var S = 58; // 咬合阶梯高度（与 CSS margin-top: -42px 配合，形成恒定 16px 平行斜缝）
+            var pad = 0.75;
+
+            // 上卡：底部左侧深、中部斜坡向上、右侧内凹 S
+            var tw = topCard.offsetWidth;
+            var th = topCard.offsetHeight;
+            if (tw > 100 && th > 100) {
+                var tx1 = tw * 0.37;
+                var tx2 = tw * 0.56;
+                var topClip = buildRoundedPolyPath([
+                    [0, 0], [tw, 0], [tw, th - S], [tx2, th - S], [tx1, th], [0, th]
+                ], [22, 22, 22, 34, 34, 22]);
+                var topStroke = buildRoundedPolyPath([
+                    [pad, pad], [tw - pad, pad], [tw - pad, th - S - pad], [tx2, th - S - pad], [tx1, th - pad], [pad, th - pad]
+                ], [21, 21, 21, 33, 33, 21]);
+                topCard.style.clipPath = 'path("' + topClip + '")';
+                topCard.style.webkitClipPath = 'path("' + topClip + '")';
+                var tSvg = topCard.querySelector(".intern-seam-svg");
+                var tPath = topCard.querySelector(".intern-seam-path");
+                if (tSvg && tPath) {
+                    tSvg.setAttribute("viewBox", "0 0 " + tw + " " + th);
+                    tPath.setAttribute("d", topStroke);
+                }
+            }
+
+            // 下卡：顶部左侧下沉 S、中部平行斜坡向上、右侧凸起咬合进上卡凹槽
+            var bw = botCard.offsetWidth;
+            var bh = botCard.offsetHeight;
+            if (bw > 100 && bh > 100) {
+                var bx1 = bw * 0.37;
+                var bx2 = bw * 0.56;
+                var botClip = buildRoundedPolyPath([
+                    [0, S], [bx1, S], [bx2, 0], [bw, 0], [bw, bh], [0, bh]
+                ], [22, 34, 34, 22, 22, 22]);
+                var botStroke = buildRoundedPolyPath([
+                    [pad, S + pad], [bx1, S + pad], [bx2, pad], [bw - pad, pad], [bw - pad, bh - pad], [pad, bh - pad]
+                ], [21, 33, 33, 21, 21, 21]);
+                botCard.style.clipPath = 'path("' + botClip + '")';
+                botCard.style.webkitClipPath = 'path("' + botClip + '")';
+                var bSvg = botCard.querySelector(".intern-seam-svg");
+                var bPath = botCard.querySelector(".intern-seam-path");
+                if (bSvg && bPath) {
+                    bSvg.setAttribute("viewBox", "0 0 " + bw + " " + bh);
+                    bPath.setAttribute("d", botStroke);
+                }
+            }
+        }
+
+        // 双卡互锁呼吸联动：悬停其一时，另一张卡片轻微反向退让，突出共享斜缝互动感
+        var shells = container.querySelectorAll(".intern-card-shell");
+        shells.forEach(function (shell, i) {
+            shell.addEventListener("mouseenter", function () {
+                container.classList.remove("is-hover-top", "is-hover-bottom");
+                container.classList.add(i === 0 ? "is-hover-top" : "is-hover-bottom");
+            });
+            shell.addEventListener("mouseleave", function () {
+                container.classList.remove("is-hover-top", "is-hover-bottom");
+            });
+        });
+
+        applyShapes();
+        if ("ResizeObserver" in window) {
+            var ro = new ResizeObserver(applyShapes);
+            ro.observe(topCard);
+            ro.observe(botCard);
+        } else {
+            window.addEventListener("resize", applyShapes);
+        }
+        if (mqDesktop.addEventListener) {
+            mqDesktop.addEventListener("change", applyShapes);
+        }
     }
 
     function bindInternshipInteractions(container) {
@@ -273,27 +450,21 @@
                 });
             }
 
-            // 2. 桌面端微视差与光斑跟随互动（仅精细指针设备 + 未禁用动效）
+            // 2. 桌面端多层视差与光斑跟随
             if (supportsHover && !reducedMotion) {
                 card.addEventListener("mousemove", function (e) {
                     var rect = card.getBoundingClientRect();
                     var px = (e.clientX - rect.left) / rect.width;
                     var py = (e.clientY - rect.top) / rect.height;
-                    var rx = (0.5 - py) * 3.2;
-                    var ry = (px - 0.5) * 3.2;
                     var dx = (px - 0.5) * 14;
                     var dy = (py - 0.5) * 10;
                     card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
                     card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-                    card.style.setProperty("--rx", rx.toFixed(2) + "deg");
-                    card.style.setProperty("--ry", ry.toFixed(2) + "deg");
                     card.style.setProperty("--px", dx.toFixed(1) + "px");
                     card.style.setProperty("--py", dy.toFixed(1) + "px");
                 }, { passive: true });
 
                 card.addEventListener("mouseleave", function () {
-                    card.style.setProperty("--rx", "0deg");
-                    card.style.setProperty("--ry", "0deg");
                     card.style.setProperty("--px", "0px");
                     card.style.setProperty("--py", "0px");
                 });

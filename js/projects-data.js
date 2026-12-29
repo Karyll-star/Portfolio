@@ -48,6 +48,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "完成多轮 Unity AR 工程迭代、中期检查与商业计划书，产出分级路演材料与实景导航测试视频。"
             },
             cover: "https://img.karyll.fun/file/1798521106553_arlib-cover-v2.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798519362573_arlib-cover.webp",
+                sub: "https://img.karyll.fun/file/1798519370062_arlib-02-ar-mobile.webp",
+                label: "Unity AR · EasyAR Mega",
+                value: "图书馆实景三维建图与导航"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798519362573_arlib-cover.webp",
@@ -96,6 +102,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "完成可体验的 VR 交互原型与多版场景资产，2025 年 5 月联合耶鲁多学院完成用户测试反馈迭代。"
             },
             cover: "https://img.karyll.fun/file/1798522129206_healaura-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
+                sub: "https://img.karyll.fun/file/1798522130697_healaura-03-bridge.webp",
+                label: "Unity VR · Blender 3D",
+                value: "竹韵禅林疗愈与多学院测试"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522132494_healaura-01-bamboo-sword.webp",
@@ -144,6 +156,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "形成从实证研究到 FastAPI + Nuxt 3 实时翻译原型的完整闭环，留有增量训练、自定义数据集与实时演示录屏。"
             },
             cover: "https://img.karyll.fun/file/1798522124971_handtalk-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522127965_handtalk-01-realtime.webp",
+                sub: "https://img.karyll.fun/file/1798524627520_handtalk-05-regression.webp",
+                label: "PyTorch · FastAPI · Nuxt 3",
+                value: "N=133 回归验证 × 实时手语识别"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522127965_handtalk-01-realtime.webp",
@@ -196,6 +214,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "已在日常稳定运行，实现从外部前沿资讯到个人本地知识库的低摩擦闭环沉淀。"
             },
             cover: "https://img.karyll.fun/file/1798525574910_kn-cover-v2.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798524619019_kn-02-puzzle.webp",
+                sub: "https://img.karyll.fun/file/1798524623640_kn-03-timeline.webp",
+                label: "AI Agent · 知识图谱",
+                value: "98 词条拼图 × Obsidian 双向同步"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798524614399_kn-cover.webp",
@@ -246,6 +270,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "验证了 0.5B 级别端侧小模型在垂直饮食问答场景的可用性，沉淀一套可复用的本地推理性能观测报告工具。"
             },
             cover: "https://img.karyll.fun/file/1798522136274_xiaoshi-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522130295_xiaoshi-01-lora-loss.webp",
+                sub: "https://img.karyll.fun/file/1798522132342_xiaoshi-02-gpu-monitor.webp",
+                label: "Qwen 0.5B LoRA · llama.cpp",
+                value: "Eval Loss 0.104 × GPU 推理监控"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522130295_xiaoshi-01-lora-loss.webp",
@@ -290,6 +320,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "完成完整商业可行性论证、决赛答辩方案与外观渲染图（futuotuo.png），斩获 2025 福特优行创新挑战赛全国二等奖。"
             },
             cover: "https://img.karyll.fun/file/1798522125984_futuotuo-cover.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798522126807_futuotuo-02-studio.webp",
+                sub: "https://img.karyll.fun/file/1798522125667_futuotuo-01-exploded.webp",
+                label: "智能硬件 · 车载安全",
+                value: "外挂式监测终端与结构爆炸图"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798522125667_futuotuo-01-exploded.webp",
@@ -338,6 +374,12 @@ window.PORTFOLIO_DATA = {
                 outcome: "交付完整商业系统交互控制台与两套可运行游戏原型，担任团队技术研发负责人（CTO），负责前后端开发、系统架构、数据系统与多端原型落地。"
             },
             cover: "https://img.karyll.fun/file/1798525582998_tidewater-cover-v2.webp",
+            collage: {
+                main: "https://img.karyll.fun/file/1798524621883_tidewater-cover.webp",
+                sub: "https://img.karyll.fun/file/1798524620215_tidewater-02-h5game.webp",
+                label: "WebGPU · 微信小程序",
+                value: "CTO 技术研发 × 双版本可玩原型"
+            },
             gallery: [
                 {
                     url: "https://img.karyll.fun/file/1798524621883_tidewater-cover.webp",
