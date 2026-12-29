@@ -1,239 +1,121 @@
-# me2021 项目结构目录
+# Portfolio (`me.karyll.fun`) 项目结构与 Git 分支规范
 
-## 📋 项目概述
-
-**项目名称**: me2021 (三秋十李个人网站)  
-**项目类型**: 个人作品集展示网站  
-**主要用途**: UI设计师个人网站，展示作品、分享知识、记录生活  
-**技术栈**: HTML5 + CSS3 + JavaScript (原生)  
-**设计特色**: 现代设计风格、响应式布局、交互动画效果
+> 最后更新：2026-12-30  
+> 线上地址：[https://me.karyll.fun/](https://me.karyll.fun/)  
+> 仓库地址：[https://github.com/Karyll-star/Portfolio](https://github.com/Karyll-star/Portfolio)  
+> 托管平台：Cloudflare Pages（`portfolio-9r2.pages.dev`）｜图床：`https://img.karyll.fun/`
 
 ---
 
-## 📁 完整目录结构
+## 一、Git 分支架构与双端部署规范
 
-```
-me2021-main/
-├── 📄 index.html                 # 主页面（唯一的HTML文件）
-├── 📄 README.md                  # 项目说明文档（中文）
-├── 📄 README.en.md               # 项目说明文档（英文）
-├── 📄 favicon.ico                # 网站图标
-├── 📄 PROJECT_STRUCTURE.md       # 本文件（项目结构说明）
-├── 📁 css/                       # 样式文件夹
-│   ├── base.css                  # 基础样式初始化
-│   └── index.css                 # 首页主要样式（1111行）
-├── 📁 js/                        # 脚本文件夹
-│   └── effect.js                 # 交互效果脚本（光标跟随动画）
-├── 📁 image/                     # 图片资源夹
-│   ├── 相关icon图标 (SVG & PNG)
-│   │   ├── twitter.svg / twitter0.svg
-│   │   ├── figma.svg / figma0.svg
-│   │   ├── zhanku.svg / zhanku0.svg
-│   │   ├── weibo.svg / weibo0.svg
-│   │   ├── jike.svg / jike0.svg
-│   │   ├── unsplash.svg / unsplash0.svg
-│   │   ├── weixin.svg / weixin0.svg
-│   │   ├── youxiang.svg / youxiang0.svg
-│   │   └── gongzhonghao.svg / gongzhonghao0.svg
-│   ├── logo.png                  # 网站logo
-│   ├── 背景图片
-│   │   ├── bglight.png           # 首屏背景光效
-│   │   ├── drawbg.png            # 绘画相关背景
-│   │   ├── drawman.png           # 绘画人物
-│   │   ├── emailbg.png           # 邮箱背景
-│   │   ├── photobg.png           # 摄影背景
-│   │   └── photoman.png          # 摄影人物
-│   ├── 相册图片
-│   │   ├── album1.png ~ album8.png  # 作品相册8张
-│   │   └── myalbum.png              # 个人相册
-│   ├── brain.png                 # 第二大脑部分图片
-│   ├── mecode.png                # 微信二维码
-│   ├── subcode.png               # 公众号二维码
-│   └── more.svg                  # 更多图标
-└── 📁 upload/                    # 上传资源夹（多媒体文件）
-    ├── 项目展示图片
-    │   ├── 3d.png
-    │   ├── coming.png
-    │   ├── cyber.png
-    │   ├── qs.png
-    │   ├── kaopeixia.png
-    │   ├── traffic.png
-    │   ├── website.png
-    │   ├── zouyue.png
-    │   ├── zuopinji.jpg
-    │   └── wholesnow.PNG
-    └── 视频文件
-        ├── cyber.avi             # 3D动画视频演示
-        └── （其他视频资源）
+本项目采用**生产端 + 开发预览端**双分支协作模型（单仓库结构，无 submodule / 嵌套子仓库）。
+
+### 1. 分支与标签角色
+
+| 分支 / 标签 | 环境角色 | Cloudflare Pages 映射 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `main` | **生产端（Production）** | Production（`https://me.karyll.fun/`） | GitHub 默认分支 & 真实线上分支；实行「手动确认制」，仅在 Preview 验收并经站主确认后由 `feat/portfolio-v2` 常规 merge 合入，严禁直接 force-push |
+| `feat/portfolio-v2` | **开发 / 预览端（Preview）** | Preview（`*.portfolio-9r2.pages.dev`） | 双机（`karyll-x` / `karyll-z`）日常开发、补图、文案与交互调优的唯一活跃工作分支 |
+| `archive/legacy-v1` *(Tag)* | **旧版归档快照** | — | 永久归档已删除的旧分支 `feat/portfolio-yourname`（`df2ae9c`，含 2026-12-29 首屏性能优化提交），便于随时只读回溯 |
+
+### 2. 分支流转拓扑
+
+```mermaid
+flowchart LR
+    Base["9ae9dfb (2025-11-19 分叉点)"] --> Archive["Tag: archive/legacy-v1 (df2ae9c)<br/>旧版只读归档"]
+    Base --> Main["main<br/>Cloudflare Pages Production<br/>https://me.karyll.fun/"]
+    DevLocal["本地主仓 feat/portfolio-v2<br/>C:/Users/karyl/Documents/web/Portfolio"] -->|git push| DevRemote["origin/feat/portfolio-v2<br/>Cloudflare Pages Preview"]
+    DevRemote -.Preview 验收确认后 merge.-> Main
 ```
 
----
+### 3. 日常开发与上线流程
 
-## 🎨 页面结构分析
-
-### HTML页面构成（index.html）
-
-#### 1. **页面头部 (Head)**
-- SEO优化三大标签：Title、Description、Keywords
-- 字体导入：Google Fonts（Noto Serif SC）
-- 样式链接：base.css、index.css
-- 脚本导入：effect.js
-- 分析工具：Howxm统计代码
-- favicon图标
-
-#### 2. **页面主体 (Body)**
-
-##### 🌟 光效层 (Light Effect)
-- 跟随鼠标的动态光效
-- 静态背景光效
-
-##### 📍 首屏区域 (First Screen) - 720px高
-- **导航栏**
-  - Logo
-  - 下载简历&作品集按钮
-
-- **左侧内容**
-  - 欢迎语 (你好👋)
-  - 姓名 (我是李三秋)
-  - 个性标签 (产品设计界的攀登者)
-  - 描述文本
-  - 社交链接 (9个平台)
-    - Twitter
-    - Jike (即刻)
-    - Figma
-    - 站酷 (ZCOOL)
-    - 微博
-    - 微信公众号
-    - Unsplash
-    - 个人微信
-    - 邮箱
-
-- **右侧内容**
-  - Spline 3D交互式iframe展示
-
-##### 📦 作品集区域 (Portfolio Section)
-- 标题与描述
-- 4个作品卡片展示：
-  1. **Queen Studios 官方商城-视觉重构** (UI-小程序)
-  2. **"考培侠"移动端 5.0** (UI-H5-Mobile)
-  3. **十李's 2020 个人作品集** (UI-App-Web-运营)
-  4. **概念版K歌App"奏乐"** (UI-App)
-
-##### 🍟 薯条区域 (Chips Section) - 小练习和有趣作品
-- Figma社区文件链接 (2个)
-- **Blender 3D练习**
-  - 3D模型展示
-- **视频展示**
-  - cyber.avi 演示视频
-
-##### 🧠 第二大脑区域 (Brain Section)
-- 知识库标题
-- 文字说明
-- 语雀知识库链接
-
-##### 📸 影像集区域 (Album Section)
-- 9张相册图片网格展示
-- 摄影风格描述
-- Unsplash链接
-
-##### ℹ️ 关于我区域 (About Section)
-- 个人介绍
-- 设计理念阐述
-- 职业发展经历
-
-##### 📞 联系我区域 (Contact Section)
-- 社交平台链接集合
+1. **拉取最新开发分支**（双机开发前必做）：
+   ```powershell
+   git checkout feat/portfolio-v2
+   git pull --rebase origin feat/portfolio-v2
+   ```
+2. **本地开发与语法校验**：
+   - 修改 `css/projects.css`、`css/index.css`、`js/projects-data.js`、`js/projects-render.js` 或 `js/effect.js` 后，**必须同步递增 `index.html` 中对应的 `?v=YYYYMMDDx` 查询参数**，防止移动端命中旧缓存。
+   - 推送前执行 `node --check js/projects-data.js && node --check js/projects-render.js`。
+3. **推送预览端（Preview）**：
+   ```powershell
+   git push origin feat/portfolio-v2
+   ```
+   推送后在 Cloudflare Pages 自动生成的 Preview URL 验证桌面端与移动端效果。
+4. **手动确认后发布生产端（Production）**：
+   ```powershell
+   git checkout main
+   git pull origin main
+   git merge --no-ff feat/portfolio-v2
+   git push origin main
+   git checkout feat/portfolio-v2
+   ```
+   发布后核验 `https://me.karyll.fun/` 返回 HTTP 200 且已加载最新资源版本号。
+5. **多 Worktree 约定**：
+   - 主工作区位于 `C:\Users\karyl\Documents\web\Portfolio`（承载真实 `.git` 目录，日常停留于 `feat/portfolio-v2`）。
+   - 如使用 Orca 等工具创建附加 Worktree（如 `简历网站-项目整理`），需确保其基线对齐 `origin/main`（而非旧版 `feat/portfolio-yourname`），且不要与主工作区同时检出同一分支。
 
 ---
 
-## 🎯 核心功能模块
+## 二、仓库目录结构与文件职责
 
-### 1. **光标跟随效果** (effect.js)
-```javascript
-功能: 使背景光效跟随鼠标移动
-实现: 监听 document.onmousemove 事件
-效果: 创建沉浸式交互体验
+纯静态零构建前端工程（HTML5 + CSS3 + 原生 ES JavaScript），大体积项目封面、图集与演示视频统一托管于 Cloudflare 图床 `https://img.karyll.fun/`，不提交进 Git 仓库。
+
+```text
+Portfolio/
+├── index.html                    # 唯一入口页（首屏、五层作品/实习/荣誉板块、站内弹窗、资源 ?v= 缓存控制）
+├── favicon.ico                   # 站点图标
+├── package.json                  # 本地静态预览脚本（npm start）与基础配置
+├── package-lock.json
+├── README.md                     # 项目简介
+├── PROJECT_STRUCTURE.md          # 本文件：项目目录结构与 Git 双端分支规范
+├── .gitignore                    # 忽略规则（node_modules 等）
+├── .gitattributes                # 换行符与文本属性规范
+├── assets/                       # 静态轻量资产
+│   ├── walking_dog.json          # 开屏 2s Lottie 行走小狗动效
+│   └── 周兴-通用简历25918.pdf     # 简历 PDF 下载文件
+├── css/                          # 样式表
+│   ├── base.css                  # 全局 Reset 与基础版心（.w）
+│   ├── index.css                 # 原版 me2021 首屏、导航、第二大脑、影像集、关于我、联系我与基础响应式
+│   └── projects.css              # 五层作品/实习板块、T1 四层 3D 视差、互锁实习卡、金牌勋章、站内弹窗与移动端适配
+├── js/                           # 原生脚本
+│   ├── projects-data.js          # 全站唯一结构化数据源（window.PORTFOLIO_DATA：17 主项目 + 2 实习 + 12 画廊 + 经历荣誉）
+│   ├── projects-render.js        # 渲染引擎、分类/画廊筛选、互锁卡片 SVG 路径计算、视差监听、三模详情弹窗、?audit=1 审计模式
+│   ├── effect.js                 # 桌面端鼠标跟随暖金光效与首屏离屏暂停调度
+│   ├── zdog.dist.min.js          # Zdog 轻量 3D 引擎
+│   └── mobile-zdog.js            # 移动端（<=768px）首屏可拖拽 3D 皇冠头像雕塑
+└── image/                        # 页面固定 UI 图标、Logo、首屏背景与相册缩略图
+    ├── logo.png / bglight.png / emailbg.png / rabbit0.svg
+    ├── album1.png ~ album8.png / myalbum.png
+    └── 社交图标（500px / blog / github / twitter / weixin / youxiang / zhanku 的常驻与 hover 双态 SVG）
 ```
 
-### 2. **样式系统** (CSS)
-- **base.css**: 全局重置和基础样式
-  - 元素初始化（margin, padding清零）
-  - 常用元素默认样式
-  - 浏览器兼容性处理
+---
 
-- **index.css**: 业务样式（1111行）
-  - 光效视觉效果
-  - 各个页面区域样式
-  - 布局和响应式设计
-  - 交互效果（hover, 动画等）
+## 三、页面五层信息架构
 
-### 3. **内容构成**
-- 个人品牌展示
-- 作品集展示（4个主要项目）
-- 知识分享（语雀知识库）
-- 摄影作品（Unsplash）
-- 社交媒体整合
+1. **首屏 Hero**：PC 端保留简介、社交外链与 Spline 3D 交互展示；移动端（`<=768px`）切换为可 360° 触控拖拽的 Zdog 3D 皇冠雕塑。
+2. **核心主打项目（T1 · 7 项）**：全宽毛玻璃横卡，`1050×720` 统一编辑式头图 + PC 端四层 3D 视差实景拼贴（移动端无遮挡纯净展示）。
+3. **实习经历（2 段）**：位于 T1 与 T2 之间的左右交错互锁咬合卡片（iGroup 长煦 + 耶鲁 HealAura），支持站内「实习详录」双实习切换弹窗。
+4. **分类作品库（T2 · 10 项）**：双列毛玻璃卡片网格 + 4 分类 Tab 筛选（`全部` / `AI 与全栈` / `XR 与软硬结合` / `工业与 UI/UX`）。
+5. **去码头整点薯条 🍟（T3/T4 画廊 · 12 项）**：三列 4×3 满格轻展示画廊（统一 `1050×600` 编辑式封面）+ 分档筛选。
+6. **经历与荣誉 + 延伸区**：双列时间线（科研/社团/学术 + 竞赛荣誉）、第二大脑（[blog.karyll.fun](https://blog.karyll.fun/)）、影像集（500px）、关于我与联系我。
 
 ---
 
-## 🔗 外部资源引用
+## 四、本地预览与校验
 
-### CDN资源
-- Google Fonts：字体库
-- Spline Design：3D交互演示
+```powershell
+# 启动本地开发预览服务
+npm start
 
-### 第三方服务
-- Howxm：网站统计分析
-- 语雀 (Yuque)：知识库
-- Unsplash：摄影作品平台
-- Figma：设计文件分享
-- 站酷 (ZCOOL)：设计作品平台
-- 社交媒体：Twitter、微博、Jike等
+# 开启图床素材审计模式（浏览器访问）
+# http://localhost:<port>/index.html?audit=1
 
----
-
-## 📊 文件统计
-
-| 类型 | 数量 | 说明 |
-|------|------|------|
-| HTML文件 | 1 | index.html |
-| CSS文件 | 2 | base.css, index.css |
-| JS文件 | 1 | effect.js |
-| 图片文件 | 40+ | SVG图标、PNG背景、相册 |
-| 视频文件 | 1 | cyber.avi |
-| 文档文件 | 3 | README.md, README.en.md, favicon.ico |
-
----
-
-## 🎨 设计特色
-
-1. **现代极简风格**：清爽的白色背景配合渐变光效
-2. **交互动画**：鼠标跟随动效，提升沉浸感
-3. **多平台整合**：聚合社交、作品、知识多个维度
-4. **3D展示**：使用Spline制作交互式3D模型
-5. **视觉层次**：通过颜色、大小、间距清晰划分内容区域
-6. **响应式设计**：适配不同屏幕尺寸
-
----
-
-## 🚀 技术亮点
-
-- ✅ 原生JavaScript（无框架依赖）
-- ✅ 现代CSS3特性（渐变、模糊、z-index等）
-- ✅ SEO优化（完整的TDK标签）
-- ✅ 外部API集成（Spline、Howxm等）
-- ✅ 多媒体支持（图片、视频、iframe）
-- ✅ 跨平台兼容性考虑
-
----
-
-## 📌 项目适用场景
-
-- 个人作品集展示
-- 设计师个人品牌建设
-- 创意工作室展示
-- 个人简历+作品集融合页面
-
----
-
-*项目结构分析生成于 2025年11月11日*
+# 提交前 JS 语法检查
+node --check js/projects-data.js
+node --check js/projects-render.js
+node --check js/effect.js
+```
