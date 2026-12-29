@@ -680,9 +680,23 @@
         });
     }
 
+    function closeMobileNavIfOpen() {
+        var fab = document.getElementById("mobile-nav-fab");
+        if (!fab || !fab.classList.contains("is-open")) return;
+        fab.classList.remove("is-open");
+        var trigger = document.getElementById("mobile-nav-trigger");
+        var panel = document.getElementById("mobile-nav-panel");
+        if (trigger) {
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.setAttribute("aria-label", "打开页面快速导航");
+        }
+        if (panel) panel.setAttribute("aria-hidden", "true");
+    }
+
     function openProjectModal(projectId) {
         ensureModal();
         if (!modalEl || !modalBodyEl) return;
+        closeMobileNavIfOpen();
 
         state.modalType = "project";
         state.modalList = data.projects;
@@ -699,6 +713,7 @@
     function openGalleryModal(galleryId) {
         ensureModal();
         if (!modalEl || !modalBodyEl) return;
+        closeMobileNavIfOpen();
 
         var items = data.galleryItems || [];
         state.modalType = "gallery";
@@ -716,6 +731,7 @@
     function openInternshipModal(internId) {
         ensureModal();
         if (!modalEl || !modalBodyEl) return;
+        closeMobileNavIfOpen();
 
         var list = (data.internships || []).filter(function (i) { return !!i.detail; });
         var target = list.find(function (i) { return i.id === internId; });
@@ -992,6 +1008,141 @@
         });
     }
 
+    /* ---------- 5. 移动端页面快速跳转悬浮球（仅 <=768px 激活，不影响 PC 端） ---------- */
+    function initMobileNavFab() {
+        var fab = document.getElementById("mobile-nav-fab");
+        var trigger = document.getElementById("mobile-nav-trigger");
+        var panel = document.getElementById("mobile-nav-panel");
+        var ringBar = document.getElementById("mnav-ring-bar");
+        var progressText = document.getElementById("mnav-progress-text");
+        if (!fab || !trigger || !panel) return;
+
+        // 动态同步各板块条目数量
+        var counts = {
+            t1: (data.projects || []).filter(function (p) { return p.tier === "T1"; }).length,
+            intern: (data.internships || []).length,
+            t2: (data.projects || []).filter(function (p) { return p.tier === "T2"; }).length,
+            gallery: (data.galleryItems || []).length,
+            timeline: ((data.timeline && data.timeline.experiences) ? data.timeline.experiences.length : 0) +
+                ((data.timeline && data.timeline.awards) ? data.timeline.awards.length : 0)
+        };
+        Object.keys(counts).forEach(function (key) {
+            var el = fab.querySelector('[data-mnav-count="' + key + '"]');
+            if (el) el.textContent = String(counts[key]);
+        });
+
+        var items = Array.prototype.slice.call(fab.querySelectorAll(".mnav-item[data-mnav-target]"));
+        var sectionIds = items.map(function (btn) { return btn.getAttribute("data-mnav-target"); });
+        var circumference = 2 * Math.PI * 24;
+        if (ringBar) {
+            ringBar.style.strokeDasharray = circumference.toFixed(1);
+            ringBar.style.strokeDashoffset = circumference.toFixed(1);
+        }
+
+        function setOpen(open) {
+            fab.classList.toggle("is-open", open);
+            trigger.setAttribute("aria-expanded", open ? "true" : "false");
+            trigger.setAttribute("aria-label", open ? "关闭页面快速导航" : "打开页面快速导航");
+            panel.setAttribute("aria-hidden", open ? "false" : "true");
+            if (open) updateScrollState();
+        }
+
+        function jumpToSection(targetId) {
+            setOpen(false);
+            var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var behavior = reduced ? "auto" : "smooth";
+            if (targetId === "hero-section") {
+                window.scrollTo({ top: 0, behavior: behavior });
+                return;
+            }
+            var targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+            var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 18;
+            window.scrollTo({ top: Math.max(0, top), behavior: behavior });
+        }
+
+        var rafPending = false;
+        function updateScrollState() {
+            rafPending = false;
+            var doc = document.documentElement;
+            var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+            var maxScroll = Math.max(1, (doc.scrollHeight || 0) - window.innerHeight);
+            var ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+            if (ringBar) {
+                ringBar.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(1);
+            }
+            if (progressText) {
+                progressText.textContent = Math.round(ratio * 100) + "%";
+            }
+
+            // 计算当前可视区激活章节
+            var activeId = sectionIds[0];
+            var probe = scrollTop + Math.min(180, window.innerHeight * 0.28);
+            for (var i = 0; i < sectionIds.length; i++) {
+                var sec = document.getElementById(sectionIds[i]);
+                if (!sec) continue;
+                var secTop = sec.getBoundingClientRect().top + scrollTop;
+                if (probe >= secTop) {
+                    activeId = sectionIds[i];
+                }
+            }
+            items.forEach(function (btn) {
+                btn.classList.toggle("is-active", btn.getAttribute("data-mnav-target") === activeId);
+            });
+        }
+
+        function onScrollOrResize() {
+            if (rafPending) return;
+            rafPending = true;
+            window.requestAnimationFrame(updateScrollState);
+        }
+
+        trigger.addEventListener("click", function (e) {
+            e.stopPropagation();
+            setOpen(!fab.classList.contains("is-open"));
+        });
+
+        fab.addEventListener("click", function (e) {
+            var closeEl = e.target.closest("[data-mnav-close]");
+            if (closeEl) {
+                setOpen(false);
+                return;
+            }
+            var jumpBtn = e.target.closest("[data-mnav-target]");
+            if (jumpBtn) {
+                jumpToSection(jumpBtn.getAttribute("data-mnav-target"));
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && fab.classList.contains("is-open")) {
+                setOpen(false);
+                trigger.focus();
+            }
+        });
+
+        var mqMobile = window.matchMedia("(max-width: 768px)");
+        var listening = false;
+        function syncListeners() {
+            if (mqMobile.matches && !listening) {
+                listening = true;
+                window.addEventListener("scroll", onScrollOrResize, { passive: true });
+                window.addEventListener("resize", onScrollOrResize, { passive: true });
+                updateScrollState();
+            } else if (!mqMobile.matches && listening) {
+                listening = false;
+                window.removeEventListener("scroll", onScrollOrResize);
+                window.removeEventListener("resize", onScrollOrResize);
+                setOpen(false);
+            }
+        }
+        syncListeners();
+        if (mqMobile.addEventListener) {
+            mqMobile.addEventListener("change", syncListeners);
+        }
+    }
+
     function init() {
         renderAuditBanner();
         renderFeatured();
@@ -1002,6 +1153,7 @@
         renderGallery();
         renderTimeline();
         bindEvents();
+        initMobileNavFab();
     }
 
     if (document.readyState === "loading") {

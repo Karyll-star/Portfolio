@@ -20,7 +20,7 @@
 
     <link rel="stylesheet" href="css/base.css?v=20261229j">
     <link rel="stylesheet" href="css/index.css?v=20261229j">
-    <link rel="stylesheet" href="css/projects.css?v=20261229m">
+    <link rel="stylesheet" href="css/projects.css?v=20261229p">
     <style>
         /* 全程隐藏滚动条 */
         ::-webkit-scrollbar {
@@ -90,7 +90,7 @@
     <div id="light"></div>
     <div class="lightwhere">
         <!-- 首屏 start -->
-        <div class="firstScreen">
+        <div class="firstScreen" id="hero-section">
             <div class="content w">
                 <!-- 导航栏 -->
                 <nav>
@@ -206,7 +206,7 @@
     </div>
 
     <!-- 第二大脑 -->
-    <div class="brain">
+    <div class="brain" id="brain-section">
         <div class="w">
             <div class="brainimg"></div>
             <div class="desc">
@@ -218,7 +218,7 @@
     </div>
 
     <!-- 影像集 -->
-    <div class="album">
+    <div class="album" id="album-section">
         <div class="w">
             <img src="image/album1.png" alt="">
             <img src="image/album2.png" alt="">
@@ -243,7 +243,7 @@
     </div>
 
     <!-- 关于我 -->
-    <div class="about">
+    <div class="about" id="about-section">
         <h1>关于我</h1>
         <p>
             我是周兴（karyll），一个对新鲜事物有巨大好奇心、游走于工业设计、空间交互与 AI 工程之间的探索者。<br>
@@ -253,7 +253,7 @@
         </p>
     </div>
 
-    <div class="contact">
+    <div class="contact" id="contact-section">
         <h1>联系我</h1>
         <div class="link">
             <a href="https://x.com/KaryllXXD" target="_blank" rel="noopener noreferrer" title="Twitter"></a>
@@ -270,6 +270,51 @@
         </div>
     </div>
 
+    <!-- 移动端页面快速跳转悬浮球（仅 <=768px 显示） -->
+    <div id="mobile-nav-fab" class="mnav-fab">
+        <div class="mnav-backdrop" data-mnav-close aria-hidden="true"></div>
+        <div id="mobile-nav-panel" class="mnav-panel" role="navigation" aria-label="页面章节跳转" aria-hidden="true">
+            <div class="mnav-panel-head">
+                <span class="mnav-panel-title">快速跳转</span>
+                <span class="mnav-panel-progress" id="mnav-progress-text">0%</span>
+            </div>
+            <ul class="mnav-list" id="mnav-list">
+                <li><button type="button" class="mnav-item" data-mnav-target="hero-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">首屏简介</span><span class="mnav-meta">Top</span></button></li>
+                <li><button type="button" class="mnav-item" data-mnav-target="featured-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">核心主打项目</span><span class="mnav-meta" data-mnav-count="t1">7</span></button></li>
+                <li><button type="button" class="mnav-item" data-mnav-target="internships-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">实习经历</span><span class="mnav-meta" data-mnav-count="intern">2</span></button></li>
+                <li><button type="button" class="mnav-item" data-mnav-target="selected-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">分类作品库</span><span class="mnav-meta" data-mnav-count="t2">10</span></button></li>
+                <li><button type="button" class="mnav-item" data-mnav-target="gallery-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">轻展示画廊</span><span class="mnav-meta" data-mnav-count="gallery">12</span></button></li>
+                <li><button type="button" class="mnav-item" data-mnav-target="timeline-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">经历与荣誉</span><span class="mnav-meta" data-mnav-count="timeline">11</span></button></li>
+                <li><button type="button" class="mnav-item" data-mnav-target="about-section"><span class="mnav-dot" aria-hidden="true"></span><span class="mnav-label">关于我</span><span class="mnav-meta">Bio</span></button></li>
+            </ul>
+            <div class="mnav-panel-foot">
+                <button type="button" class="mnav-foot-btn" data-mnav-target="contact-section">联系我</button>
+                <button type="button" class="mnav-foot-btn mnav-foot-btn--top" data-mnav-target="hero-section">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                        <path d="M8 12.5V3.5M4 7.5L8 3.5l4 4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>回顶部</span>
+                </button>
+            </div>
+        </div>
+        <button type="button" id="mobile-nav-trigger" class="mnav-trigger" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="打开页面快速导航">
+            <svg class="mnav-ring" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="mnav-ring-track" cx="26" cy="26" r="24"/>
+                <circle class="mnav-ring-bar" id="mnav-ring-bar" cx="26" cy="26" r="24"/>
+            </svg>
+            <span class="mnav-icon mnav-icon--menu" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
+                    <path d="M5 7.5h14M5 12h10M5 16.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="mnav-icon mnav-icon--close" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
+                </svg>
+            </span>
+        </button>
+    </div>
+
     <!-- 站内项目详情弹窗 -->
     <div id="project-modal" class="pm-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="pm-dialog">
@@ -279,7 +324,7 @@
     </div>
 
     <script src="js/projects-data.js?v=20261229o"></script>
-    <script src="js/projects-render.js?v=20261229o"></script>
+    <script src="js/projects-render.js?v=20261229p"></script>
     <script src="js/zdog.dist.min.js?v=20261229j" defer></script>
     <script src="js/mobile-zdog.js?v=20261229j" defer></script>
 </body>
