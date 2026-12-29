@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
+/* 字体已通过 index.html <link> 并行加载，避免 CSS @import 串行阻塞 */
 
 :root {
     --primary-color: #F3C03D; /* 光效主色，按需替换 */
@@ -23,15 +23,24 @@ body {
     -webkit-perspective: 1000px; */
 }
 
-/* 光效 */
+/* 光效：以柔和径向渐变 + GPU 合成层替代 150px 高斯模糊滤镜，视觉等效且无大纹理重绘开销 */
 #light {
     position: fixed;
-    width: 570px;
-    height: 510px;
-    background: #F3C03D;
-    filter: blur(150px);
-    border-radius: 169.5px;
+    top: 0;
+    left: 0;
+    width: 860px;
+    height: 800px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(243, 192, 61, 0.72) 0%,
+        rgba(243, 192, 61, 0.36) 34%,
+        rgba(243, 192, 61, 0) 70%
+    );
+    border-radius: 50%;
     z-index: -5;
+    pointer-events: none;
+    will-change: transform;
+    transform: translate3d(-9999px, -9999px, 0);
 }
 
 .lightwhere {
@@ -47,7 +56,7 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center top;
-    background-image: url(../image/bglight.png);
+    background-image: url(../image/bglight.webp);
     z-index: -10;
 }
 
@@ -143,7 +152,7 @@ nav {
     width: 48px;
     height: 48px;
     background-size: 100% 100%;
-    background-image: url(../image/logo.png);
+    background-image: url(../image/logo.webp);
     margin-top: 14px;
 }
 
@@ -159,7 +168,7 @@ nav {
     margin-top: 16px;
     background-color: #fff;
     color: #3C2CFF;
-    transition: all 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .download:hover {
@@ -205,7 +214,7 @@ nav {
 
 .firstScreen .content .fsleft h2 {
     margin-top: 28px;
-    font-family: 'Bebas';
+    font-family: 'Bebas', 'Noto Serif SC', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 24px;
@@ -235,7 +244,7 @@ nav {
     height: 40px;
     background-size: 100%;
     border-radius: 50%;
-    transition: all 0.3s;
+    transition: background-color 0.3s;
 }
 
 .firstScreen .content .fsleft .link a:hover {
@@ -274,19 +283,22 @@ nav {
     left: -96px;
     bottom: 60px;
     background-size: contain;
-    background-image: url(https://img.karyll.xn--6qq986b3xl/file/1763111621306_微信二维码-圆角.png);
     background-repeat: no-repeat;  /* 禁止平铺重复 */
     width: 238px;
     height: 344px;
-    /* display: none; */
     transform: scale(0);
     transform-origin: 50% 100%;
-    transition: all 0.3s;
+    transition: transform 0.3s;
+    pointer-events: none;
+}
+
+.firstScreen .content .fsleft .link a:nth-child(6):hover .mecode,
+.firstScreen .content .fsleft .link a:nth-child(6) .mecode.mecode-loaded {
+    background-image: url(https://img.karyll.xn--6qq986b3xl/file/1763111621306_微信二维码-圆角.png);
 }
 
 .firstScreen .content .fsleft .link a:nth-child(6):hover .mecode {
     transform: scale(1);
-    /* display: block; */
 }
 
 .firstScreen .content .fsleft .link a:nth-child(7) {
@@ -298,13 +310,13 @@ nav {
     left: -87px;
     bottom: 60px;
     background-size: contain;
-    background-image: url(../image/emailbg.png);
+    background-image: url(../image/emailbg.webp);
     width: 215px;
     height: 60px;
-    /* display: none; */
     transform: scale(0);
     transform-origin: 50% 100%;
-    transition: all 0.3s;
+    transition: transform 0.3s;
+    pointer-events: none;
     color: #fff;
     line-height: 50px;
     font-size: 16px;
@@ -370,7 +382,7 @@ nav {
     background-color: rgba(255, 255, 255, 0.4);
     border: 1px solid #FFFFFF;
     border-radius: 12px;
-    transition: all 0.3s;
+    transition: box-shadow 0.3s;
 }
 
 .portfoliocard:hover {
@@ -429,7 +441,7 @@ nav {
     border: 1px solid #000;
     border-radius: 4px;
     line-height: 24px;
-    transition: all 0.3s;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 
 }
 
@@ -537,29 +549,32 @@ div[class$=chip] {
 
 /* 第一排薯条 */
 .firstchip .fl {
-    background-image: url(../upload/website.png);
+    background-image: url(../upload/website.webp);
 }
 
 .firstchip .fr {
-    background-image: url(../upload/traffic.png);
+    background-image: url(../upload/traffic.webp);
 }
 
 .pop {
     border-radius: 12px;
-
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     position: absolute;
     height: 100%;
     width: 100%;
-    /* background-color: rgba(255, 255, 255, 0.084); */
-    backdrop-filter: blur(30px);
-    transition: all 0.3s;
-
+    transition: opacity 0.3s, visibility 0.3s;
 }
 
+.firstchip .fl:hover .pop,
+.firstchip .fr:hover .pop,
 .pop:hover {
-    display: block;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
 .pop a {
@@ -577,7 +592,7 @@ div[class$=chip] {
     font-weight: 600;
     border: 1px solid #ffffff;
     border-radius: 4px;
-    transition: all 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 
 }
 
@@ -613,30 +628,30 @@ div[class$=chip] {
 
 @keyframes move {
     from {
-        bottom: 0px;
+        transform: translate3d(0, 0, 0);
     }
 
     to {
-        bottom: -510px;
+        transform: translate3d(0, 510px, 0);
     }
 }
 
 .thrdimg {
     position: absolute;
-    bottom: 16px;
+    bottom: 0;
     right: 16px;
     width: 235px;
     height: 1009px;
     background-size: 100%;
-    background-image: url(../upload/3d.png);
+    background-image: url(../upload/3d.webp);
     animation-name: move;
     animation-duration: 14s;
     animation-iteration-count: infinite;
     animation-timing-function: linear;
-    transition: all 0.3s;
-
+    will-change: transform;
 }
 
+.js-enabled .thrdimg:not(.in-view),
 .thrdimg:hover {
     animation-play-state: paused;
 }
@@ -646,8 +661,10 @@ div[class$=chip] {
 }
 
 .secchip .fr video {
-    /* height: 321px;
-    width: 552px; */
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     margin: 0 auto;
 }
 
@@ -658,7 +675,7 @@ div[class$=chip] {
     top: 0;
     left: 0;
     background-size: 100%;
-    background-image: url(../upload/snow.png);
+    background-image: url(../upload/snow.webp);
 }
 
 .fl .snow {
@@ -669,9 +686,9 @@ div[class$=chip] {
     right: 27px;
     transform: rotate(1deg);
     background-size: 100%;
-    background-image: url(../upload/wholesnow.PNG);
+    background-image: url(../upload/wholesnow.webp);
     outline: 8px white solid;
-    transition: all 0.3s;
+    transition: top 0.3s, right 0.3s, width 0.3s, height 0.3s, transform 0.3s, border-radius 0.3s;
 }
 
 .thichip .fl:hover .snow {
@@ -687,7 +704,18 @@ div[class$=chip] {
 
 .thichip .fr {
     background-size: 100%;
-    background-image: url(../upload/coming.png);
+    background-image: url(../upload/coming.webp);
+}
+
+/* 首屏以下区块背景图延迟加载（滚动接近视口时由 effect.js 添加 .bg-loaded） */
+.js-enabled .chips:not(.bg-loaded) .firstchip .fl,
+.js-enabled .chips:not(.bg-loaded) .firstchip .fr,
+.js-enabled .chips:not(.bg-loaded) .thrdimg,
+.js-enabled .chips:not(.bg-loaded) .thichip .fl,
+.js-enabled .chips:not(.bg-loaded) .fl .snow,
+.js-enabled .chips:not(.bg-loaded) .thichip .fr,
+.js-enabled .brain:not(.bg-loaded) .brainimg {
+    background-image: none;
 }
 
 /* 第二大脑 */
@@ -709,8 +737,11 @@ div[class$=chip] {
     left: 36px;
     top: 0px;
 
-    background: url(../image/rabbit0.svg);
-    box-shadow: 0px 439px 326px rgba(4, 2, 116, 0.0369582), 0px 218.299px 129.088px rgba(4, 2, 116, 0.0521688), 0px 116.088px 64.1276px rgba(4, 2, 116, 0.0617867), 0px 60.3908px 33.628px rgba(4, 2, 116, 0.071093), 0px 28.618px 16.9656px rgba(4, 2, 116, 0.0843155), 0px 10.9767px 7.50318px rgba(4, 2, 116, 0.1083), 0px 2.40999px 2.34777px rgba(4, 2, 116, 0.17);
+    background-image: url(../image/rabbit0.webp);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0px 28px 64px rgba(4, 2, 116, 0.22), 0px 8px 20px rgba(4, 2, 116, 0.14);
     border-radius: 0px 0px 9px 9px;
 }
 
@@ -770,7 +801,7 @@ div[class$=chip] {
 
     border: 1px solid #FFFFFF;
     border-radius: 4px;
-    transition: all 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 
 }
 
@@ -908,7 +939,7 @@ div[class$=chip] {
     border: 1px solid rgb(255, 255, 255);
     border-radius: 4px;
     line-height: 24px;
-    transition: all 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 
 }
 
@@ -992,7 +1023,7 @@ div[class$=chip] {
     height: 40px;
     background-size: 100%;
     border-radius: 50%;
-    transition: all 0.3s;
+    transition: background-color 0.3s;
 
 }
 
@@ -1036,19 +1067,22 @@ div[class$=chip] {
     left: -96px;
     bottom: 60px;
     background-size: contain;
-    background-image: url(https://img.karyll.xn--6qq986b3xl/file/1763111621306_微信二维码-圆角.png);
     background-repeat: no-repeat;  /* 禁止平铺重复 */
     width: 238px;
     height: 344px;
-    /* display: none; */
     transform: scale(0);
     transform-origin: 50% 100%;
-    transition: all 0.3s;
+    transition: transform 0.3s;
+    pointer-events: none;
+}
+
+.contact .link a:nth-child(6):hover .mecode,
+.contact .link a:nth-child(6) .mecode.mecode-loaded {
+    background-image: url(https://img.karyll.xn--6qq986b3xl/file/1763111621306_微信二维码-圆角.png);
 }
 
 .contact .link a:nth-child(6):hover .mecode {
     transform: scale(1);
-    /* display: block; */
 }
 
 .contact .link a:nth-child(7) {
@@ -1060,13 +1094,13 @@ div[class$=chip] {
     left: -87px;
     bottom: 60px;
     background-size: contain;
-    background-image: url(../image/emailbg.png);
+    background-image: url(../image/emailbg.webp);
     width: 215px;
     height: 60px;
-    /* display: none; */
     transform: scale(0);
     transform-origin: 50% 100%;
-    transition: all 0.3s;
+    transition: transform 0.3s;
+    pointer-events: none;
     color: #fff;
     line-height: 50px;
     font-size: 16px;
@@ -1675,5 +1709,15 @@ div[class$=chip] {
     /* 极小屏幕背景优化 */
     .bglight {
         min-height: 450px;
+    }
+}
+
+/* 尊重用户系统级减少动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+    #light {
+        display: none !important;
+    }
+    .thrdimg {
+        animation: none !important;
     }
 }

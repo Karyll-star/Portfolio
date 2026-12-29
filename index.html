@@ -18,9 +18,11 @@
 
 
     <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preload" as="image" href="image/bglight.webp" fetchpriority="high">
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <style>
         /* 全程隐藏滚动条 */
         ::-webkit-scrollbar {
@@ -29,53 +31,140 @@
         body {
             -ms-overflow-style: none;  /* IE, Edge */
             scrollbar-width: none;  /* Firefox */
-            overflow: hidden; /* 初始禁止滚动 */
+        }
+        body.splash-active {
+            overflow: hidden; /* 开屏过渡期间禁止滚动 */
         }
     </style>
-    <script src="js/effect.js"></script>
-   
+    <noscript>
+        <style>
+            body.splash-active { overflow: auto !important; }
+            #lottie-container { display: none !important; }
+        </style>
+    </noscript>
+    <script src="js/effect.js" defer></script>
+
 
 </head>
 
-<body data-light-enabled="true">
-    <div id="lottie-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; z-index: 9999; display: flex; justify-content: center; align-items: center;"></div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<body data-light-enabled="true" class="splash-active">
+    <div id="lottie-container" title="点击跳过" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; z-index: 9999; display: flex; justify-content: center; align-items: center; cursor: pointer;"></div>
     <script>
-        var animation = lottie.loadAnimation({
-            container: document.getElementById('lottie-container'),
-            renderer: 'svg',
-            loop: true,
-            autoplay: true,
-            path: 'assets/walking_dog.json' 
-        });
-
-        // 固定的展示3s，不等待网站加载
-        setTimeout(function() {
+        (function () {
             var container = document.getElementById('lottie-container');
-            container.style.transition = 'opacity 0.5s ease';
-            container.style.opacity = '0';
-            setTimeout(function() {
-                container.style.display = 'none';
-                document.body.style.overflow = 'auto'; // 恢复滚动
-            }, 500); // 等待淡出动画结束
-        }, 2000);
+            if (!container) return;
+
+            var animation = null;
+            var dismissed = false;
+            var startTime = (window.performance && performance.now) ? performance.now() : Date.now();
+            var MIN_SHOW_MS = 650;
+            var MAX_WAIT_MS = 2500;
+
+            function dismissSplash() {
+                if (dismissed) return;
+                dismissed = true;
+                document.body.classList.remove('splash-active');
+                container.style.transition = 'opacity 0.45s ease';
+                container.style.opacity = '0';
+                container.style.pointerEvents = 'none';
+                setTimeout(function () {
+                    if (animation) {
+                        try { animation.destroy(); } catch (e) {}
+                        animation = null;
+                    }
+                    if (container.parentNode) {
+                        container.parentNode.removeChild(container);
+                    }
+                }, 480);
+            }
+
+            function scheduleDismiss() {
+                var now = (window.performance && performance.now) ? performance.now() : Date.now();
+                var remaining = Math.max(0, MIN_SHOW_MS - (now - startTime));
+                setTimeout(dismissSplash, remaining);
+            }
+
+            // 允许用户点击直接跳过开屏
+            container.addEventListener('click', dismissSplash, { once: true });
+
+            // 兜底超时：防止弱网或外链异常导致页面卡死
+            setTimeout(dismissSplash, MAX_WAIT_MS);
+
+            // 异步加载 Lottie，不阻塞首屏 HTML 解析与渲染
+            var lottieScript = document.createElement('script');
+            lottieScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js';
+            lottieScript.async = true;
+            lottieScript.onload = function () {
+                if (dismissed || !window.lottie) return;
+                try {
+                    animation = window.lottie.loadAnimation({
+                        container: container,
+                        renderer: 'svg',
+                        loop: true,
+                        autoplay: true,
+                        path: 'assets/walking_dog.json'
+                    });
+                } catch (e) {
+                    dismissSplash();
+                }
+            };
+            lottieScript.onerror = function () {
+                dismissSplash();
+            };
+            document.head.appendChild(lottieScript);
+
+            // 等待首屏核心资源就绪后退出开屏，真正发挥加载遮罩作用
+            function preloadImage(src) {
+                return new Promise(function (resolve) {
+                    var img = new Image();
+                    img.onload = img.onerror = resolve;
+                    img.src = src;
+                });
+            }
+
+            var domReady = new Promise(function (resolve) {
+                if (document.readyState !== 'loading') resolve();
+                else document.addEventListener('DOMContentLoaded', resolve, { once: true });
+            });
+
+            var fontsReady = (document.fonts && document.fonts.ready)
+                ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })])
+                : Promise.resolve();
+
+            Promise.all([
+                domReady,
+                preloadImage('image/bglight.webp'),
+                preloadImage('image/logo.webp'),
+                fontsReady
+            ]).then(scheduleDismiss);
+        })();
     </script>
 
-     <!-- Start of Howxm client code snippet -->
-<script>
-function _howxm(){_howxmQueue.push(arguments)}
-window._howxmQueue=window._howxmQueue||[];
-_howxm('setAppID','2c258d67-2561-40bd-a76e-65452e0bd8b0');
-(function(){var scriptId='howxm_script';
-if(!document.getElementById(scriptId)){
-var e=document.createElement('script'),
-t=document.getElementsByTagName('script')[0];
-e.setAttribute('id',scriptId);
-e.type='text/javascript';e.async=!0;
-e.src='https://static.howxm.com/sdk.js';
-t.parentNode.insertBefore(e,t)}})();
-</script>
-<!-- End of Howxm client code snippet -->
+    <!-- Start of Howxm client code snippet (延迟至页面空闲后加载，避免抢占首屏资源) -->
+    <script>
+        function _howxm(){_howxmQueue.push(arguments)}
+        window._howxmQueue=window._howxmQueue||[];
+        _howxm('setAppID','2c258d67-2561-40bd-a76e-65452e0bd8b0');
+        window.addEventListener('load', function () {
+            function loadHowxm() {
+                var scriptId = 'howxm_script';
+                if (!document.getElementById(scriptId)) {
+                    var e = document.createElement('script');
+                    e.setAttribute('id', scriptId);
+                    e.type = 'text/javascript';
+                    e.async = true;
+                    e.src = 'https://static.howxm.com/sdk.js';
+                    document.body.appendChild(e);
+                }
+            }
+            if ('requestIdleCallback' in window) {
+                window.requestIdleCallback(loadHowxm, { timeout: 2500 });
+            } else {
+                setTimeout(loadHowxm, 1500);
+            }
+        }, { once: true });
+    </script>
+    <!-- End of Howxm client code snippet -->
     <!-- 光效 -->
     <div id="light"></div>
     <div class="lightwhere">
@@ -106,15 +195,14 @@ t.parentNode.insertBefore(e,t)}})();
                         <!-- 替换以下链接为你的社交地址 -->
                         <a href="https://x.com/KaryllXXD" target="_blank" title='Twitter'></a>
 
-                        <a href="https://blog.karyll.art/" target="_blank" title="Blog"></a>
+                        <a href="https://blog.karyll.fun/" target="_blank" title="Blog"></a>
                         <a href="https://www.zcool.com.cn/u/26219973" target="_blank" title="站酷"></a>
                         <a href="https://github.com/Karyll-star"  title="微博"></a>
                         <!-- 公众号二维码：若使用图床，替换 .subcode 背景图片为外链 -->
 
                         <a href="https://500px.com.cn/karyll" target="_blank" title="视觉中国"></a>
-                        <!-- 微信二维码：替换 .mecode 背景图片为图床链接 -->
-                        <a href="https://img.karyll.xn--6qq986b3xl/file/1762874899926_微信二维码.jpg
-                        " target="_blank"title="微信">
+                        <!-- 微信二维码：首次悬停按需加载外链 -->
+                        <a href="https://img.karyll.xn--6qq986b3xl/file/1762874899926_微信二维码.jpg" target="_blank" title="微信">
                             <div class="mecode"></div>
                         </a>
                         <a href="mailto:karyllddx@gmail.com" title="邮箱">
@@ -124,19 +212,9 @@ t.parentNode.insertBefore(e,t)}})();
 
                 </div>
                 <!-- 首屏右边 -->
-                 <!-- 3D模型 -->
-                <div class="fsright">
-<script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
-<spline-viewer loading-anim-type="spinner-small-light" url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></spline-viewer>
-                </div>
+                 <!-- 3D模型（大屏按需动态挂载，移动端免下载） -->
+                <div class="fsright" data-spline-url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></div>
             </div>
-            <!-- 背景光效 -->
-            <div class="bglight"></div>
-            <!-- <div class="bglight1"></div>
-          <div class="bglight2"></div>
-          <div class="bglight3"></div>
-         <div class="bglight4"></div>
-          <div class="bglight5"></div> -->
 
         </div>
         <!-- 首屏 end -->
@@ -210,8 +288,8 @@ t.parentNode.insertBefore(e,t)}})();
                 <div class="fr">
                     <!-- <iframe src="//player.bilibili.com/player.html?aid=427518843&bvid=BV1o3411g78E&cid=748357449&page=1"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe> -->
-                    <video src="upload/cyber.avi" poster="../个人网站/upload/cyber.png" autoplay="autoplay" muted="muted"
-                        loop="loop" controls="controls" height="321px">您的浏览器不支持video标签</video>
+                    <video class="lazy-video" data-src="upload/cyber.mp4" poster="upload/cyber.webp" preload="none" muted
+                        loop playsinline controls width="552" height="321">您的浏览器不支持video标签</video>
                 </div>
             </div>
 
@@ -233,7 +311,7 @@ t.parentNode.insertBefore(e,t)}})();
             <div class="desc">
                 <h1>我的第二大脑</h1>
                 <p>好记性不如烂笔头，在学习工作之余也应将自己的所学所感记录下来，一是成长的脚印，二是分享出去，和我一样遇到类似的问题的朋友可以更快攻破难关，整理更新中...</p>
-                <a href="https://blog.karyll.art/"
+                <a href="https://blog.karyll.fun/"
                     target="_blank">打开Blog</a>
             </div>
         </div>
@@ -241,15 +319,15 @@ t.parentNode.insertBefore(e,t)}})();
     <!-- 影像集 -->
     <div class="album">
         <div class="w">
-            <img src="image/album1.png" alt="">
-            <img src="image/album2.png" alt="">
-            <img src="image/album3.png" alt="">
-            <img src="image/album4.png" alt="">
-            <img src="image/album5.png" alt="">
-            <img src="image/album6.png" alt="">
-            <img src="image/album7.png" alt="">
-            <img src="image/album8.png" alt="">
-            <img src="image/myalbum.png" alt="">
+            <img src="image/album1.webp" width="200" height="134" loading="lazy" decoding="async" alt="">
+            <img src="image/album2.webp" width="160" height="284" loading="lazy" decoding="async" alt="">
+            <img src="image/album3.webp" width="150" height="99" loading="lazy" decoding="async" alt="">
+            <img src="image/album4.webp" width="159" height="237" loading="lazy" decoding="async" alt="">
+            <img src="image/album5.webp" width="102" height="182" loading="lazy" decoding="async" alt="">
+            <img src="image/album6.webp" width="142" height="213" loading="lazy" decoding="async" alt="">
+            <img src="image/album7.webp" width="258" height="194" loading="lazy" decoding="async" alt="">
+            <img src="image/album8.webp" width="140" height="214" loading="lazy" decoding="async" alt="">
+            <img src="image/myalbum.webp" width="682" height="96" loading="lazy" decoding="async" alt="">
             <div class="desc">
                 <h1>我的影像集</h1>
                 <p>认识更多的人<br>
@@ -258,7 +336,7 @@ t.parentNode.insertBefore(e,t)}})();
                     读万卷书，行万里路，观世间百态，做坦荡旅人<br>
                     提高审美，感悟世界<br>
                 </p>
-                <a href="https://unsplash.com/@guiyu " target=" _blank">看看我的 Unsplash</a>
+                <a href="https://unsplash.com/@guiyu" target="_blank">看看我的 Unsplash</a>
             </div>
 
         </div>
@@ -282,11 +360,11 @@ t.parentNode.insertBefore(e,t)}})();
         <h1>联系我</h1>
         <div class="link">
             <a href="https://x.com/KaryllXXD" target="_blank" title='Twitter'></a>
-            <a href="https://blog.karyll.art/" target="_blank" title="Blog"></a>
+            <a href="https://blog.karyll.fun/" target="_blank" title="Blog"></a>
             <a href="https://www.zcool.com.cn/u/26219973" target="_blank" title="站酷"></a>
             <a href="https://github.com/Karyll-star"  title="微博"></a>
             <a href="https://500px.com.cn/karyll" target="_blank" title="视觉中国"></a>
-            <a href="https://img.karyll.xn--6qq986b3xl/file/1762874899926_微信二维码.jpg" target="_blank"title="微信">
+            <a href="https://img.karyll.xn--6qq986b3xl/file/1762874899926_微信二维码.jpg" target="_blank" title="微信">
                 <div class="mecode"></div>
             </a>
             <a href="mailto:karyllddx@gmail.com" title="邮箱">
