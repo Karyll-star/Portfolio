@@ -1750,12 +1750,256 @@
         padding: 15px;
     }
 
-    .pj-card-cover,
-    .pj-grid-cover {
+    /* 移动端 T1 卡片封面：改为上下分层的无遮挡 Bento 结构，彻底消除叠加错乱与 aspect-ratio/inset 兼容塌陷 */
+    .pj-card-cover {
         flex: none;
         width: 100%;
         height: auto;
-        aspect-ratio: 35 / 24;
+        aspect-ratio: auto;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .pj-collage {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        width: 100%;
+        height: auto;
+        background: #FAF9FF;
+    }
+
+    .pj-collage-main {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        height: 0;
+        padding-top: 60%;
+        overflow: hidden;
+        background: #F3F2FF;
+    }
+
+    .pj-collage-main img,
+    .portfolio .portfoliocard.pj-card:hover .pj-collage-main img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        transform: none;
+        transition: none;
+    }
+
+    .pj-collage-main::after {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(180deg, rgba(16, 18, 34, 0.22) 0%, rgba(16, 18, 34, 0) 40%);
+    }
+
+    .pj-collage-top {
+        top: 10px;
+        left: 10px;
+    }
+
+    .pj-collage-sub,
+    .portfolio .portfoliocard.pj-card:hover .pj-collage-sub {
+        position: relative;
+        top: auto;
+        right: auto;
+        grid-column: 1;
+        grid-row: 2;
+        width: 78px;
+        height: 50px;
+        margin: 10px 0 10px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(20, 18, 38, 0.1);
+        box-shadow: 0 2px 6px rgba(14, 16, 36, 0.08);
+        transform: none;
+        transition: none;
+    }
+
+    .pj-collage-sub img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pj-collage-chip {
+        position: static;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        min-width: 0;
+        padding: 10px 12px;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+        transform: none;
+        transition: none;
+    }
+
+    .pj-collage-chip strong {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* 移动端 T2 分类卡片封面：padding-top 精确比例（35:24）全机型零塌陷 */
+    .pj-grid-cover {
+        position: relative;
+        flex: none;
+        width: 100%;
+        height: 0;
+        padding-top: 68.57%;
+        aspect-ratio: auto;
+        overflow: hidden;
+    }
+
+    .pj-grid-cover > img,
+    .pj-grid-cover > .pj-cover-placeholder {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 移动端 T3/T4 画廊封面：padding-top 精确比例全机型零塌陷 */
+    .pj-gallery-cover {
+        position: relative;
+        height: 0;
+        padding-top: 56%;
+        overflow: hidden;
+    }
+
+    .pj-gallery-cover > img,
+    .pj-gallery-cover > .pj-gallery-placeholder {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 移动端 HealAura 实习视觉拼贴：同步采用无遮挡上下分层 Bento 结构 */
+    .intern-visual--collage {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        min-height: 0;
+        height: auto;
+        background: #FAF9FF;
+    }
+
+    .intern-collage-main {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        height: 0;
+        padding-top: 60%;
+        overflow: hidden;
+    }
+
+    .intern-collage-main img,
+    .intern-card:hover .intern-collage-main img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        transform: none;
+        transition: none;
+    }
+
+    .intern-collage-main::after {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(180deg, rgba(16, 18, 34, 0.2) 0%, rgba(16, 18, 34, 0) 40%);
+    }
+
+    .intern-visual-index {
+        top: 10px;
+        left: 10px;
+    }
+
+    .intern-collage-sub,
+    .intern-card:hover .intern-collage-sub {
+        position: relative;
+        top: auto;
+        right: auto;
+        grid-column: 1;
+        grid-row: 2;
+        width: 78px;
+        height: 50px;
+        margin: 10px 0 10px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(20, 18, 38, 0.1);
+        box-shadow: 0 2px 6px rgba(14, 16, 36, 0.08);
+        transform: none;
+        transition: none;
+    }
+
+    .intern-collage-sub img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .intern-collage-chip {
+        position: static;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        min-width: 0;
+        padding: 10px 12px;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+        transform: none;
+        transition: none;
     }
 
     .portfolio .portfoliocard.pj-card .desc {
@@ -1784,18 +2028,8 @@
         grid-template-columns: 1fr;
     }
 
-    .pj-collage-sub {
-        width: 92px;
-        height: 58px;
-    }
-
     .intern-wf-node {
         width: 90%;
-    }
-
-    .intern-collage-sub {
-        width: 96px;
-        height: 62px;
     }
 
     .intern-title-group h2 {
@@ -1811,11 +2045,44 @@
         flex: none;
     }
 
+    /* 移动端详情弹窗图片与导航适配 */
+    .pm-backdrop {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 14px;
+    }
+
     .pm-dialog {
-        padding: 22px 20px;
+        padding: 20px 16px;
+        max-height: 90vh;
+    }
+
+    .pm-close {
+        background: rgba(255, 253, 251, 0.96);
+        box-shadow: 0 2px 10px rgba(20, 18, 38, 0.12);
+        z-index: 6;
     }
 
     .pm-title {
         font-size: 20px;
+    }
+
+    .pm-media img,
+    .pm-media--wide img,
+    .pm-gallery img,
+    .pm-gallery--wide img,
+    .pm-gallery figure:last-child:nth-child(odd) img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        max-height: 320px;
+        object-fit: contain;
+    }
+
+    .pm-nav {
+        flex-wrap: wrap;
+        gap: 10px;
     }
 }
