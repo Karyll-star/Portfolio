@@ -125,6 +125,53 @@
         }).join("");
     }
 
+    /* ---------- 1.5 实习经历（独立双列毛玻璃板块，位于 T1 下方、T2 上方） ---------- */
+    function renderInternships() {
+        var container = document.getElementById("internships-list");
+        if (!container || !data.internships || !data.internships.length) return;
+
+        container.innerHTML = data.internships.map(function (item) {
+            var highlightsHtml = (item.highlights || []).map(function (h) {
+                return (
+                    "<li>" +
+                        "<strong>" + escapeHtml(h.lead) + "：</strong>" +
+                        "<span>" + escapeHtml(h.text) + "</span>" +
+                    "</li>"
+                );
+            }).join("");
+
+            var tagsHtml = (item.tags || []).map(function (t) {
+                return '<span class="intern-tag">' + escapeHtml(t) + "</span>";
+            }).join("");
+
+            var actionHtml = item.relatedProjectId
+                ? '<button type="button" class="pj-detail-trigger pj-detail-trigger--sm" data-open-project="' + escapeHtml(item.relatedProjectId) + '">查看关联项目 →</button>'
+                : (item.footerNote ? '<span class="intern-foot-note">' + escapeHtml(item.footerNote) + "</span>" : "");
+
+            return (
+                '<article class="intern-card" data-intern-id="' + escapeHtml(item.id) + '">' +
+                    '<div class="intern-head">' +
+                        '<div class="intern-meta-row">' +
+                            '<span class="intern-period">' + escapeHtml(item.period) + "</span>" +
+                            renderBadge(item, "pj-kicker-badge") +
+                        "</div>" +
+                        (item.mode ? '<span class="intern-mode">' + escapeHtml(item.mode) + "</span>" : "") +
+                    "</div>" +
+                    '<div class="intern-title-group">' +
+                        "<h2>" + escapeHtml(item.company) + "</h2>" +
+                        '<div class="intern-role">' + escapeHtml(item.role) + "</div>" +
+                    "</div>" +
+                    '<p class="intern-summary">' + escapeHtml(item.summary) + "</p>" +
+                    '<ul class="intern-highlights">' + highlightsHtml + "</ul>" +
+                    '<div class="intern-footer">' +
+                        '<div class="intern-tags">' + tagsHtml + "</div>" +
+                        actionHtml +
+                    "</div>" +
+                "</article>"
+            );
+        }).join("");
+    }
+
     /* ---------- 2. T2 分类作品库（双列原版毛玻璃卡片） ---------- */
     function renderSelectedTabs() {
         var tabsEl = document.getElementById("selected-tabs");
@@ -514,6 +561,7 @@
     function init() {
         renderAuditBanner();
         renderFeatured();
+        renderInternships();
         renderSelectedTabs();
         renderSelected();
         renderGalleryTabs();
