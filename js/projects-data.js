@@ -34,6 +34,7 @@ window.PORTFOLIO_DATA = {
             period: "2024.05 – 2025.12",
             role: "负责人 & 总策划（4 人跨学科团队）",
             badge: "国家级大创项目",
+            badgeTone: "gold",
             tags: ["Unity AR", "React Native + Expo", "室内导航", "产品策划"],
             summary: "面向高校图书馆找书效率低与阅读互动不足的痛点，整合 AR 实景找书导航、图书检索、AI 推荐与交流区，统筹跨学科团队完成多版 Unity 室内导航工程、校园建图与商业路演。",
             metrics: [
@@ -81,6 +82,7 @@ window.PORTFOLIO_DATA = {
             period: "2025.03 – 2025.05",
             role: "3D 产品设计师实习生（设计组原型设计）",
             badge: "耶鲁线上实习",
+            badgeTone: "gold",
             tags: ["VR", "Unity", "Blender", "AIGC 辅助原型", "心理健康"],
             summary: "结合正念冥想与游戏化情绪宣泄（如挥剑斩竹林）构建沉浸式 VR 心理疗愈体验；负责软件内容与 3D 场景交互原型设计，运用多模态 AIGC 加速概念可视化，并联合耶鲁多学院完成测试。",
             metrics: [
@@ -128,6 +130,7 @@ window.PORTFOLIO_DATA = {
             period: "2026.05 – 2026.07",
             role: "定量用户研究 & 算法原型改造",
             badge: "研究 + 算法全闭环",
+            badgeTone: "gold",
             tags: ["PyTorch", "FastAPI", "Nuxt 3", "LLM 后处理", "SPSS / 线性回归"],
             summary: "围绕聋哑人与听人跨群体沟通痛点，先完成双群体定量问卷与多元线性回归分析，再构建连续手语实时识别与 BGE 语义检索管道，叠加 LLM 后处理优化无语境断句与成句连贯性。",
             metrics: [
@@ -175,6 +178,7 @@ window.PORTFOLIO_DATA = {
             period: "2026.12",
             role: "独立设计 & 全栈开发",
             badge: "持续运行中",
+            badgeTone: "gold",
             tags: ["AI Agent", "全栈 Web", "知识图谱", "Obsidian 同步", "自动化推送"],
             summary: "独立构建的 AI 信息追踪与知识沉淀系统，将每日 AI 早晚报自动抓取/微信推送与无限白板时间轴、知识拼图、关系共现数据库串联，并打通 GitHub Actions 到 Obsidian 库的自动同步。",
             metrics: [
@@ -205,6 +209,7 @@ window.PORTFOLIO_DATA = {
             period: "2025.07 – 2025.08",
             role: "端侧微调 & 监控工具开发",
             badge: "Datawhale 夏令营实战",
+            badgeTone: "gold",
             tags: ["LoRA 微调", "Qwen 0.5B", "llama.cpp", "Ollama", "Plotly"],
             summary: "围绕个人饮食隐私保护与本地低成本推理需求，基于营养数据集完成 Qwen1.5-0.5B LoRA 微调、权重合并与 llama.cpp 端侧部署验证，并独立开发 Ollama GPU/CPU 推理性能监控与 Plotly 可视化工具。",
             metrics: [
@@ -296,6 +301,7 @@ window.PORTFOLIO_DATA = {
             period: "2026.09 – 2026.12",
             role: "产品系统设计 & 多端原型实现（个人模块待细化）",
             badge: "商业 + 多端双版本",
+            badgeTone: "gold",
             tags: ["产品系统", "WebGPU / WGSL", "Canvas 2D", "微信小程序", "商业运营"],
             summary: "围绕轻量小游戏团队「微趣互娱」完成全链路设计：既输出 800 万三年资金策划、投流宣发与 6 套交互展示页，也落地自研 H5/微信小程序版与基于 MIT 开源 WebGPU 二次改造的中文荒岛主线双版本。",
             metrics: [
