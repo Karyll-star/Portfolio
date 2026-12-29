@@ -44,7 +44,9 @@ body {
     left: 0;
     width: 100%;
     height: 720px;
-    background-size: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
     background-image: url(../image/bglight.png);
     z-index: -10;
 }
@@ -256,7 +258,10 @@ nav {
 }
 
 .firstScreen .content .fsleft .link a:nth-child(4) {
-    background-image: url(../image/weibo.svg);
+    background-image: url(../image/github-white.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 60%;
 }
 
 .firstScreen .content .fsleft .link a:nth-child(5) {
@@ -435,257 +440,6 @@ nav {
     background-color: #3C2CFF;
     color: #FFFFFF;
     border: none;
-}
-
-/* 第一个的图  */
-.portfolioimg1 {
-    overflow: hidden;
-    border-radius: 10px;
-    float: left;
-    width: 350px;
-    height: 240px;
-    background-size: contain;
-    background-image: url(../upload/qs.png);
-    margin: 0 auto;
-}
-
-/* 第二个的图  */
-.portfolioimg2 {
-    overflow: hidden;
-    border-radius: 10px;
-    float: left;
-    width: 350px;
-    height: 240px;
-    background-size: contain;
-    background-image: url(../upload/kaopeixia.png);
-
-}
-
-/* 第三个的图  */
-.portfolioimg3 {
-    overflow: hidden;
-    border-radius: 10px;
-    float: left;
-    width: 350px;
-    height: 240px;
-    background-size: contain;
-    background-image: url(../upload/zuopinji.jpg);
-
-}
-
-/* 第四个的图  */
-.portfolioimg4 {
-    overflow: hidden;
-    border-radius: 10px;
-    float: left;
-    width: 350px;
-    height: 240px;
-    background-size: contain;
-    background-image: url(../upload/zouyue.png);
-}
-
-/* 去码头整点薯条 */
-.chips {
-    padding: 0 36px 0;
-}
-
-.chips h1 {
-    font-weight: 600;
-    font-size: 40px;
-    margin-top: 56px;
-    color: #000;
-}
-
-.chips p {
-    font-size: 16px;
-    font-weight: 400;
-    color: #00000080;
-    margin-bottom: 36px;
-}
-
-
-/* 通用排薯条 */
-
-div[class$=chip] {
-    height: 321px;
-    margin: 0 auto 24px;
-}
-
-.chips .fl {
-    border-radius: 12px;
-    float: left;
-}
-
-.chips .fr {
-    border-radius: 12px;
-
-    float: right;
-}
-
-.chips .fl,
-.chips .fr {
-    position: relative;
-    width: 552px;
-    height: 321px;
-    background-size: 100%;
-    outline: 2px solid rgba(255, 255, 255, 0.4);
-}
-
-
-
-/* 第一排薯条 */
-.firstchip .fl {
-    background-image: url(../upload/website.png);
-}
-
-.firstchip .fr {
-    background-image: url(../upload/traffic.png);
-}
-
-.pop {
-    border-radius: 12px;
-
-    opacity: 0;
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    /* background-color: rgba(255, 255, 255, 0.084); */
-    backdrop-filter: blur(30px);
-    transition: all 0.3s;
-
-}
-
-.pop:hover {
-    display: block;
-    opacity: 1;
-}
-
-.pop a {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-top: -24px;
-    margin-left: -79px;
-    height: 48px;
-    width: 158px;
-    text-align: center;
-    line-height: 48px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: 600;
-    border: 1px solid #ffffff;
-    border-radius: 4px;
-    transition: all 0.3s;
-
-}
-
-.pop a:hover {
-    background-color: #fff;
-    color: #3C2CFF;
-}
-
-/* 第二排薯条 */
-.secchip .fl {
-    background: linear-gradient(180deg, #6837E0 0%, #BFA6FF 100%);
-    overflow: hidden;
-}
-
-.secchip h4 {
-    position: absolute;
-    top: 90px;
-    left: 10px;
-    /* font-family: PingfangSC, Inter, Helvetica, robot, sans-serif; */
-    font-size: 40px;
-    line-height: 36.57px;
-    color: #fff;
-    font-weight: 900;
-}
-
-.secchip p {
-    position: absolute;
-    top: 180px;
-    left: 12px;
-    color: #fff;
-    font-size: 12px;
-}
-
-@keyframes move {
-    from {
-        bottom: 0px;
-    }
-
-    to {
-        bottom: -510px;
-    }
-}
-
-.thrdimg {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    width: 235px;
-    height: 1009px;
-    background-size: 100%;
-    background-image: url(../upload/3d.png);
-    animation-name: move;
-    animation-duration: 14s;
-    animation-iteration-count: infinite;
-    animation-timing-function: linear;
-    transition: all 0.3s;
-
-}
-
-.thrdimg:hover {
-    animation-play-state: paused;
-}
-
-.secchip .fr {
-    overflow: hidden;
-}
-
-.secchip .fr video {
-    /* height: 321px;
-    width: 552px; */
-    margin: 0 auto;
-}
-
-/* 第三排薯条 */
-.thichip .fl {
-    overflow: hidden;
-    position: relative;
-    top: 0;
-    left: 0;
-    background-size: 100%;
-    background-image: url(../upload/snow.png);
-}
-
-.fl .snow {
-    height: 178px;
-    width: 317px;
-    position: absolute;
-    top: 73px;
-    right: 27px;
-    transform: rotate(1deg);
-    background-size: 100%;
-    background-image: url(../upload/wholesnow.PNG);
-    outline: 8px white solid;
-    transition: all 0.3s;
-}
-
-.thichip .fl:hover .snow {
-    top: 0;
-    right: 0;
-    height: 340px;
-    width: 554px;
-    transform: rotate(0);
-    outline: 0px white solid;
-    border-radius: 10px;
-
-}
-
-.thichip .fr {
-    background-size: 100%;
-    background-image: url(../upload/coming.png);
 }
 
 /* 第二大脑 */
@@ -1078,6 +832,99 @@ div[class$=chip] {
 }
 
 /* ========================================= */
+/* Tablet & Small Laptop (Max Width 1240px)  */
+/* ========================================= */
+
+@media screen and (max-width: 1240px) {
+    html, body {
+        overflow-x: hidden;
+    }
+
+    .w {
+        width: 100%;
+        max-width: 1200px;
+        padding-left: 24px;
+        padding-right: 24px;
+        box-sizing: border-box;
+    }
+
+    .portfolio {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .firstScreen .content .fsleft {
+        left: 24px;
+    }
+
+    .firstScreen .content .fsleft h1 {
+        font-size: 74px;
+        line-height: 88px;
+    }
+
+    .firstScreen .content .fsleft h3 {
+        font-size: 48px;
+        line-height: 58px;
+    }
+
+    .fsright {
+        width: 440px;
+        height: 440px;
+        right: 12px;
+        bottom: 48px;
+    }
+
+    .brain {
+        overflow: hidden;
+    }
+
+    .brain .desc h1,
+    .brain .desc p,
+    .brain .desc a {
+        left: 396px;
+    }
+
+    .brain .desc p {
+        width: auto;
+        right: 24px;
+        max-width: 600px;
+        height: auto;
+    }
+
+    .album {
+        overflow: hidden;
+    }
+
+    .album .desc {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .about,
+    .contact {
+        width: auto;
+        max-width: 905px;
+        padding: 0 24px;
+        gap: 48px;
+        box-sizing: border-box;
+    }
+
+    .about p {
+        width: auto;
+        flex: 1;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .fsright {
+        width: 340px;
+        height: 340px;
+        bottom: 84px;
+    }
+}
+
+/* ========================================= */
 /* Mobile Responsive Design (Max Width 768px) */
 /* ========================================= */
 
@@ -1145,13 +992,13 @@ div[class$=chip] {
     /* --- First Screen --- */
     .firstScreen {
         height: auto;
-        min-height: 100vh;
-        padding-bottom: 50px;
+        min-height: 0;
+        padding-bottom: 44px;
     }
     
     .bglight {
         height: 100%;
-        min-height: 100vh;
+        min-height: 0;
         background-size: cover;
         background-repeat: no-repeat;
         background-position: center top;
@@ -1212,10 +1059,16 @@ div[class$=chip] {
     }
 
     .firstScreen .content .fsleft .link {
+        height: auto;
         margin-top: 25px;
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
+    }
+
+    .firstScreen .content .fsleft .link a {
+        float: none;
+        margin-right: 0;
     }
     
     /* 禁用移动端悬停弹出层，防止溢出 */
@@ -1260,45 +1113,63 @@ div[class$=chip] {
         padding: 5px 10px;
     }
 
-    /* --- Chips (Fries) --- */
-    .chips {
-        padding: 0 20px;
-    }
-    
-    div[class$=chip] {
-        height: auto;
-        gap: 15px;
-    }
-
-    .chips .fl, .chips .fr {
-        width: 100%;
-        min-height: 200px;
-    }
-
-    .secchip .fl {
-        padding: 15px;
-    }
-    
-    .secchip h4 {
-        font-size: 22px;
-    }
-    
-    .thrdimg {
-        display: none;
-    }
-
     /* --- Second Brain (Brain) --- */
     .brain {
-        padding: 40px 20px;
+        height: auto;
+        margin-top: 64px;
+        padding: 44px 0;
+    }
+
+    .brain .w {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
     }
 
     .brainimg {
-        width: 70%;
-        max-width: 200px;
+        position: static;
+        width: 100%;
+        max-width: 240px;
+        height: 240px;
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+        border-radius: 12px;
+        margin: 0 auto;
+    }
+
+    .brain .desc {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
     }
 
     .brain .desc h1 {
-        font-size: 22px;
+        position: static;
+        width: auto;
+        height: auto;
+        font-size: 26px;
+        line-height: 1.35;
+    }
+
+    .brain .desc p {
+        position: static;
+        width: 100%;
+        height: auto;
+        font-size: 14px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    .brain .desc a {
+        position: static;
+        display: inline-flex;
+        font-size: 15px;
+        padding: 7px 16px;
+        margin-top: 6px;
     }
 
     /* --- Album --- */
@@ -1321,6 +1192,8 @@ div[class$=chip] {
     /* 重构描述区域为流式卡片 */
     .album .desc {
         position: static; /* 覆盖 absolute */
+        left: auto;
+        transform: none;
         width: 100% !important; /* 覆盖 634px */
         height: auto !important; /* 覆盖 316px */
         margin: 0;

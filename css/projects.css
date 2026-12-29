@@ -743,8 +743,10 @@
 
 .pm-media img {
     width: 100%;
-    max-height: 420px;
-    object-fit: cover;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+    background: rgba(246, 245, 252, 0.78);
     display: block;
 }
 
@@ -918,10 +920,12 @@
         padding: 15px;
     }
 
-    .pj-card-cover {
+    .pj-card-cover,
+    .pj-grid-cover {
         flex: none;
         width: 100%;
-        height: 196px;
+        height: auto;
+        aspect-ratio: 35 / 24;
     }
 
     .portfolio .portfoliocard.pj-card .desc {
