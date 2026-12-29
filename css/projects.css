@@ -2041,6 +2041,17 @@
         font-size: 20px;
     }
 
+    /* 移动端实习卡片：默认隐藏详细要点列表，内容保留在详情弹窗中查看（PC 端保持不变） */
+    .intern-highlights {
+        display: none;
+    }
+
+    .portfolio .intern-summary {
+        margin-bottom: 12px;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
     .tl-list li {
         flex-direction: column;
         gap: 2px;
