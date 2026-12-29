@@ -323,9 +323,16 @@
     line-height: 20px;
 }
 
+.portfolio .desc span.pj-card-meta-right,
 .pj-card-meta-right {
+    display: inline-block;
+    height: auto;
+    line-height: 1.6;
+    margin-top: 0;
     font-size: 12px;
-    color: rgba(0, 0, 0, 0.42);
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.45);
+    word-break: break-word;
 }
 
 /* ---------- 2. T2 分类精选：双列原版毛玻璃卡片网格 + Material 层次高度 ---------- */
@@ -743,8 +750,10 @@
 
 .pm-media img {
     width: 100%;
-    max-height: 420px;
-    object-fit: cover;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+    background: rgba(246, 245, 252, 0.78);
     display: block;
 }
 
@@ -927,10 +936,12 @@
         padding: 15px;
     }
 
-    .pj-card-cover {
+    .pj-card-cover,
+    .pj-grid-cover {
         flex: none;
         width: 100%;
-        height: 196px;
+        height: auto;
+        aspect-ratio: 35 / 24;
     }
 
     .portfolio .portfoliocard.pj-card .desc {
@@ -939,6 +950,18 @@
 
     .portfolio .portfoliocard.pj-card .desc h2 {
         font-size: 20px;
+    }
+
+    .pj-card-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .portfolio .desc span.pj-card-meta-right,
+    .pj-card-meta-right {
+        display: block;
+        width: 100%;
     }
 
     .pj-selected-grid,

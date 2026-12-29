@@ -37,11 +37,22 @@
 
 <body data-light-enabled="true">
     <div id="lottie-container" title="点击跳过" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; z-index: 9999; display: flex; justify-content: center; align-items: center; cursor: pointer;"></div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
     <script>
         (function () {
             var container = document.getElementById('lottie-container');
             var hidden = false;
+            var animLoaded = false;
+            function loadDogAnim() {
+                if (animLoaded || hidden || !window.lottie || !container) return;
+                animLoaded = true;
+                window.lottie.loadAnimation({
+                    container: container,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'assets/walking_dog.json'
+                });
+            }
             function hideSplash() {
                 if (hidden || !container) return;
                 hidden = true;
@@ -52,19 +63,12 @@
                     document.body.style.overflow = 'auto';
                 }, 500);
             }
-            if (window.lottie && container) {
-                window.lottie.loadAnimation({
-                    container: container,
-                    renderer: 'svg',
-                    loop: true,
-                    autoplay: true,
-                    path: 'assets/walking_dog.json'
-                });
-            }
+            window.__initSplashLottie = loadDogAnim;
             if (container) container.addEventListener('click', hideSplash);
             setTimeout(hideSplash, 2000);
         })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" async onload="window.__initSplashLottie && window.__initSplashLottie()"></script>
 
     <!-- Start of Howxm client code snippet -->
     <script>
@@ -85,8 +89,6 @@
     <!-- 光效 -->
     <div id="light"></div>
     <div class="lightwhere">
-        <div class="bglight"></div>
-
         <!-- 首屏 start -->
         <div class="firstScreen">
             <div class="content w">
@@ -124,6 +126,20 @@
                 <div class="fsright">
                     <script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
                     <spline-viewer loading-anim-type="spinner-small-light" url="https://prod.spline.design/iPL7X3RDNazY99BH/scene.splinecode"></spline-viewer>
+                </div>
+                <!-- 移动端首屏轻量头像徽章与下滑引导（仅 <=768px 显示） -->
+                <div class="mobile-hero-visual">
+                    <div class="mobile-avatar-stage">
+                        <div class="mobile-avatar-ring">
+                            <img src="image/logo.png" alt="karyll 头像徽章">
+                        </div>
+                    </div>
+                    <a href="#featured-section" class="mobile-scroll-cue" aria-label="向下浏览作品">
+                        <span>向下浏览 30 项作品</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
             <!-- 背景光效 -->
