@@ -69,6 +69,8 @@
     --my: 50%;
     --px: 0px;
     --py: 0px;
+    --rx: 0deg;
+    --ry: 0deg;
     display: flex;
     align-items: stretch;
     gap: 36px;
@@ -113,18 +115,24 @@
     box-shadow: 0 4px 14px rgba(20, 18, 38, 0.07);
 }
 
-/* T1 多层视差实景拼贴（推广自 HealAura 实习视差拼贴风格） */
+/* T1 统一编辑式头图 + 多层视差实景拼贴效果（原头图为核心，悬停呈现景深、玻璃高光与实景浮层） */
 .pj-collage {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: linear-gradient(145deg, #F3F2FF 0%, #EEF6F5 100%);
+    background: linear-gradient(145deg, #F7F6FF 0%, #FFFDFB 100%);
+    transform-style: preserve-3d;
+    transform: perspective(820px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.28s ease-out;
 }
 
 .pj-collage-main {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     overflow: hidden;
 }
 
@@ -133,57 +141,43 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transform: scale(1.04) translate3d(calc(var(--px) * -0.45), calc(var(--py) * -0.45), 0);
-    transition: transform 0.35s ease-out;
+    transform: scale(1.005) translate3d(calc(var(--px) * -0.28), calc(var(--py) * -0.28), 0);
+    transition: transform 0.34s ease-out;
 }
 
 .portfolio .portfoliocard.pj-card:hover .pj-collage-main img {
-    transform: scale(1.08) translate3d(calc(var(--px) * -0.58), calc(var(--py) * -0.58), 0);
+    transform: scale(1.038) translate3d(calc(var(--px) * -0.45), calc(var(--py) * -0.45), 0);
 }
 
-.pj-collage-main::after {
-    content: "";
+/* 第 2 层：跟随鼠标的柔和玻璃高光扫射层 */
+.pj-collage-sheen {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(16, 18, 34, 0.14) 0%, rgba(16, 18, 34, 0.02) 44%, rgba(16, 18, 34, 0.52) 100%);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     pointer-events: none;
-}
-
-.pj-collage-sub {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 112px;
-    height: 70px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 2px solid rgba(255, 255, 255, 0.94);
-    box-shadow: 0 8px 20px rgba(14, 16, 36, 0.3);
-    background: #fff;
-    transform: rotate(3deg) translate3d(calc(var(--px) * 0.72), calc(var(--py) * 0.72), 0);
-    transition: transform 0.3s ease-out;
+    opacity: 0;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.48), rgba(60, 44, 255, 0.08) 46%, transparent 72%);
+    transition: opacity 0.3s ease;
     z-index: 2;
 }
 
-.portfolio .portfoliocard.pj-card:hover .pj-collage-sub {
-    transform: rotate(1deg) scale(1.05) translate3d(calc(var(--px) * 0.9), calc(var(--py) * 0.9), 0);
+.portfolio .portfoliocard.pj-card:hover .pj-collage-sheen {
+    opacity: 1;
 }
 
-.pj-collage-sub img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
+/* 顶部极简序号与视频标签（落于原头图左上角留白区，零遮挡标题） */
 .pj-collage-top {
     position: absolute;
-    top: 12px;
-    left: 12px;
+    top: 10px;
+    left: 10px;
     display: flex;
     align-items: center;
     gap: 6px;
-    z-index: 2;
+    transform: translate3d(calc(var(--px) * 0.3), calc(var(--py) * 0.3), 0);
+    transition: transform 0.28s ease-out;
+    z-index: 3;
 }
 
 .pj-collage-index {
@@ -192,9 +186,10 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #121122;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 2px 8px rgba(14, 16, 36, 0.14);
+    color: rgba(20, 18, 38, 0.78);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(20, 18, 38, 0.08);
+    box-shadow: 0 2px 8px rgba(14, 16, 36, 0.08);
 }
 
 .pj-collage-video {
@@ -203,45 +198,110 @@
     font-size: 10px;
     font-weight: 700;
     color: #FFFFFF;
-    background: rgba(60, 44, 255, 0.88);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow: 0 2px 8px rgba(60, 44, 255, 0.28);
+    background: rgba(60, 44, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(60, 44, 255, 0.26);
 }
 
-.pj-collage-chip {
+/* 第 3 层：桌面端悬停浮现的右上实景拼贴主浮窗（独立视差 0.95x） */
+.pj-collage-float {
     position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 8px 12px;
+    top: 10px;
+    right: 10px;
+    width: 126px;
+    height: 80px;
     border-radius: 10px;
-    background: rgba(255, 253, 251, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    box-shadow: 0 8px 18px rgba(16, 18, 34, 0.2);
-    transform: translate3d(calc(var(--px) * 0.52), calc(var(--py) * 0.52), 0);
-    transition: transform 0.28s ease-out;
-    z-index: 2;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 28px rgba(20, 18, 48, 0.26);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(14px, -10px, 0) rotate(4deg) scale(0.92);
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.2, 0, 0, 1);
+    z-index: 4;
 }
 
-.pj-chip-label {
+.portfolio .portfoliocard.pj-card:hover .pj-collage-float {
+    opacity: 1;
+    transform: translate3d(calc(var(--px) * 0.92), calc(var(--py) * 0.92), 0) rotate(2deg) scale(1);
+}
+
+.pj-collage-float img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
+}
+
+.pj-collage-float-tag {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(20, 18, 38, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* 第 4 层：落于左下空白区的精致实景微缩胶囊（静止轻量点缀，悬停独立视差 0.62x 浮起） */
+.pj-collage-peek {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: calc(46% - 10px);
+    padding: 3px 9px 3px 3px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(20, 18, 38, 0.08);
+    box-shadow: 0 4px 14px rgba(20, 18, 48, 0.1);
+    transform: translate3d(calc(var(--px) * 0.55), calc(var(--py) * 0.55), 0);
+    transition: transform 0.28s ease-out, box-shadow 0.28s ease, border-color 0.28s ease;
+    z-index: 3;
+}
+
+.portfolio .portfoliocard.pj-card:hover .pj-collage-peek {
+    border-color: rgba(60, 44, 255, 0.28);
+    box-shadow: 0 10px 22px rgba(60, 44, 255, 0.16);
+    transform: translate3d(calc(var(--px) * 0.68), calc(var(--py) * 0.68 - 2px), 0) scale(1.03);
+}
+
+.pj-peek-thumb {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(20, 18, 38, 0.08);
+    background: #F3F2FF;
+}
+
+.pj-peek-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pj-peek-text {
+    min-width: 0;
+}
+
+.pj-peek-text em {
+    display: block;
+    font-style: normal;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.05em;
     color: #3C2CFF;
     line-height: 1.3;
-}
-
-.pj-collage-chip strong {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: #121122;
-    line-height: 1.4;
-    margin-top: 1px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1750,12 +1810,201 @@
         padding: 15px;
     }
 
-    .pj-card-cover,
-    .pj-grid-cover {
+    /* 移动端 T1 卡片封面：完整保留原版 35:24 统一编辑式头图，零叠压、全机型零塌陷 */
+    .pj-card-cover {
+        position: relative;
         flex: none;
         width: 100%;
+        height: 0;
+        padding-top: 68.57%;
+        aspect-ratio: auto;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .pj-collage {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        background: #FAF9FF;
+    }
+
+    .pj-collage-main {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding-top: 0;
+        overflow: hidden;
+    }
+
+    .pj-collage-main img,
+    .portfolio .portfoliocard.pj-card:hover .pj-collage-main img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        transform: none;
+        transition: none;
+    }
+
+    .pj-collage-sheen,
+    .pj-collage-top,
+    .pj-collage-float,
+    .pj-collage-peek {
+        display: none;
+    }
+
+    /* 移动端 T2 分类卡片封面：padding-top 精确比例（35:24）全机型零塌陷 */
+    .pj-grid-cover {
+        position: relative;
+        flex: none;
+        width: 100%;
+        height: 0;
+        padding-top: 68.57%;
+        aspect-ratio: auto;
+        overflow: hidden;
+    }
+
+    .pj-grid-cover > img,
+    .pj-grid-cover > .pj-cover-placeholder {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 移动端 T3/T4 画廊封面：padding-top 精确比例全机型零塌陷 */
+    .pj-gallery-cover {
+        position: relative;
+        height: 0;
+        padding-top: 56%;
+        overflow: hidden;
+    }
+
+    .pj-gallery-cover > img,
+    .pj-gallery-cover > .pj-gallery-placeholder {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 移动端 HealAura 实习视觉拼贴：同步采用无遮挡上下分层 Bento 结构 */
+    .intern-visual--collage {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        min-height: 0;
         height: auto;
-        aspect-ratio: 35 / 24;
+        background: #FAF9FF;
+    }
+
+    .intern-collage-main {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        height: 0;
+        padding-top: 60%;
+        overflow: hidden;
+    }
+
+    .intern-collage-main img,
+    .intern-card:hover .intern-collage-main img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        transform: none;
+        transition: none;
+    }
+
+    .intern-collage-main::after {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(180deg, rgba(16, 18, 34, 0.2) 0%, rgba(16, 18, 34, 0) 40%);
+    }
+
+    .intern-visual-index {
+        top: 10px;
+        left: 10px;
+    }
+
+    .intern-collage-sub,
+    .intern-card:hover .intern-collage-sub {
+        position: relative;
+        top: auto;
+        right: auto;
+        grid-column: 1;
+        grid-row: 2;
+        width: 78px;
+        height: 50px;
+        margin: 10px 0 10px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(20, 18, 38, 0.1);
+        box-shadow: 0 2px 6px rgba(14, 16, 36, 0.08);
+        transform: none;
+        transition: none;
+    }
+
+    .intern-collage-sub img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .intern-collage-chip {
+        position: static;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        min-width: 0;
+        padding: 10px 12px;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+        transform: none;
+        transition: none;
     }
 
     .portfolio .portfoliocard.pj-card .desc {
@@ -1784,18 +2033,8 @@
         grid-template-columns: 1fr;
     }
 
-    .pj-collage-sub {
-        width: 92px;
-        height: 58px;
-    }
-
     .intern-wf-node {
         width: 90%;
-    }
-
-    .intern-collage-sub {
-        width: 96px;
-        height: 62px;
     }
 
     .intern-title-group h2 {
@@ -1811,11 +2050,44 @@
         flex: none;
     }
 
+    /* 移动端详情弹窗图片与导航适配 */
+    .pm-backdrop {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 14px;
+    }
+
     .pm-dialog {
-        padding: 22px 20px;
+        padding: 20px 16px;
+        max-height: 90vh;
+    }
+
+    .pm-close {
+        background: rgba(255, 253, 251, 0.96);
+        box-shadow: 0 2px 10px rgba(20, 18, 38, 0.12);
+        z-index: 6;
     }
 
     .pm-title {
         font-size: 20px;
+    }
+
+    .pm-media img,
+    .pm-media--wide img,
+    .pm-gallery img,
+    .pm-gallery--wide img,
+    .pm-gallery figure:last-child:nth-child(odd) img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        max-height: 320px;
+        object-fit: contain;
+    }
+
+    .pm-nav {
+        flex-wrap: wrap;
+        gap: 10px;
     }
 }

@@ -52,29 +52,41 @@
     }
 
     function renderCardCover(item) {
-        if (item.tier === "T1" && item.collage && item.collage.main) {
-            var c = item.collage;
+        if (item.tier === "T1" && item.cover && item.cover.trim()) {
+            var c = item.collage || {};
             var videoPill = item.video && item.video.trim()
                 ? '<span class="pj-collage-video">▶ 演示视频</span>'
                 : "";
+            var peekImg = c.sub || c.main || "";
+            var floatImg = c.main || c.sub || "";
+            var galleryCount = (item.gallery && item.gallery.length) ? item.gallery.length : 0;
+            var peekLabel = (item.video && item.video.trim())
+                ? ("视频 · " + galleryCount + " 实景图")
+                : ("实景图集 · " + (galleryCount || 2) + " 图");
             return (
-                '<div class="pj-collage">' +
+                '<div class="pj-collage pj-collage--editorial">' +
                     '<div class="pj-collage-main">' +
-                        '<img src="' + escapeHtml(c.main) + '" loading="lazy" alt="' + escapeHtml(item.title) + '">' +
+                        '<img src="' + escapeHtml(item.cover) + '" loading="lazy" alt="' + escapeHtml(item.title) + '">' +
                     "</div>" +
-                    (c.sub
-                        ? '<div class="pj-collage-sub">' +
-                            '<img src="' + escapeHtml(c.sub) + '" loading="lazy" alt="' + escapeHtml(item.title) + ' 细节">' +
-                          "</div>"
-                        : "") +
+                    '<div class="pj-collage-sheen" aria-hidden="true"></div>' +
                     '<div class="pj-collage-top">' +
                         '<span class="pj-collage-index">NO.' + escapeHtml(item.id) + "</span>" +
                         videoPill +
                     "</div>" +
-                    '<div class="pj-collage-chip">' +
-                        '<span class="pj-chip-label">' + escapeHtml(c.label || item.category) + "</span>" +
-                        "<strong>" + escapeHtml(c.value || item.subtitle) + "</strong>" +
-                    "</div>" +
+                    (floatImg
+                        ? '<div class="pj-collage-float" aria-hidden="true">' +
+                            '<img src="' + escapeHtml(floatImg) + '" loading="lazy" alt="">' +
+                            '<span class="pj-collage-float-tag">实景预览</span>' +
+                          "</div>"
+                        : "") +
+                    (peekImg
+                        ? '<div class="pj-collage-peek" aria-hidden="true">' +
+                            '<span class="pj-peek-thumb"><img src="' + escapeHtml(peekImg) + '" loading="lazy" alt=""></span>' +
+                            '<span class="pj-peek-text">' +
+                                "<em>" + escapeHtml(peekLabel) + "</em>" +
+                            "</span>" +
+                          "</div>"
+                        : "") +
                 "</div>"
             );
         }
@@ -165,15 +177,21 @@
                 var py = (e.clientY - rect.top) / rect.height;
                 var dx = (px - 0.5) * 14;
                 var dy = (py - 0.5) * 10;
+                var rx = ((0.5 - py) * 4.5).toFixed(2) + "deg";
+                var ry = ((px - 0.5) * 5.5).toFixed(2) + "deg";
                 card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
                 card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
                 card.style.setProperty("--px", dx.toFixed(1) + "px");
                 card.style.setProperty("--py", dy.toFixed(1) + "px");
+                card.style.setProperty("--rx", rx);
+                card.style.setProperty("--ry", ry);
             }, { passive: true });
 
             card.addEventListener("mouseleave", function () {
                 card.style.setProperty("--px", "0px");
                 card.style.setProperty("--py", "0px");
+                card.style.setProperty("--rx", "0deg");
+                card.style.setProperty("--ry", "0deg");
             });
         });
     }
